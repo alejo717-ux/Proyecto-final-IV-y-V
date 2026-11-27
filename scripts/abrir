@@ -1,0 +1,16 @@
+#!/bin/bash
+# Author: Alejandro Martinez
+# Script: abrir - Detecta el tipo de proyecto y abre el IDE adecuado
+DIR="${1:-.}"
+cd "$DIR" || exit 1
+SLN=$(find . -maxdepth 3 -name "*.sln" 2>/dev/null | head -n 1)
+if [ -n "$SLN" ] || [ -d ".vs" ]; then
+    echo "[VS] Abriendo Visual Studio (C#)..."
+    if [ -n "$SLN" ]; then start "" "$SLN" 2>/dev/null || code .; else code .; fi
+elif [ -f "pom.xml" ] || [ -d "src/main/java" ] || [ -d ".idea" ]; then
+    echo "[IJ] Abriendo IntelliJ IDEA (Java)..."
+    idea . 2>/dev/null || code .
+else
+    echo "[VSC] Abriendo VS Code (Web / Python / C)..."
+    code .
+fi

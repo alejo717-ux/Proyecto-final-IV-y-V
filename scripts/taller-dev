@@ -1,0 +1,16 @@
+#!/bin/bash
+# Author: Alejandro Martinez
+# Script: taller-dev - Arranca API + sitio web juntos; Ctrl+C detiene ambos
+# Uso: taller-dev
+[ -d src/AutoTaller.Api ] && [ -d web ] || { echo "[x] Ejecuta desde la raiz del repo."; exit 1; }
+mkdir -p .logs
+cleanup() { echo; echo "[..] Deteniendo servicios..."; kill "$PID_API" "$PID_WEB" 2>/dev/null; exit 0; }
+trap cleanup INT TERM
+dotnet run --project src/AutoTaller.Api --launch-profile https > .logs/api.log 2>&1 &
+PID_API=$!
+( cd web && "$(command -v python || command -v python3)" -m http.server 5500 --bind 127.0.0.1 ) > .logs/web.log 2>&1 &
+PID_WEB=$!
+echo "[ok] API  : https://localhost:7001/swagger   (log: .logs/api.log)"
+echo "[ok] Web  : http://localhost:5500            (log: .logs/web.log)"
+echo "Ctrl+C para detener."
+wait

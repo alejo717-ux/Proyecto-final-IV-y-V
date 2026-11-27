@@ -1,0 +1,17 @@
+#!/bin/bash
+# Author: Alejandro Martinez
+# Script: pgo - Navegador inteligente entre proyectos (coincidencia parcial)
+# IMPORTANTE: usar con alias  alias pgo='source pgo'
+BASE_DIR="${PROYECTOS_DIR:-$HOME/Downloads/ProyectosUTP}"
+if [ -z "$1" ]; then
+    echo "Uso: pgo <parte-del-nombre>"
+    return 1 2>/dev/null || exit 1
+fi
+MATCH=$(find "$BASE_DIR" -maxdepth 1 -mindepth 1 -type d -iname "*$1*" | sort | head -n 1)
+if [ -n "$MATCH" ]; then
+    echo "[>] Moviendo a: $MATCH"
+    cd "$MATCH" || return 1 2>/dev/null || exit 1
+else
+    echo "[x] Ningun proyecto coincide con '$1' en $BASE_DIR"
+    return 1 2>/dev/null || exit 1
+fi

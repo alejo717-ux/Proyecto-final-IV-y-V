@@ -1,0 +1,51 @@
+#!/bin/bash
+# Author: Alejandro Martinez
+# Script: nuevo-proyecto - Genera el esqueleto de un proyecto con Git listo
+set -euo pipefail
+BASE_DIR="${PROYECTOS_DIR:-$HOME/Downloads/ProyectosUTP}"
+if [[ $# -lt 2 ]]; then
+    echo "Uso: nuevo-proyecto <tipo> <nombre>"
+    echo "Tipos validos: web | python | java | csharp | c"
+    exit 1
+fi
+TIPO=$1
+NOMBRE=$2
+TARGET_DIR="$BASE_DIR/$NOMBRE"
+case "$TIPO" in web|python|java|csharp|c) ;; *)
+    echo "[x] Tipo '$TIPO' no valido. Usa: web | python | java | csharp | c"
+    exit 1 ;;
+esac
+if [[ -e "$TARGET_DIR" ]]; then
+    echo "[x] Ya existe: $TARGET_DIR (no se sobreescribe)"
+    exit 1
+fi
+mkdir -p "$TARGET_DIR" && cd "$TARGET_DIR"
+git init -b main -q
+case "$TIPO" in
+  web)
+    mkdir -p src/css src/js src/img
+    touch src/index.html src/css/estilos.css src/js/app.js
+    printf 'node_modules/\n.env\n*.log\n' > .gitignore ;;
+  python)
+    mkdir -p src tests sql
+    touch src/__init__.py tests/__init__.py requirements.txt src/main.py
+    printf '__pycache__/\n.venv/\n.env\n*.pyc\n' > .gitignore
+    python -m venv .venv && echo "[i] Activalo con: source .venv/Scripts/activate" ;;
+  java)
+    mkdir -p src/main/java src/test/java sql
+    printf 'target/\n.idea/\nbuild/\n*.class\n*.iml\n' > .gitignore ;;
+  csharp)
+    mkdir -p sql
+    dotnet new console -n "$NOMBRE" --force >/dev/null 2>&1 || mkdir -p src
+    printf 'bin/\nobj/\n.vs/\n*.user\n' > .gitignore ;;
+  c)
+    mkdir -p src include sql
+    touch Makefile
+    printf 'bin/\n*.o\n' > .gitignore ;;
+esac
+cat > README.md <<README
+# $NOMBRE
+* Tipo: proyecto $TIPO | Autor: ${AUTOR:-Alejandro Martinez} | Fecha: $(date +%Y-%m-%d)
+README
+git add . && git commit -m "chore: estructura inicial del proyecto $TIPO" -q
+echo "[ok] Proyecto '$NOMBRE' creado en: $TARGET_DIR"

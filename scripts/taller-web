@@ -1,0 +1,12 @@
+#!/bin/bash
+# Author: Alejandro Martinez
+# Script: taller-web - Sirve la carpeta web/ en http://localhost:5500
+# (los modulos ES de JavaScript NO funcionan abriendo el .html con doble clic)
+# Uso: taller-web [puerto]
+PUERTO="${1:-5500}"
+[ -d web ] || { echo "[x] Ejecuta desde la raiz del repo (no existe la carpeta web/)"; exit 1; }
+PY=$(command -v python || command -v python3 || command -v py)
+[ -z "$PY" ] && { echo "[x] No se encontro Python"; exit 1; }
+(command -v start >/dev/null && start "" "http://localhost:$PUERTO") 2>/dev/null
+echo "[..] Sitio en http://localhost:$PUERTO   (Ctrl+C para detener)"
+cd web && "$PY" -m http.server "$PUERTO" --bind 127.0.0.1
