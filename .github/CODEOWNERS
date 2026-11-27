@@ -1,0 +1,8 @@
+# Reemplazar @usuarioE1..E4 por los usuarios reales de GitHub
+* @usuarioE1
+*.sln @usuarioE1
+*.slnx @usuarioE1
+*.csproj @usuarioE1
+/scripts/ @usuarioE1
+/web/core/ @usuarioE1
+/web/css/ @usuarioE1

@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="AutoTaller.Api/AutoTaller.Api.csproj" />
+  <Project Path="AutoTaller.Datos/AutoTaller.Datos.csproj" />
+  <Project Path="AutoTaller.Desktop/AutoTaller.Desktop.csproj" />
+  <Project Path="AutoTaller.Entidades/AutoTaller.Entidades.csproj" />
+  <Project Path="AutoTaller.Negocio/AutoTaller.Negocio.csproj" />
+  <Project Path="AutoTaller.Pruebas/AutoTaller.Pruebas.csproj" />
+</Solution>

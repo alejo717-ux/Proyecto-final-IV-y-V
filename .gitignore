@@ -1,0 +1,27 @@
+# Compilación y caché de .NET / Visual Studio
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.cache
+*.log
+TestResults/
+
+# Secretos y configuración local
+appsettings.Local.json
+appsettings.*.Local.json
+.env
+*.pfx
+*.key
+
+# Web / Node / Logs / Respaldos
+node_modules/
+.logs/
+*.tar.gz
+*.zip
+
+# Sistema operativo
+Thumbs.db
+Desktop.ini
+.DS_Store
