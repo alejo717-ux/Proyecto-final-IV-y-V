@@ -1,0 +1,909 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="3610pt" height="783pt" viewBox="0.00 0.00 3610.00 783.00">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(36 747)">
+<title>Bloque4_InventarioVentas</title>
+<polygon fill="#f8fafc" stroke="none" points="-36,36 -36,-747 3573.67,-747 3573.67,36 -36,36"/>
+<text xml:space="preserve" text-anchor="middle" x="1768.84" y="-694.4" font-family="Arial" font-size="14.00">Bloque 4 — Categorías, Proveedores, Repuestos y Ventas</text>
+<!-- categorias -->
+<g id="node1" class="node">
+<title>categorias</title>
+<path fill="#ff6b6b" stroke="#b71c1c" stroke-width="1.6" d="M2915.92,-309.4C2915.92,-309.4 2880.08,-309.4 2880.08,-309.4 2874.08,-309.4 2868.08,-303.4 2868.08,-297.4 2868.08,-297.4 2868.08,-285.4 2868.08,-285.4 2868.08,-279.4 2874.08,-273.4 2880.08,-273.4 2880.08,-273.4 2915.92,-273.4 2915.92,-273.4 2921.92,-273.4 2927.92,-279.4 2927.92,-285.4 2927.92,-285.4 2927.92,-297.4 2927.92,-297.4 2927.92,-303.4 2921.92,-309.4 2915.92,-309.4"/>
+<text xml:space="preserve" text-anchor="middle" x="2898" y="-288.55" font-family="Arial" font-size="9.50" fill="white">categorias</text>
+</g>
+<!-- rel_cat_rep -->
+<g id="node10" class="node">
+<title>rel_cat_rep</title>
+<polygon fill="#2ecc71" stroke="#1e8449" stroke-width="1.4" points="2409,-215.2 2342.82,-197.2 2409,-179.2 2475.18,-197.2 2409,-215.2"/>
+<text xml:space="preserve" text-anchor="middle" x="2409" y="-194.35" font-family="Arial" font-size="9.50" fill="white">categoriza_rep</text>
+</g>
+<!-- categorias&#45;&gt;rel_cat_rep -->
+<g id="edge63" class="edge">
+<title>categorias-&gt;rel_cat_rep</title>
+<path fill="none" stroke="black" d="M2867.52,-284.81C2772.5,-267.38 2488,-215.2 2488,-215.2 2488,-215.2 2466.03,-210.47 2445.26,-206"/>
+<text xml:space="preserve" text-anchor="middle" x="2677.19" y="-241.75" font-family="Arial" font-size="8.50" fill="#1b2631">(1,1)</text>
+</g>
+<!-- rel_cat_srv -->
+<g id="node11" class="node">
+<title>rel_cat_srv</title>
+<polygon fill="#2ecc71" stroke="#1e8449" stroke-width="1.4" points="2570,-215.2 2500.28,-197.2 2570,-179.2 2639.72,-197.2 2570,-215.2"/>
+<text xml:space="preserve" text-anchor="middle" x="2570" y="-194.35" font-family="Arial" font-size="9.50" fill="white">categoriza_serv</text>
+</g>
+<!-- categorias&#45;&gt;rel_cat_srv -->
+<g id="edge65" class="edge">
+<title>categorias-&gt;rel_cat_srv</title>
+<path fill="none" stroke="black" d="M2867.44,-281.81C2805.57,-264.42 2666.02,-225.19 2602.54,-207.35"/>
+<text xml:space="preserve" text-anchor="middle" x="2752.57" y="-241.75" font-family="Arial" font-size="8.50" fill="#1b2631">(1,1)</text>
+</g>
+<!-- cat_1 -->
+<g id="node19" class="node">
+<title>cat_1</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="2692" cy="-197.2" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="2692" y="-194.35" font-family="Arial" font-size="9.50" fill="#0e1a24">id (PK)</text>
+</g>
+<!-- categorias&#45;&gt;cat_1 -->
+<g id="edge1" class="edge">
+<title>categorias-&gt;cat_1</title>
+<path fill="none" stroke="#7f8c8d" d="M2867.6,-276.8C2825.63,-258.01 2750.94,-224.58 2713.98,-208.04"/>
+</g>
+<!-- cat_2 -->
+<g id="node20" class="node">
+<title>cat_2</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="2771" cy="-197.2" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="2771" y="-194.35" font-family="Arial" font-size="9.50" fill="#0e1a24">tipo</text>
+</g>
+<!-- categorias&#45;&gt;cat_2 -->
+<g id="edge2" class="edge">
+<title>categorias-&gt;cat_2</title>
+<path fill="none" stroke="#7f8c8d" d="M2873.51,-272.62C2848.72,-254.62 2810.97,-227.21 2788.86,-211.17"/>
+</g>
+<!-- cat_3 -->
+<g id="node21" class="node">
+<title>cat_3</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="2852" cy="-197.2" rx="28.62" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="2852" y="-194.35" font-family="Arial" font-size="9.50" fill="#0e1a24">nombre</text>
+</g>
+<!-- categorias&#45;&gt;cat_3 -->
+<g id="edge3" class="edge">
+<title>categorias-&gt;cat_3</title>
+<path fill="none" stroke="#7f8c8d" d="M2889.13,-272.62C2880.78,-255.88 2868.36,-230.99 2860.22,-214.68"/>
+</g>
+<!-- cat_4 -->
+<g id="node22" class="node">
+<title>cat_4</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="2944" cy="-197.2" rx="38.02" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="2944" y="-194.35" font-family="Arial" font-size="9.50" fill="#0e1a24">descripcion</text>
+</g>
+<!-- categorias&#45;&gt;cat_4 -->
+<g id="edge4" class="edge">
+<title>categorias-&gt;cat_4</title>
+<path fill="none" stroke="#7f8c8d" d="M2906.87,-272.62C2915.17,-255.98 2927.48,-231.3 2935.62,-214.99"/>
+</g>
+<!-- cat_5 -->
+<g id="node23" class="node">
+<title>cat_5</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="3034" cy="-197.2" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="3034" y="-194.35" font-family="Arial" font-size="9.50" fill="#0e1a24">activo</text>
+</g>
+<!-- categorias&#45;&gt;cat_5 -->
+<g id="edge5" class="edge">
+<title>categorias-&gt;cat_5</title>
+<path fill="none" stroke="#7f8c8d" d="M2924.22,-272.62C2951.08,-254.41 2992.14,-226.58 3015.69,-210.61"/>
+</g>
+<!-- cat_6 -->
+<g id="node24" class="node">
+<title>cat_6</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="3122" cy="-197.2" rx="36.15" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="3122" y="-194.35" font-family="Arial" font-size="9.50" fill="#0e1a24">creado_en</text>
+</g>
+<!-- categorias&#45;&gt;cat_6 -->
+<g id="edge6" class="edge">
+<title>categorias-&gt;cat_6</title>
+<path fill="none" stroke="#7f8c8d" d="M2928.68,-277.77C2972.65,-259.67 3052.91,-226.64 3094.85,-209.38"/>
+</g>
+<!-- cat_7 -->
+<g id="node25" class="node">
+<title>cat_7</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="3231" cy="-197.2" rx="47.43" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="3231" y="-194.35" font-family="Arial" font-size="9.50" fill="#0e1a24">actualizado_en</text>
+</g>
+<!-- categorias&#45;&gt;cat_7 -->
+<g id="edge7" class="edge">
+<title>categorias-&gt;cat_7</title>
+<path fill="none" stroke="#7f8c8d" d="M2928.52,-281.99C2999.76,-262.37 3171,-215.2 3171,-215.2 3171,-215.2 3181.48,-212.23 3193.68,-208.77"/>
+</g>
+<!-- cat_8 -->
+<g id="node26" class="node">
+<title>cat_8</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="3331" cy="-197.2" rx="27.67" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="3331" y="-194.35" font-family="Arial" font-size="9.50" fill="#0e1a24">version</text>
+</g>
+<!-- categorias&#45;&gt;cat_8 -->
+<g id="edge8" class="edge">
+<title>categorias-&gt;cat_8</title>
+<path fill="none" stroke="#7f8c8d" d="M2928.51,-284.56C3020.85,-266.89 3291,-215.2 3291,-215.2 3291,-215.2 3299.21,-211.71 3308.2,-207.89"/>
+</g>
+<!-- proveedores -->
+<g id="node2" class="node">
+<title>proveedores</title>
+<path fill="#ff6b6b" stroke="#b71c1c" stroke-width="1.6" d="M606.41,-309.4C606.41,-309.4 561.59,-309.4 561.59,-309.4 555.59,-309.4 549.59,-303.4 549.59,-297.4 549.59,-297.4 549.59,-285.4 549.59,-285.4 549.59,-279.4 555.59,-273.4 561.59,-273.4 561.59,-273.4 606.41,-273.4 606.41,-273.4 612.41,-273.4 618.41,-279.4 618.41,-285.4 618.41,-285.4 618.41,-297.4 618.41,-297.4 618.41,-303.4 612.41,-309.4 606.41,-309.4"/>
+<text xml:space="preserve" text-anchor="middle" x="584" y="-288.55" font-family="Arial" font-size="9.50" fill="white">proveedores</text>
+</g>
+<!-- rel_prv_rep -->
+<g id="node12" class="node">
+<title>rel_prv_rep</title>
+<polygon fill="#2ecc71" stroke="#1e8449" stroke-width="1.4" points="1132,-215.2 1094.19,-197.2 1132,-179.2 1169.81,-197.2 1132,-215.2"/>
+<text xml:space="preserve" text-anchor="middle" x="1132" y="-194.35" font-family="Arial" font-size="9.50" fill="white">provee</text>
+</g>
+<!-- proveedores&#45;&gt;rel_prv_rep -->
+<g id="edge67" class="edge">
+<title>proveedores-&gt;rel_prv_rep</title>
+<path fill="none" stroke="black" d="M618.95,-285.11C732.08,-267.99 1081,-215.2 1081,-215.2 1081,-215.2 1096.25,-210.12 1110.08,-205.51"/>
+<text xml:space="preserve" text-anchor="middle" x="928.98" y="-241.75" font-family="Arial" font-size="8.50" fill="#1b2631">(0,1)</text>
+</g>
+<!-- prv_1 -->
+<g id="node27" class="node">
+<title>prv_1</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="404" cy="-197.2" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="404" y="-194.35" font-family="Arial" font-size="9.50" fill="#0e1a24">id (PK)</text>
+</g>
+<!-- proveedores&#45;&gt;prv_1 -->
+<g id="edge9" class="edge">
+<title>proveedores-&gt;prv_1</title>
+<path fill="none" stroke="#7f8c8d" d="M549.29,-272.62C512.52,-253.78 455.63,-224.64 425.09,-209"/>
+</g>
+<!-- prv_2 -->
+<g id="node28" class="node">
+<title>prv_2</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="487" cy="-197.2" rx="31.11" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="487" y="-194.35" font-family="Arial" font-size="9.50" fill="#0e1a24">ruc (UQ)</text>
+</g>
+<!-- proveedores&#45;&gt;prv_2 -->
+<g id="edge10" class="edge">
+<title>proveedores-&gt;prv_2</title>
+<path fill="none" stroke="#7f8c8d" d="M565.3,-272.62C547.13,-255.35 519.86,-229.43 502.76,-213.18"/>
+</g>
+<!-- prv_3 -->
+<g id="node29" class="node">
+<title>prv_3</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="584" cy="-197.2" rx="41.15" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="584" y="-194.35" font-family="Arial" font-size="9.50" fill="#0e1a24">razon_social</text>
+</g>
+<!-- proveedores&#45;&gt;prv_3 -->
+<g id="edge11" class="edge">
+<title>proveedores-&gt;prv_3</title>
+<path fill="none" stroke="#7f8c8d" d="M584,-272.62C584,-256.19 584,-231.92 584,-215.61"/>
+</g>
+<!-- prv_4 -->
+<g id="node30" class="node">
+<title>prv_4</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="681" cy="-197.2" rx="30.81" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="681" y="-194.35" font-family="Arial" font-size="9.50" fill="#0e1a24">contacto</text>
+</g>
+<!-- proveedores&#45;&gt;prv_4 -->
+<g id="edge12" class="edge">
+<title>proveedores-&gt;prv_4</title>
+<path fill="none" stroke="#7f8c8d" d="M602.7,-272.62C620.87,-255.35 648.14,-229.43 665.24,-213.18"/>
+</g>
+<!-- prv_5 -->
+<g id="node31" class="node">
+<title>prv_5</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="766" cy="-197.2" rx="29.56" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="766" y="-194.35" font-family="Arial" font-size="9.50" fill="#0e1a24">telefono</text>
+</g>
+<!-- proveedores&#45;&gt;prv_5 -->
+<g id="edge13" class="edge">
+<title>proveedores-&gt;prv_5</title>
+<path fill="none" stroke="#7f8c8d" d="M619.09,-272.62C655.86,-253.99 712.52,-225.29 743.64,-209.53"/>
+</g>
+<!-- prv_6 -->
+<g id="node32" class="node">
+<title>prv_6</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="848" cy="-197.2" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="848" y="-194.35" font-family="Arial" font-size="9.50" fill="#0e1a24">correo</text>
+</g>
+<!-- proveedores&#45;&gt;prv_6 -->
+<g id="edge14" class="edge">
+<title>proveedores-&gt;prv_6</title>
+<path fill="none" stroke="#7f8c8d" d="M619,-278.65C682,-257.5 808,-215.2 808,-215.2 808,-215.2 816.5,-211.59 825.66,-207.69"/>
+</g>
+<!-- prv_7 -->
+<g id="node33" class="node">
+<title>prv_7</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="932" cy="-197.2" rx="32.06" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="932" y="-194.35" font-family="Arial" font-size="9.50" fill="#0e1a24">direccion</text>
+</g>
+<!-- proveedores&#45;&gt;prv_7 -->
+<g id="edge15" class="edge">
+<title>proveedores-&gt;prv_7</title>
+<path fill="none" stroke="#7f8c8d" d="M619.05,-281.7C698.81,-261.91 887,-215.2 887,-215.2 887,-215.2 895.92,-211.83 905.82,-208.09"/>
+</g>
+<!-- prv_8 -->
+<g id="node34" class="node">
+<title>prv_8</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="1029" cy="-197.2" rx="39.9" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1029" y="-194.35" font-family="Arial" font-size="9.50" fill="#0e1a24">dias_credito</text>
+</g>
+<!-- proveedores&#45;&gt;prv_8 -->
+<g id="edge16" class="edge">
+<title>proveedores-&gt;prv_8</title>
+<path fill="none" stroke="#7f8c8d" d="M618.88,-283.73C715.06,-265.32 977,-215.2 977,-215.2 977,-215.2 986.43,-212.12 997.25,-208.58"/>
+</g>
+<!-- prv_9 -->
+<g id="node35" class="node">
+<title>prv_9</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="27" cy="-197.2" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-194.35" font-family="Arial" font-size="9.50" fill="#0e1a24">activo</text>
+</g>
+<!-- proveedores&#45;&gt;prv_9 -->
+<g id="edge17" class="edge">
+<title>proveedores-&gt;prv_9</title>
+<path fill="none" stroke="#7f8c8d" d="M549.02,-285.45C471.89,-274.55 294,-249.4 294,-249.4 294,-249.4 66,-215.2 66,-215.2 66,-215.2 57.99,-211.71 49.23,-207.89"/>
+</g>
+<!-- prv_10 -->
+<g id="node36" class="node">
+<title>prv_10</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="115" cy="-197.2" rx="36.15" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="115" y="-194.35" font-family="Arial" font-size="9.50" fill="#0e1a24">creado_en</text>
+</g>
+<!-- proveedores&#45;&gt;prv_10 -->
+<g id="edge18" class="edge">
+<title>proveedores-&gt;prv_10</title>
+<path fill="none" stroke="#7f8c8d" d="M548.91,-284.12C447.97,-266.04 164,-215.2 164,-215.2 164,-215.2 154.62,-211.95 144.07,-208.29"/>
+</g>
+<!-- prv_11 -->
+<g id="node37" class="node">
+<title>prv_11</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="224" cy="-197.2" rx="47.43" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="224" y="-194.35" font-family="Arial" font-size="9.50" fill="#0e1a24">actualizado_en</text>
+</g>
+<!-- proveedores&#45;&gt;prv_11 -->
+<g id="edge19" class="edge">
+<title>proveedores-&gt;prv_11</title>
+<path fill="none" stroke="#7f8c8d" d="M549,-281.63C469.86,-261.79 284,-215.2 284,-215.2 284,-215.2 273.52,-212.23 261.32,-208.77"/>
+</g>
+<!-- prv_12 -->
+<g id="node38" class="node">
+<title>prv_12</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="324" cy="-197.2" rx="27.67" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="324" y="-194.35" font-family="Arial" font-size="9.50" fill="#0e1a24">version</text>
+</g>
+<!-- proveedores&#45;&gt;prv_12 -->
+<g id="edge20" class="edge">
+<title>proveedores-&gt;prv_12</title>
+<path fill="none" stroke="#7f8c8d" d="M549.14,-278.48C487.11,-257.28 364,-215.2 364,-215.2 364,-215.2 355.79,-211.71 346.8,-207.89"/>
+</g>
+<!-- repuestos -->
+<g id="node3" class="node">
+<title>repuestos</title>
+<path fill="#ff6b6b" stroke="#b71c1c" stroke-width="1.6" d="M1277.86,-121C1277.86,-121 1244.14,-121 1244.14,-121 1238.14,-121 1232.14,-115 1232.14,-109 1232.14,-109 1232.14,-97 1232.14,-97 1232.14,-91 1238.14,-85 1244.14,-85 1244.14,-85 1277.86,-85 1277.86,-85 1283.86,-85 1289.86,-91 1289.86,-97 1289.86,-97 1289.86,-109 1289.86,-109 1289.86,-115 1283.86,-121 1277.86,-121"/>
+<text xml:space="preserve" text-anchor="middle" x="1261" y="-100.15" font-family="Arial" font-size="9.50" fill="white">repuestos</text>
+</g>
+<!-- rep_1 -->
+<g id="node39" class="node">
+<title>rep_1</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="549" cy="-18" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="549" y="-15.15" font-family="Arial" font-size="9.50" fill="#0e1a24">id (PK)</text>
+</g>
+<!-- repuestos&#45;&gt;rep_1 -->
+<g id="edge21" class="edge">
+<title>repuestos-&gt;rep_1</title>
+<path fill="none" stroke="#7f8c8d" d="M1231.69,-99.12C1102.35,-86.42 589,-36 589,-36 589,-36 580.5,-32.39 571.34,-28.49"/>
+</g>
+<!-- rep_2 -->
+<g id="node40" class="node">
+<title>rep_2</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="641" cy="-18" rx="39.89" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="641" y="-15.15" font-family="Arial" font-size="9.50" fill="#0e1a24">codigo (UQ)</text>
+</g>
+<!-- repuestos&#45;&gt;rep_2 -->
+<g id="edge22" class="edge">
+<title>repuestos-&gt;rep_2</title>
+<path fill="none" stroke="#7f8c8d" d="M1231.71,-98.59C1115.6,-85.08 694,-36 694,-36 694,-36 684.21,-32.86 673.05,-29.28"/>
+</g>
+<!-- rep_3 -->
+<g id="node41" class="node">
+<title>rep_3</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="735" cy="-18" rx="28.62" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="735" y="-15.15" font-family="Arial" font-size="9.50" fill="#0e1a24">nombre</text>
+</g>
+<!-- repuestos&#45;&gt;rep_3 -->
+<g id="edge23" class="edge">
+<title>repuestos-&gt;rep_3</title>
+<path fill="none" stroke="#7f8c8d" d="M1231.39,-97.97C1126.09,-83.64 776,-36 776,-36 776,-36 767.58,-32.51 758.37,-28.69"/>
+</g>
+<!-- rep_4 -->
+<g id="node42" class="node">
+<title>rep_4</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="827" cy="-18" rx="38.02" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="827" y="-15.15" font-family="Arial" font-size="9.50" fill="#0e1a24">descripcion</text>
+</g>
+<!-- repuestos&#45;&gt;rep_4 -->
+<g id="edge24" class="edge">
+<title>repuestos-&gt;rep_4</title>
+<path fill="none" stroke="#7f8c8d" d="M1231.51,-96.93C1141.59,-81.48 877,-36 877,-36 877,-36 867.77,-32.86 857.24,-29.28"/>
+</g>
+<!-- rep_5 -->
+<g id="node43" class="node">
+<title>rep_5</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="917" cy="-18" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="917" y="-15.15" font-family="Arial" font-size="9.50" fill="#0e1a24">marca</text>
+</g>
+<!-- repuestos&#45;&gt;rep_5 -->
+<g id="edge25" class="edge">
+<title>repuestos-&gt;rep_5</title>
+<path fill="none" stroke="#7f8c8d" d="M1231.48,-95.61C1154.93,-79.05 956,-36 956,-36 956,-36 947.99,-32.51 939.23,-28.69"/>
+</g>
+<!-- rep_6 -->
+<g id="node44" class="node">
+<title>rep_6</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="1017" cy="-18" rx="48.06" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1017" y="-15.15" font-family="Arial" font-size="9.50" fill="#0e1a24">unidad_medida</text>
+</g>
+<!-- repuestos&#45;&gt;rep_6 -->
+<g id="edge26" class="edge">
+<title>repuestos-&gt;rep_6</title>
+<path fill="none" stroke="#7f8c8d" d="M1231.57,-91.99C1186.32,-76.6 1099.85,-47.18 1051.65,-30.79"/>
+</g>
+<!-- rep_7 -->
+<g id="node45" class="node">
+<title>rep_7</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="1117" cy="-18" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1117" y="-15.15" font-family="Arial" font-size="9.50" fill="#0e1a24">costo</text>
+</g>
+<!-- repuestos&#45;&gt;rep_7 -->
+<g id="edge27" class="edge">
+<title>repuestos-&gt;rep_7</title>
+<path fill="none" stroke="#7f8c8d" d="M1231.51,-85C1203.21,-68.69 1161.24,-44.5 1136.75,-30.39"/>
+</g>
+<!-- rep_8 -->
+<g id="node46" class="node">
+<title>rep_8</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="1208" cy="-18" rx="39.27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1208" y="-15.15" font-family="Arial" font-size="9.50" fill="#0e1a24">margen_pct</text>
+</g>
+<!-- repuestos&#45;&gt;rep_8 -->
+<g id="edge28" class="edge">
+<title>repuestos-&gt;rep_8</title>
+<path fill="none" stroke="#7f8c8d" d="M1249.76,-84.4C1240.58,-70.03 1227.7,-49.86 1218.68,-35.73"/>
+</g>
+<!-- rep_9 -->
+<g id="node47" class="node">
+<title>rep_9</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="1314" cy="-18" rx="41.79" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1314" y="-15.15" font-family="Arial" font-size="9.50" fill="#0e1a24">precio_venta</text>
+</g>
+<!-- repuestos&#45;&gt;rep_9 -->
+<g id="edge29" class="edge">
+<title>repuestos-&gt;rep_9</title>
+<path fill="none" stroke="#7f8c8d" d="M1272.24,-84.4C1281.42,-70.03 1294.3,-49.86 1303.32,-35.73"/>
+</g>
+<!-- rep_10 -->
+<g id="node48" class="node">
+<title>rep_10</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="1408" cy="-18" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1408" y="-15.15" font-family="Arial" font-size="9.50" fill="#0e1a24">stock</text>
+</g>
+<!-- repuestos&#45;&gt;rep_10 -->
+<g id="edge30" class="edge">
+<title>repuestos-&gt;rep_10</title>
+<path fill="none" stroke="#7f8c8d" d="M1290.39,-85.4C1319.38,-69.03 1362.9,-44.46 1388.07,-30.25"/>
+</g>
+<!-- rep_11 -->
+<g id="node49" class="node">
+<title>rep_11</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="1504" cy="-18" rx="43.97" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1504" y="-15.15" font-family="Arial" font-size="9.50" fill="#0e1a24">stock_minimo</text>
+</g>
+<!-- repuestos&#45;&gt;rep_11 -->
+<g id="edge31" class="edge">
+<title>repuestos-&gt;rep_11</title>
+<path fill="none" stroke="#7f8c8d" d="M1290.31,-91.99C1335.88,-76.42 1423.42,-46.52 1471.09,-30.24"/>
+</g>
+<!-- rep_12 -->
+<g id="node50" class="node">
+<title>rep_12</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="1606" cy="-18" rx="33.32" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1606" y="-15.15" font-family="Arial" font-size="9.50" fill="#0e1a24">ubicacion</text>
+</g>
+<!-- repuestos&#45;&gt;rep_12 -->
+<g id="edge32" class="edge">
+<title>repuestos-&gt;rep_12</title>
+<path fill="none" stroke="#7f8c8d" d="M1290.49,-95.49C1365.92,-78.84 1560,-36 1560,-36 1560,-36 1568.96,-32.69 1578.98,-28.99"/>
+</g>
+<!-- rep_13 -->
+<g id="node51" class="node">
+<title>rep_13</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="1691" cy="-18" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1691" y="-15.15" font-family="Arial" font-size="9.50" fill="#0e1a24">activo</text>
+</g>
+<!-- repuestos&#45;&gt;rep_13 -->
+<g id="edge33" class="edge">
+<title>repuestos-&gt;rep_13</title>
+<path fill="none" stroke="#7f8c8d" d="M1290.39,-97.04C1381.32,-81.69 1652,-36 1652,-36 1652,-36 1660.01,-32.51 1668.77,-28.69"/>
+</g>
+<!-- rep_14 -->
+<g id="node52" class="node">
+<title>rep_14</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="1779" cy="-18" rx="36.15" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1779" y="-15.15" font-family="Arial" font-size="9.50" fill="#0e1a24">creado_en</text>
+</g>
+<!-- repuestos&#45;&gt;rep_14 -->
+<g id="edge34" class="edge">
+<title>repuestos-&gt;rep_14</title>
+<path fill="none" stroke="#7f8c8d" d="M1290.34,-97.87C1393.01,-83.42 1730,-36 1730,-36 1730,-36 1739.38,-32.75 1749.93,-29.09"/>
+</g>
+<!-- rep_15 -->
+<g id="node53" class="node">
+<title>rep_15</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="1888" cy="-18" rx="47.43" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1888" y="-15.15" font-family="Arial" font-size="9.50" fill="#0e1a24">actualizado_en</text>
+</g>
+<!-- repuestos&#45;&gt;rep_15 -->
+<g id="edge35" class="edge">
+<title>repuestos-&gt;rep_15</title>
+<path fill="none" stroke="#7f8c8d" d="M1290.29,-98.59C1406.4,-85.08 1828,-36 1828,-36 1828,-36 1838.48,-33.03 1850.68,-29.57"/>
+</g>
+<!-- rep_16 -->
+<g id="node54" class="node">
+<title>rep_16</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="1988" cy="-18" rx="27.67" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1988" y="-15.15" font-family="Arial" font-size="9.50" fill="#0e1a24">version</text>
+</g>
+<!-- repuestos&#45;&gt;rep_16 -->
+<g id="edge36" class="edge">
+<title>repuestos-&gt;rep_16</title>
+<path fill="none" stroke="#7f8c8d" d="M1290.52,-99.16C1422.02,-86.53 1948,-36 1948,-36 1948,-36 1956.21,-32.51 1965.2,-28.69"/>
+</g>
+<!-- ventas -->
+<g id="node4" class="node">
+<title>ventas</title>
+<path fill="#ff6b6b" stroke="#b71c1c" stroke-width="1.6" d="M2550,-497.8C2550,-497.8 2520,-497.8 2520,-497.8 2514,-497.8 2508,-491.8 2508,-485.8 2508,-485.8 2508,-473.8 2508,-473.8 2508,-467.8 2514,-461.8 2520,-461.8 2520,-461.8 2550,-461.8 2550,-461.8 2556,-461.8 2562,-467.8 2562,-473.8 2562,-473.8 2562,-485.8 2562,-485.8 2562,-491.8 2556,-497.8 2550,-497.8"/>
+<text xml:space="preserve" text-anchor="middle" x="2535" y="-476.95" font-family="Arial" font-size="9.50" fill="white">ventas</text>
+</g>
+<!-- rel_ven_vd -->
+<g id="node16" class="node">
+<title>rel_ven_vd</title>
+<polygon fill="#2ecc71" stroke="#1e8449" stroke-width="1.4" points="1754,-403.6 1689.14,-385.6 1754,-367.6 1818.86,-385.6 1754,-403.6"/>
+<text xml:space="preserve" text-anchor="middle" x="1754" y="-382.75" font-family="Arial" font-size="9.50" fill="white">contiene_linea</text>
+</g>
+<!-- ventas&#45;&gt;rel_ven_vd -->
+<g id="edge75" class="edge">
+<title>ventas-&gt;rel_ven_vd</title>
+<path fill="none" stroke="black" d="M2507.21,-476.39C2405.93,-467.6 2062.52,-437.8 2062.52,-437.8 2062.52,-437.8 1831,-403.6 1831,-403.6 1831,-403.6 1809.59,-398.87 1789.34,-394.4"/>
+<text xml:space="preserve" text-anchor="middle" x="2071.26" y="-430.15" font-family="Arial" font-size="8.50" fill="#1b2631">(1,1)</text>
+</g>
+<!-- ven_1 -->
+<g id="node55" class="node">
+<title>ven_1</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="1871" cy="-385.6" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1871" y="-382.75" font-family="Arial" font-size="9.50" fill="#0e1a24">id (PK)</text>
+</g>
+<!-- ventas&#45;&gt;ven_1 -->
+<g id="edge37" class="edge">
+<title>ventas-&gt;ven_1</title>
+<path fill="none" stroke="#7f8c8d" d="M2507.43,-475.79C2420.82,-466.32 2160,-437.8 2160,-437.8 2160,-437.8 1910,-403.6 1910,-403.6 1910,-403.6 1901.99,-400.11 1893.23,-396.29"/>
+</g>
+<!-- ven_2 -->
+<g id="node56" class="node">
+<title>ven_2</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="1965" cy="-385.6" rx="42.4" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1965" y="-382.75" font-family="Arial" font-size="9.50" fill="#0e1a24">numero (UQ)</text>
+</g>
+<!-- ventas&#45;&gt;ven_2 -->
+<g id="edge38" class="edge">
+<title>ventas-&gt;ven_2</title>
+<path fill="none" stroke="#7f8c8d" d="M2507.4,-475.13C2431.8,-465.06 2227,-437.8 2227,-437.8 2227,-437.8 2019,-403.6 2019,-403.6 2019,-403.6 2009.39,-400.57 1998.28,-397.08"/>
+</g>
+<!-- ven_3 -->
+<g id="node57" class="node">
+<title>ven_3</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="2059" cy="-385.6" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="2059" y="-382.75" font-family="Arial" font-size="9.50" fill="#0e1a24">fecha</text>
+</g>
+<!-- ventas&#45;&gt;ven_3 -->
+<g id="edge39" class="edge">
+<title>ventas-&gt;ven_3</title>
+<path fill="none" stroke="#7f8c8d" d="M2507.37,-474.18C2443.3,-463.45 2290,-437.8 2290,-437.8 2290,-437.8 2098,-403.6 2098,-403.6 2098,-403.6 2089.99,-400.11 2081.23,-396.29"/>
+</g>
+<!-- ven_4 -->
+<g id="node58" class="node">
+<title>ven_4</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="2140" cy="-385.6" rx="29.25" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="2140" y="-382.75" font-family="Arial" font-size="9.50" fill="#0e1a24">subtotal</text>
+</g>
+<!-- ventas&#45;&gt;ven_4 -->
+<g id="edge40" class="edge">
+<title>ventas-&gt;ven_4</title>
+<path fill="none" stroke="#7f8c8d" d="M2507.3,-472.9C2424.08,-455.17 2182,-403.6 2182,-403.6 2182,-403.6 2173.38,-400.11 2163.94,-396.29"/>
+</g>
+<!-- ven_5 -->
+<g id="node59" class="node">
+<title>ven_5</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="2230" cy="-385.6" rx="35.52" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="2230" y="-382.75" font-family="Arial" font-size="9.50" fill="#0e1a24">descuento</text>
+</g>
+<!-- ventas&#45;&gt;ven_5 -->
+<g id="edge41" class="edge">
+<title>ventas-&gt;ven_5</title>
+<path fill="none" stroke="#7f8c8d" d="M2507.6,-470.75C2441.56,-451.35 2279,-403.6 2279,-403.6 2279,-403.6 2269.45,-400.29 2258.79,-396.59"/>
+</g>
+<!-- ven_6 -->
+<g id="node60" class="node">
+<title>ven_6</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="2318" cy="-385.6" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="2318" y="-382.75" font-family="Arial" font-size="9.50" fill="#0e1a24">itbms</text>
+</g>
+<!-- ventas&#45;&gt;ven_6 -->
+<g id="edge42" class="edge">
+<title>ventas-&gt;ven_6</title>
+<path fill="none" stroke="#7f8c8d" d="M2507.34,-467.05C2457.56,-445.9 2358,-403.6 2358,-403.6 2358,-403.6 2349.5,-399.99 2340.34,-396.09"/>
+</g>
+<!-- ven_7 -->
+<g id="node61" class="node">
+<title>ven_7</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="2397" cy="-385.6" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="2397" y="-382.75" font-family="Arial" font-size="9.50" fill="#0e1a24">total</text>
+</g>
+<!-- ventas&#45;&gt;ven_7 -->
+<g id="edge43" class="edge">
+<title>ventas-&gt;ven_7</title>
+<path fill="none" stroke="#7f8c8d" d="M2508.39,-461.02C2481.14,-442.81 2439.47,-414.98 2415.58,-399.01"/>
+</g>
+<!-- ven_8 -->
+<g id="node62" class="node">
+<title>ven_8</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="2489" cy="-385.6" rx="39.59" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="2489" y="-382.75" font-family="Arial" font-size="9.50" fill="#0e1a24">forma_pago</text>
+</g>
+<!-- ventas&#45;&gt;ven_8 -->
+<g id="edge44" class="edge">
+<title>ventas-&gt;ven_8</title>
+<path fill="none" stroke="#7f8c8d" d="M2526.13,-461.02C2517.88,-444.49 2505.67,-420.01 2497.53,-403.7"/>
+</g>
+<!-- ven_9 -->
+<g id="node63" class="node">
+<title>ven_9</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="2581" cy="-385.6" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="2581" y="-382.75" font-family="Arial" font-size="9.50" fill="#0e1a24">estado</text>
+</g>
+<!-- ventas&#45;&gt;ven_9 -->
+<g id="edge45" class="edge">
+<title>ventas-&gt;ven_9</title>
+<path fill="none" stroke="#7f8c8d" d="M2543.87,-461.02C2552.22,-444.28 2564.64,-419.39 2572.78,-403.08"/>
+</g>
+<!-- ven_10 -->
+<g id="node64" class="node">
+<title>ven_10</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="2672" cy="-385.6" rx="38.97" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="2672" y="-382.75" font-family="Arial" font-size="9.50" fill="#0e1a24">anulada_en</text>
+</g>
+<!-- ventas&#45;&gt;ven_10 -->
+<g id="edge46" class="edge">
+<title>ventas-&gt;ven_10</title>
+<path fill="none" stroke="#7f8c8d" d="M2561.41,-461.02C2587.39,-443.55 2626.53,-417.2 2650.61,-400.99"/>
+</g>
+<!-- ven_11 -->
+<g id="node65" class="node">
+<title>ven_11</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="2789" cy="-385.6" rx="53.38" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="2789" y="-382.75" font-family="Arial" font-size="9.50" fill="#0e1a24">motivo_anulacion</text>
+</g>
+<!-- ventas&#45;&gt;ven_11 -->
+<g id="edge47" class="edge">
+<title>ventas-&gt;ven_11</title>
+<path fill="none" stroke="#7f8c8d" d="M2562.67,-468.76C2609.08,-451.91 2702.56,-417.98 2753.66,-399.43"/>
+</g>
+<!-- ven_12 -->
+<g id="node66" class="node">
+<title>ven_12</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="2935" cy="-385.6" rx="67.16" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="2935" y="-382.75" font-family="Arial" font-size="9.50" fill="#0e1a24">idempotency_key (UQ)</text>
+</g>
+<!-- ventas&#45;&gt;ven_12 -->
+<g id="edge48" class="edge">
+<title>ventas-&gt;ven_12</title>
+<path fill="none" stroke="#7f8c8d" d="M2562.49,-472.46C2629.12,-457.1 2800,-417.72 2885.18,-398.08"/>
+</g>
+<!-- ven_13 -->
+<g id="node67" class="node">
+<title>ven_13</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="3094" cy="-385.6" rx="66.54" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="3094" y="-382.75" font-family="Arial" font-size="9.50" fill="#0e1a24">orden_id_emitida (UQ)</text>
+</g>
+<!-- ventas&#45;&gt;ven_13 -->
+<g id="edge49" class="edge">
+<title>ventas-&gt;ven_13</title>
+<path fill="none" stroke="#7f8c8d" d="M2562.53,-474.49C2664.52,-458.51 3015,-403.6 3015,-403.6 3015,-403.6 3027.79,-400.85 3043.07,-397.56"/>
+</g>
+<!-- ven_14 -->
+<g id="node68" class="node">
+<title>ven_14</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="3213" cy="-385.6" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="3213" y="-382.75" font-family="Arial" font-size="9.50" fill="#0e1a24">activo</text>
+</g>
+<!-- ventas&#45;&gt;ven_14 -->
+<g id="edge50" class="edge">
+<title>ventas-&gt;ven_14</title>
+<path fill="none" stroke="#7f8c8d" d="M2562.41,-475.57C2684.53,-461.18 3173,-403.6 3173,-403.6 3173,-403.6 3181.5,-399.99 3190.66,-396.09"/>
+</g>
+<!-- ven_15 -->
+<g id="node69" class="node">
+<title>ven_15</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="3301" cy="-385.6" rx="36.15" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="3301" y="-382.75" font-family="Arial" font-size="9.50" fill="#0e1a24">creado_en</text>
+</g>
+<!-- ventas&#45;&gt;ven_15 -->
+<g id="edge51" class="edge">
+<title>ventas-&gt;ven_15</title>
+<path fill="none" stroke="#7f8c8d" d="M2562.74,-476.05C2655.34,-466.85 2948,-437.8 2948,-437.8 2948,-437.8 3253,-403.6 3253,-403.6 3253,-403.6 3261.86,-400.46 3271.97,-396.88"/>
+</g>
+<!-- ven_16 -->
+<g id="node70" class="node">
+<title>ven_16</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="3410" cy="-385.6" rx="47.43" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="3410" y="-382.75" font-family="Arial" font-size="9.50" fill="#0e1a24">actualizado_en</text>
+</g>
+<!-- ventas&#45;&gt;ven_16 -->
+<g id="edge52" class="edge">
+<title>ventas-&gt;ven_16</title>
+<path fill="none" stroke="#7f8c8d" d="M2562.71,-476.42C2664.51,-467.67 3012,-437.8 3012,-437.8 3012,-437.8 3350,-403.6 3350,-403.6 3350,-403.6 3360.48,-400.63 3372.68,-397.17"/>
+</g>
+<!-- ven_17 -->
+<g id="node71" class="node">
+<title>ven_17</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="3510" cy="-385.6" rx="27.67" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="3510" y="-382.75" font-family="Arial" font-size="9.50" fill="#0e1a24">version</text>
+</g>
+<!-- ventas&#45;&gt;ven_17 -->
+<g id="edge53" class="edge">
+<title>ventas-&gt;ven_17</title>
+<path fill="none" stroke="#7f8c8d" d="M2562.45,-476.74C2673.17,-468.42 3081,-437.8 3081,-437.8 3081,-437.8 3470,-403.6 3470,-403.6 3470,-403.6 3478.21,-400.11 3487.2,-396.29"/>
+</g>
+<!-- venta_detalle -->
+<g id="node5" class="node">
+<title>venta_detalle</title>
+<path fill="#ff6b6b" stroke="#b71c1c" stroke-width="1.6" d="M1778.26,-309.4C1778.26,-309.4 1729.74,-309.4 1729.74,-309.4 1723.74,-309.4 1717.74,-303.4 1717.74,-297.4 1717.74,-297.4 1717.74,-285.4 1717.74,-285.4 1717.74,-279.4 1723.74,-273.4 1729.74,-273.4 1729.74,-273.4 1778.26,-273.4 1778.26,-273.4 1784.26,-273.4 1790.26,-279.4 1790.26,-285.4 1790.26,-285.4 1790.26,-297.4 1790.26,-297.4 1790.26,-303.4 1784.26,-309.4 1778.26,-309.4"/>
+<text xml:space="preserve" text-anchor="middle" x="1754" y="-288.55" font-family="Arial" font-size="9.50" fill="white">venta_detalle</text>
+</g>
+<!-- rel_xor_rep -->
+<g id="node17" class="node">
+<title>rel_xor_rep</title>
+<polygon fill="#2ecc71" stroke="#1e8449" stroke-width="1.4" points="1261,-215.2 1194.82,-197.2 1261,-179.2 1327.18,-197.2 1261,-215.2"/>
+<text xml:space="preserve" text-anchor="middle" x="1261" y="-194.35" font-family="Arial" font-size="9.50" fill="white">XOR_repuesto</text>
+</g>
+<!-- venta_detalle&#45;&gt;rel_xor_rep -->
+<g id="edge77" class="edge">
+<title>venta_detalle-&gt;rel_xor_rep</title>
+<path fill="none" stroke="black" d="M1717.04,-284.35C1647.37,-272.95 1503.52,-249.4 1503.52,-249.4 1503.52,-249.4 1339,-215.2 1339,-215.2 1339,-215.2 1317.31,-210.47 1296.8,-206"/>
+<text xml:space="preserve" text-anchor="middle" x="1512.26" y="-241.75" font-family="Arial" font-size="8.50" fill="#1b2631">(0,1)</text>
+</g>
+<!-- rel_xor_srv -->
+<g id="node18" class="node">
+<title>rel_xor_srv</title>
+<polygon fill="#2ecc71" stroke="#1e8449" stroke-width="1.4" points="2256,-215.2 2193.82,-197.2 2256,-179.2 2318.18,-197.2 2256,-215.2"/>
+<text xml:space="preserve" text-anchor="middle" x="2256" y="-194.35" font-family="Arial" font-size="9.50" fill="white">XOR_servicio</text>
+</g>
+<!-- venta_detalle&#45;&gt;rel_xor_srv -->
+<g id="edge79" class="edge">
+<title>venta_detalle-&gt;rel_xor_srv</title>
+<path fill="none" stroke="#566573" stroke-dasharray="5,2" d="M1790.86,-283.92C1894.68,-265.68 2182,-215.2 2182,-215.2 2182,-215.2 2202.58,-210.47 2222.03,-206"/>
+<text xml:space="preserve" text-anchor="middle" x="2052.3" y="-241.75" font-family="Arial" font-size="8.50" fill="#1b2631">(0,1)</text>
+</g>
+<!-- vd_1 -->
+<g id="node72" class="node">
+<title>vd_1</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="1379" cy="-197.2" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1379" y="-194.35" font-family="Arial" font-size="9.50" fill="#0e1a24">id (PK)</text>
+</g>
+<!-- venta_detalle&#45;&gt;vd_1 -->
+<g id="edge54" class="edge">
+<title>venta_detalle-&gt;vd_1</title>
+<path fill="none" stroke="#7f8c8d" d="M1717.08,-282.14C1629.8,-262.6 1418,-215.2 1418,-215.2 1418,-215.2 1409.99,-211.71 1401.23,-207.89"/>
+</g>
+<!-- vd_2 -->
+<g id="node73" class="node">
+<title>vd_2</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="1463" cy="-197.2" rx="32.38" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1463" y="-194.35" font-family="Arial" font-size="9.50" fill="#0e1a24">tipo_item</text>
+</g>
+<!-- venta_detalle&#45;&gt;vd_2 -->
+<g id="edge55" class="edge">
+<title>venta_detalle-&gt;vd_2</title>
+<path fill="none" stroke="#7f8c8d" d="M1717.02,-279.14C1648.12,-258.16 1507,-215.2 1507,-215.2 1507,-215.2 1498.58,-211.95 1489.1,-208.29"/>
+</g>
+<!-- vd_3 -->
+<g id="node74" class="node">
+<title>vd_3</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="1558" cy="-197.2" rx="38.02" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1558" y="-194.35" font-family="Arial" font-size="9.50" fill="#0e1a24">descripcion</text>
+</g>
+<!-- venta_detalle&#45;&gt;vd_3 -->
+<g id="edge56" class="edge">
+<title>venta_detalle-&gt;vd_3</title>
+<path fill="none" stroke="#7f8c8d" d="M1717.13,-273.06C1678.43,-254.85 1618.55,-226.68 1584.35,-210.59"/>
+</g>
+<!-- vd_4 -->
+<g id="node75" class="node">
+<title>vd_4</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="1652" cy="-197.2" rx="30.82" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1652" y="-194.35" font-family="Arial" font-size="9.50" fill="#0e1a24">cantidad</text>
+</g>
+<!-- venta_detalle&#45;&gt;vd_4 -->
+<g id="edge57" class="edge">
+<title>venta_detalle-&gt;vd_4</title>
+<path fill="none" stroke="#7f8c8d" d="M1734.33,-272.62C1715.11,-255.25 1686.2,-229.11 1668.25,-212.89"/>
+</g>
+<!-- vd_5 -->
+<g id="node76" class="node">
+<title>vd_5</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="1754" cy="-197.2" rx="46.49" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1754" y="-194.35" font-family="Arial" font-size="9.50" fill="#0e1a24">precio_unitario</text>
+</g>
+<!-- venta_detalle&#45;&gt;vd_5 -->
+<g id="edge58" class="edge">
+<title>venta_detalle-&gt;vd_5</title>
+<path fill="none" stroke="#7f8c8d" d="M1754,-272.62C1754,-256.19 1754,-231.92 1754,-215.61"/>
+</g>
+<!-- vd_6 -->
+<g id="node77" class="node">
+<title>vd_6</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="1861" cy="-197.2" rx="35.52" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1861" y="-194.35" font-family="Arial" font-size="9.50" fill="#0e1a24">descuento</text>
+</g>
+<!-- venta_detalle&#45;&gt;vd_6 -->
+<g id="edge59" class="edge">
+<title>venta_detalle-&gt;vd_6</title>
+<path fill="none" stroke="#7f8c8d" d="M1774.63,-272.62C1794.67,-255.35 1824.76,-229.43 1843.62,-213.18"/>
+</g>
+<!-- vd_7 -->
+<g id="node78" class="node">
+<title>vd_7</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="1955" cy="-197.2" rx="33.63" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1955" y="-194.35" font-family="Arial" font-size="9.50" fill="#0e1a24">itbms_pct</text>
+</g>
+<!-- venta_detalle&#45;&gt;vd_7 -->
+<g id="edge60" class="edge">
+<title>venta_detalle-&gt;vd_7</title>
+<path fill="none" stroke="#7f8c8d" d="M1790.87,-273.49C1831.33,-254.93 1895.16,-225.65 1930.1,-209.62"/>
+</g>
+<!-- vd_8 -->
+<g id="node79" class="node">
+<title>vd_8</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="2043" cy="-197.2" rx="29.25" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="2043" y="-194.35" font-family="Arial" font-size="9.50" fill="#0e1a24">subtotal</text>
+</g>
+<!-- venta_detalle&#45;&gt;vd_8 -->
+<g id="edge61" class="edge">
+<title>venta_detalle-&gt;vd_8</title>
+<path fill="none" stroke="#7f8c8d" d="M1790.98,-279.14C1859.88,-258.16 2001,-215.2 2001,-215.2 2001,-215.2 2009.62,-211.71 2019.06,-207.89"/>
+</g>
+<!-- vd_9 -->
+<g id="node80" class="node">
+<title>vd_9</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="2133" cy="-197.2" rx="36.15" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="2133" y="-194.35" font-family="Arial" font-size="9.50" fill="#0e1a24">creado_en</text>
+</g>
+<!-- venta_detalle&#45;&gt;vd_9 -->
+<g id="edge62" class="edge">
+<title>venta_detalle-&gt;vd_9</title>
+<path fill="none" stroke="#7f8c8d" d="M1791.01,-281.99C1877.38,-262.37 2085,-215.2 2085,-215.2 2085,-215.2 2093.86,-212.06 2103.97,-208.48"/>
+</g>
+<!-- servicios_ext -->
+<g id="node6" class="node">
+<title>servicios_ext</title>
+<polygon fill="#eaecee" stroke="#566573" stroke-width="1.4" stroke-dasharray="5,2" points="2427.39,-121 2368.61,-121 2368.61,-85 2427.39,-85 2427.39,-121"/>
+<text xml:space="preserve" text-anchor="middle" x="2398" y="-105.85" font-family="Arial" font-size="9.50" fill="#2c3e50">servicios</text>
+<text xml:space="preserve" text-anchor="middle" x="2398" y="-94.45" font-family="Arial" font-size="9.50" fill="#2c3e50">[Bloque 3]</text>
+</g>
+<!-- clientes_ext -->
+<g id="node7" class="node">
+<title>clientes_ext</title>
+<polygon fill="#eaecee" stroke="#566573" stroke-width="1.4" stroke-dasharray="5,2" points="2417.39,-686.2 2358.61,-686.2 2358.61,-650.2 2417.39,-650.2 2417.39,-686.2"/>
+<text xml:space="preserve" text-anchor="middle" x="2388" y="-671.05" font-family="Arial" font-size="9.50" fill="#2c3e50">clientes</text>
+<text xml:space="preserve" text-anchor="middle" x="2388" y="-659.65" font-family="Arial" font-size="9.50" fill="#2c3e50">[Bloque 2]</text>
+</g>
+<!-- rel_cli_ven -->
+<g id="node13" class="node">
+<title>rel_cli_ven</title>
+<polygon fill="#2ecc71" stroke="#1e8449" stroke-width="1.4" points="2388,-592 2334.67,-574 2388,-556 2441.33,-574 2388,-592"/>
+<text xml:space="preserve" text-anchor="middle" x="2388" y="-571.15" font-family="Arial" font-size="9.50" fill="white">compra_en</text>
+</g>
+<!-- clientes_ext&#45;&gt;rel_cli_ven -->
+<g id="edge69" class="edge">
+<title>clientes_ext-&gt;rel_cli_ven</title>
+<path fill="none" stroke="#566573" stroke-dasharray="5,2" d="M2388,-649.86C2388,-633.48 2388,-609.03 2388,-592.58"/>
+<text xml:space="preserve" text-anchor="middle" x="2396.74" y="-618.55" font-family="Arial" font-size="8.50" fill="#1b2631">(1,1)</text>
+</g>
+<!-- usuarios_ext -->
+<g id="node8" class="node">
+<title>usuarios_ext</title>
+<polygon fill="#eaecee" stroke="#566573" stroke-width="1.4" stroke-dasharray="5,2" points="2564.39,-686.2 2505.61,-686.2 2505.61,-650.2 2564.39,-650.2 2564.39,-686.2"/>
+<text xml:space="preserve" text-anchor="middle" x="2535" y="-671.05" font-family="Arial" font-size="9.50" fill="#2c3e50">usuarios</text>
+<text xml:space="preserve" text-anchor="middle" x="2535" y="-659.65" font-family="Arial" font-size="9.50" fill="#2c3e50">[Bloque 1]</text>
+</g>
+<!-- rel_usr_ven -->
+<g id="node14" class="node">
+<title>rel_usr_ven</title>
+<polygon fill="#2ecc71" stroke="#1e8449" stroke-width="1.4" points="2535,-592 2466.6,-574 2535,-556 2603.4,-574 2535,-592"/>
+<text xml:space="preserve" text-anchor="middle" x="2535" y="-571.15" font-family="Arial" font-size="9.50" fill="white">factura_usuario</text>
+</g>
+<!-- usuarios_ext&#45;&gt;rel_usr_ven -->
+<g id="edge71" class="edge">
+<title>usuarios_ext-&gt;rel_usr_ven</title>
+<path fill="none" stroke="#566573" stroke-dasharray="5,2" d="M2535,-649.86C2535,-633.48 2535,-609.03 2535,-592.58"/>
+<text xml:space="preserve" text-anchor="middle" x="2543.74" y="-618.55" font-family="Arial" font-size="8.50" fill="#1b2631">(1,1)</text>
+</g>
+<!-- ordenes_ext -->
+<g id="node9" class="node">
+<title>ordenes_ext</title>
+<polygon fill="#eaecee" stroke="#566573" stroke-width="1.4" stroke-dasharray="5,2" points="2737.33,-686.2 2652.67,-686.2 2652.67,-650.2 2737.33,-650.2 2737.33,-686.2"/>
+<text xml:space="preserve" text-anchor="middle" x="2695" y="-671.05" font-family="Arial" font-size="9.50" fill="#2c3e50">ordenes_trabajo</text>
+<text xml:space="preserve" text-anchor="middle" x="2695" y="-659.65" font-family="Arial" font-size="9.50" fill="#2c3e50">[Bloque 3]</text>
+</g>
+<!-- rel_ord_ven -->
+<g id="node15" class="node">
+<title>rel_ord_ven</title>
+<polygon fill="#2ecc71" stroke="#1e8449" stroke-width="1.4" points="2695,-592 2627.92,-574 2695,-556 2762.08,-574 2695,-592"/>
+<text xml:space="preserve" text-anchor="middle" x="2695" y="-571.15" font-family="Arial" font-size="9.50" fill="white">genera_factura</text>
+</g>
+<!-- ordenes_ext&#45;&gt;rel_ord_ven -->
+<g id="edge73" class="edge">
+<title>ordenes_ext-&gt;rel_ord_ven</title>
+<path fill="none" stroke="#566573" stroke-dasharray="5,2" d="M2695,-649.86C2695,-633.48 2695,-609.03 2695,-592.58"/>
+<text xml:space="preserve" text-anchor="middle" x="2703.74" y="-618.55" font-family="Arial" font-size="8.50" fill="#1b2631">(0,1)</text>
+</g>
+<!-- rel_cat_rep&#45;&gt;repuestos -->
+<g id="edge64" class="edge">
+<title>rel_cat_rep-&gt;repuestos</title>
+<path fill="none" stroke="black" d="M2394.55,-182.75C2378.25,-167.58 2354,-145 2354,-145 2354,-145 1465.02,-111.65 1290.52,-105.11"/>
+<text xml:space="preserve" text-anchor="middle" x="2373.97" y="-147.55" font-family="Arial" font-size="8.50" fill="#1b2631">(0,N)</text>
+</g>
+<!-- rel_cat_srv&#45;&gt;servicios_ext -->
+<g id="edge66" class="edge">
+<title>rel_cat_srv-&gt;servicios_ext</title>
+<path fill="none" stroke="#566573" stroke-dasharray="5,2" d="M2547.87,-184.34C2517.29,-167.94 2462.04,-138.33 2427.84,-120"/>
+<text xml:space="preserve" text-anchor="middle" x="2498.6" y="-147.55" font-family="Arial" font-size="8.50" fill="#1b2631">(0,N)</text>
+</g>
+<!-- rel_prv_rep&#45;&gt;repuestos -->
+<g id="edge68" class="edge">
+<title>rel_prv_rep-&gt;repuestos</title>
+<path fill="none" stroke="black" d="M1146.8,-185.62C1168.64,-170.01 1209.77,-140.62 1236.25,-121.69"/>
+<text xml:space="preserve" text-anchor="middle" x="1209.81" y="-147.55" font-family="Arial" font-size="8.50" fill="#1b2631">(0,N)</text>
+</g>
+<!-- rel_cli_ven&#45;&gt;ventas -->
+<g id="edge70" class="edge">
+<title>rel_cli_ven-&gt;ventas</title>
+<path fill="none" stroke="#566573" stroke-dasharray="5,2" d="M2406.32,-561.51C2431.72,-545.58 2477.83,-516.66 2507.41,-498.11"/>
+<text xml:space="preserve" text-anchor="middle" x="2475.35" y="-524.35" font-family="Arial" font-size="8.50" fill="#1b2631">(0,N)</text>
+</g>
+<!-- rel_usr_ven&#45;&gt;ventas -->
+<g id="edge72" class="edge">
+<title>rel_usr_ven-&gt;ventas</title>
+<path fill="none" stroke="#566573" stroke-dasharray="5,2" d="M2535,-555.66C2535,-539.28 2535,-514.83 2535,-498.38"/>
+<text xml:space="preserve" text-anchor="middle" x="2544.44" y="-524.35" font-family="Arial" font-size="8.50" fill="#1b2631">(0,N)</text>
+</g>
+<!-- rel_ord_ven&#45;&gt;ventas -->
+<g id="edge74" class="edge">
+<title>rel_ord_ven-&gt;ventas</title>
+<path fill="none" stroke="#566573" stroke-dasharray="5,2" d="M2674.08,-560.95C2645.54,-544.5 2594.31,-514.98 2562.63,-496.72"/>
+<text xml:space="preserve" text-anchor="middle" x="2629.24" y="-524.35" font-family="Arial" font-size="8.50" fill="#1b2631">(0,N)</text>
+</g>
+<!-- rel_ven_vd&#45;&gt;venta_detalle -->
+<g id="edge76" class="edge">
+<title>rel_ven_vd-&gt;venta_detalle</title>
+<path fill="none" stroke="black" d="M1754,-367.26C1754,-350.88 1754,-326.43 1754,-309.98"/>
+<text xml:space="preserve" text-anchor="middle" x="1763.44" y="-335.95" font-family="Arial" font-size="8.50" fill="#1b2631">(1,N)</text>
+</g>
+<!-- rel_xor_rep&#45;&gt;repuestos -->
+<g id="edge78" class="edge">
+<title>rel_xor_rep-&gt;repuestos</title>
+<path fill="none" stroke="black" d="M1261,-178.86C1261,-162.48 1261,-138.03 1261,-121.58"/>
+<text xml:space="preserve" text-anchor="middle" x="1270.44" y="-147.55" font-family="Arial" font-size="8.50" fill="#1b2631">(0,N)</text>
+</g>
+<!-- rel_xor_srv&#45;&gt;servicios_ext -->
+<g id="edge80" class="edge">
+<title>rel_xor_srv-&gt;servicios_ext</title>
+<path fill="none" stroke="#566573" stroke-dasharray="5,2" d="M2274.27,-184.07C2297.08,-168.93 2333.11,-145 2333.11,-145 2333.11,-145 2352.52,-132.74 2370.1,-121.63"/>
+<text xml:space="preserve" text-anchor="middle" x="2342.56" y="-147.55" font-family="Arial" font-size="8.50" fill="#1b2631">(0,N)</text>
+</g>
+</g>
+</svg>

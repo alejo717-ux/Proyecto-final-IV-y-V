@@ -1,0 +1,719 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="3116pt" height="730pt" viewBox="0.00 0.00 3116.00 730.00">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(36 694.27)">
+<title>Bloque1_Seguridad</title>
+<polygon fill="#f8fafc" stroke="none" points="-36,36 -36,-694.27 3080.29,-694.27 3080.29,36 -36,36"/>
+<text xml:space="preserve" text-anchor="middle" x="1522.15" y="-641.67" font-family="Arial" font-size="14.00">Bloque 1 — Seguridad, Auditoría y Avisos</text>
+<!-- roles -->
+<g id="node1" class="node">
+<title>roles</title>
+<path fill="#ff6b6b" stroke="#b71c1c" stroke-width="1.6" d="M1745.15,-633.47C1745.15,-633.47 1715.15,-633.47 1715.15,-633.47 1709.15,-633.47 1703.15,-627.47 1703.15,-621.47 1703.15,-621.47 1703.15,-609.47 1703.15,-609.47 1703.15,-603.47 1709.15,-597.47 1715.15,-597.47 1715.15,-597.47 1745.15,-597.47 1745.15,-597.47 1751.15,-597.47 1757.15,-603.47 1757.15,-609.47 1757.15,-609.47 1757.15,-621.47 1757.15,-621.47 1757.15,-627.47 1751.15,-633.47 1745.15,-633.47"/>
+<text xml:space="preserve" text-anchor="middle" x="1730.15" y="-612.62" font-family="Arial" font-size="9.50" fill="white">roles</text>
+</g>
+<!-- rel_rol_perm -->
+<g id="node7" class="node">
+<title>rel_rol_perm</title>
+<polygon fill="#2ecc71" stroke="#1e8449" stroke-width="1.4" points="650.15,-539.27 574.47,-508.47 650.15,-477.67 725.82,-508.47 650.15,-539.27"/>
+<text xml:space="preserve" text-anchor="middle" x="650.15" y="-511.32" font-family="Arial" font-size="9.50" fill="white">tiene_permiso</text>
+<text xml:space="preserve" text-anchor="middle" x="650.15" y="-499.92" font-family="Arial" font-size="9.50" fill="white">(N:M)</text>
+</g>
+<!-- roles&#45;&gt;rel_rol_perm -->
+<g id="edge52" class="edge">
+<title>roles-&gt;rel_rol_perm</title>
+<path fill="none" stroke="black" d="M1702.36,-611.77C1560.15,-597.95 912.47,-534.98 710.49,-515.34"/>
+<text xml:space="preserve" text-anchor="middle" x="1296.32" y="-565.82" font-family="Arial" font-size="8.50" fill="#1b2631">(0,N)</text>
+</g>
+<!-- rel_usr_rol -->
+<g id="node8" class="node">
+<title>rel_usr_rol</title>
+<polygon fill="#2ecc71" stroke="#1e8449" stroke-width="1.4" points="1437.15,-526.47 1393.13,-508.47 1437.15,-490.47 1481.17,-508.47 1437.15,-526.47"/>
+<text xml:space="preserve" text-anchor="middle" x="1437.15" y="-505.62" font-family="Arial" font-size="9.50" fill="white">tiene_rol</text>
+</g>
+<!-- roles&#45;&gt;rel_usr_rol -->
+<g id="edge54" class="edge">
+<title>roles-&gt;rel_usr_rol</title>
+<path fill="none" stroke="black" d="M1702.72,-610.16C1635.74,-599.64 1469.26,-573.47 1469.26,-573.47 1469.26,-573.47 1453.91,-542.88 1444.43,-524"/>
+<text xml:space="preserve" text-anchor="middle" x="1478.7" y="-565.82" font-family="Arial" font-size="8.50" fill="#1b2631">(0,N)</text>
+</g>
+<!-- rel_not_rol -->
+<g id="node11" class="node">
+<title>rel_not_rol</title>
+<polygon fill="#2ecc71" stroke="#1e8449" stroke-width="1.4" points="1959.15,-453.67 1901.95,-422.87 1959.15,-392.07 2016.34,-422.87 1959.15,-453.67"/>
+<text xml:space="preserve" text-anchor="middle" x="1959.15" y="-425.72" font-family="Arial" font-size="9.50" fill="white">dirigida_a</text>
+<text xml:space="preserve" text-anchor="middle" x="1959.15" y="-414.32" font-family="Arial" font-size="9.50" fill="white">(rol)</text>
+</g>
+<!-- roles&#45;&gt;rel_not_rol -->
+<g id="edge60" class="edge">
+<title>roles-&gt;rel_not_rol</title>
+<path fill="none" stroke="black" d="M1702.7,-603.38C1650.96,-582.46 1544.15,-539.27 1544.15,-539.27 1544.15,-539.27 1544.15,-477.67 1544.15,-477.67 1544.15,-477.67 1805.74,-443.76 1913.55,-429.78"/>
+<text xml:space="preserve" text-anchor="middle" x="1634.66" y="-565.82" font-family="Arial" font-size="8.50" fill="#1b2631">(0,N)</text>
+</g>
+<!-- r_1 -->
+<g id="node13" class="node">
+<title>r_1</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="1584.15" cy="-508.47" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1584.15" y="-505.62" font-family="Arial" font-size="9.50" fill="#0e1a24">id (PK)</text>
+</g>
+<!-- roles&#45;&gt;r_1 -->
+<g id="edge1" class="edge">
+<title>roles-&gt;r_1</title>
+<path fill="none" stroke="#7f8c8d" d="M1705.06,-596.84C1673.43,-574.62 1623.15,-539.27 1623.15,-539.27 1623.15,-539.27 1611.81,-530.61 1601.37,-522.63"/>
+</g>
+<!-- r_2 -->
+<g id="node14" class="node">
+<title>r_2</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="1678.15" cy="-508.47" rx="42.4" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1678.15" y="-505.62" font-family="Arial" font-size="9.50" fill="#0e1a24">nombre (UQ)</text>
+</g>
+<!-- roles&#45;&gt;r_2 -->
+<g id="edge2" class="edge">
+<title>roles-&gt;r_2</title>
+<path fill="none" stroke="#7f8c8d" d="M1721.56,-597.13C1711.87,-577.56 1696.2,-545.93 1686.57,-526.49"/>
+</g>
+<!-- r_3 -->
+<g id="node15" class="node">
+<title>r_3</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="1783.15" cy="-508.47" rx="38.02" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1783.15" y="-505.62" font-family="Arial" font-size="9.50" fill="#0e1a24">descripcion</text>
+</g>
+<!-- roles&#45;&gt;r_3 -->
+<g id="edge3" class="edge">
+<title>roles-&gt;r_3</title>
+<path fill="none" stroke="#7f8c8d" d="M1738.9,-597.13C1748.78,-577.56 1764.75,-545.93 1774.56,-526.49"/>
+</g>
+<!-- r_4 -->
+<g id="node16" class="node">
+<title>r_4</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="1873.15" cy="-508.47" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1873.15" y="-505.62" font-family="Arial" font-size="9.50" fill="#0e1a24">activo</text>
+</g>
+<!-- roles&#45;&gt;r_4 -->
+<g id="edge4" class="edge">
+<title>roles-&gt;r_4</title>
+<path fill="none" stroke="#7f8c8d" d="M1754.53,-596.84C1785.27,-574.62 1834.15,-539.27 1834.15,-539.27 1834.15,-539.27 1845.48,-530.61 1855.93,-522.63"/>
+</g>
+<!-- r_5 -->
+<g id="node17" class="node">
+<title>r_5</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="1961.15" cy="-508.47" rx="36.15" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1961.15" y="-505.62" font-family="Arial" font-size="9.50" fill="#0e1a24">creado_en</text>
+</g>
+<!-- roles&#45;&gt;r_5 -->
+<g id="edge5" class="edge">
+<title>roles-&gt;r_5</title>
+<path fill="none" stroke="#7f8c8d" d="M1757.94,-603.05C1809.13,-582.02 1913.15,-539.27 1913.15,-539.27 1913.15,-539.27 1926.49,-530.99 1939.11,-523.15"/>
+</g>
+<!-- r_6 -->
+<g id="node18" class="node">
+<title>r_6</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="2070.15" cy="-508.47" rx="47.43" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="2070.15" y="-505.62" font-family="Arial" font-size="9.50" fill="#0e1a24">actualizado_en</text>
+</g>
+<!-- roles&#45;&gt;r_6 -->
+<g id="edge6" class="edge">
+<title>roles-&gt;r_6</title>
+<path fill="none" stroke="#7f8c8d" d="M1757.76,-607.06C1828.4,-588.09 2010.15,-539.27 2010.15,-539.27 2010.15,-539.27 2026.59,-531.11 2042.25,-523.33"/>
+</g>
+<!-- r_7 -->
+<g id="node19" class="node">
+<title>r_7</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="2170.15" cy="-508.47" rx="27.67" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="2170.15" y="-505.62" font-family="Arial" font-size="9.50" fill="#0e1a24">version</text>
+</g>
+<!-- roles&#45;&gt;r_7 -->
+<g id="edge7" class="edge">
+<title>roles-&gt;r_7</title>
+<path fill="none" stroke="#7f8c8d" d="M1757.64,-609.3C1848.01,-592.31 2130.15,-539.27 2130.15,-539.27 2130.15,-539.27 2141.77,-530.61 2152.49,-522.63"/>
+</g>
+<!-- permisos -->
+<g id="node2" class="node">
+<title>permisos</title>
+<path fill="#ff6b6b" stroke="#b71c1c" stroke-width="1.6" d="M324.42,-364.29C324.42,-364.29 293.88,-364.29 293.88,-364.29 287.88,-364.29 281.88,-358.29 281.88,-352.29 281.88,-352.29 281.88,-340.29 281.88,-340.29 281.88,-334.29 287.88,-328.29 293.88,-328.29 293.88,-328.29 324.42,-328.29 324.42,-328.29 330.42,-328.29 336.42,-334.29 336.42,-340.29 336.42,-340.29 336.42,-352.29 336.42,-352.29 336.42,-358.29 330.42,-364.29 324.42,-364.29"/>
+<text xml:space="preserve" text-anchor="middle" x="309.15" y="-343.44" font-family="Arial" font-size="9.50" fill="white">permisos</text>
+</g>
+<!-- p_1 -->
+<g id="node20" class="node">
+<title>p_1</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="124.15" cy="-222.76" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="124.15" y="-219.91" font-family="Arial" font-size="9.50" fill="#0e1a24">id (PK)</text>
+</g>
+<!-- permisos&#45;&gt;p_1 -->
+<g id="edge8" class="edge">
+<title>permisos-&gt;p_1</title>
+<path fill="none" stroke="#7f8c8d" d="M281.19,-330.07C239.05,-307.12 164.15,-266.32 164.15,-266.32 164.15,-266.32 149.67,-250.91 138.14,-238.64"/>
+</g>
+<!-- p_2 -->
+<g id="node21" class="node">
+<title>p_2</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="216.15" cy="-222.76" rx="39.89" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="216.15" y="-219.91" font-family="Arial" font-size="9.50" fill="#0e1a24">codigo (UQ)</text>
+</g>
+<!-- permisos&#45;&gt;p_2 -->
+<g id="edge9" class="edge">
+<title>permisos-&gt;p_2</title>
+<path fill="none" stroke="#7f8c8d" d="M295.62,-327.62C277.69,-304.18 246.27,-263.13 228.79,-240.28"/>
+</g>
+<!-- p_3 -->
+<g id="node22" class="node">
+<title>p_3</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="309.15" cy="-222.76" rx="27.99" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="309.15" y="-219.91" font-family="Arial" font-size="9.50" fill="#0e1a24">modulo</text>
+</g>
+<!-- permisos&#45;&gt;p_3 -->
+<g id="edge10" class="edge">
+<title>permisos-&gt;p_3</title>
+<path fill="none" stroke="#7f8c8d" d="M309.15,-327.62C309.15,-304.45 309.15,-264.05 309.15,-241.06"/>
+</g>
+<!-- p_4 -->
+<g id="node23" class="node">
+<title>p_4</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="389.15" cy="-222.76" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="389.15" y="-219.91" font-family="Arial" font-size="9.50" fill="#0e1a24">accion</text>
+</g>
+<!-- permisos&#45;&gt;p_4 -->
+<g id="edge11" class="edge">
+<title>permisos-&gt;p_4</title>
+<path fill="none" stroke="#7f8c8d" d="M320.78,-327.62C336.38,-303.92 363.84,-262.2 378.77,-239.52"/>
+</g>
+<!-- p_5 -->
+<g id="node24" class="node">
+<title>p_5</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="479.15" cy="-222.76" rx="38.02" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="479.15" y="-219.91" font-family="Arial" font-size="9.50" fill="#0e1a24">descripcion</text>
+</g>
+<!-- permisos&#45;&gt;p_5 -->
+<g id="edge12" class="edge">
+<title>permisos-&gt;p_5</title>
+<path fill="none" stroke="#7f8c8d" d="M335.85,-327.57C370.94,-304.28 428.15,-266.32 428.15,-266.32 428.15,-266.32 446.36,-251.11 461.02,-238.88"/>
+</g>
+<!-- p_6 -->
+<g id="node25" class="node">
+<title>p_6</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="36.15" cy="-222.76" rx="36.15" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="36.15" y="-219.91" font-family="Arial" font-size="9.50" fill="#0e1a24">creado_en</text>
+</g>
+<!-- permisos&#45;&gt;p_6 -->
+<g id="edge13" class="edge">
+<title>permisos-&gt;p_6</title>
+<path fill="none" stroke="#7f8c8d" d="M281.1,-335.45C220.79,-314.28 84.15,-266.32 84.15,-266.32 84.15,-266.32 67,-251.11 53.2,-238.88"/>
+</g>
+<!-- usuarios -->
+<g id="node3" class="node">
+<title>usuarios</title>
+<path fill="#ff6b6b" stroke="#b71c1c" stroke-width="1.6" d="M1452.15,-364.29C1452.15,-364.29 1422.15,-364.29 1422.15,-364.29 1416.15,-364.29 1410.15,-358.29 1410.15,-352.29 1410.15,-352.29 1410.15,-340.29 1410.15,-340.29 1410.15,-334.29 1416.15,-328.29 1422.15,-328.29 1422.15,-328.29 1452.15,-328.29 1452.15,-328.29 1458.15,-328.29 1464.15,-334.29 1464.15,-340.29 1464.15,-340.29 1464.15,-352.29 1464.15,-352.29 1464.15,-358.29 1458.15,-364.29 1452.15,-364.29"/>
+<text xml:space="preserve" text-anchor="middle" x="1437.15" y="-343.44" font-family="Arial" font-size="9.50" fill="white">usuarios</text>
+</g>
+<!-- rel_usr_bit -->
+<g id="node9" class="node">
+<title>rel_usr_bit</title>
+<polygon fill="#2ecc71" stroke="#1e8449" stroke-width="1.4" points="1580.15,-240.76 1540.12,-222.76 1580.15,-204.76 1620.17,-222.76 1580.15,-240.76"/>
+<text xml:space="preserve" text-anchor="middle" x="1580.15" y="-219.91" font-family="Arial" font-size="9.50" fill="white">registra</text>
+</g>
+<!-- usuarios&#45;&gt;rel_usr_bit -->
+<g id="edge56" class="edge">
+<title>usuarios-&gt;rel_usr_bit</title>
+<path fill="none" stroke="black" d="M1457.94,-327.62C1487.69,-302.34 1541.55,-256.56 1566.63,-235.25"/>
+<text xml:space="preserve" text-anchor="middle" x="1509.53" y="-292.87" font-family="Arial" font-size="8.50" fill="#1b2631">(0,N)</text>
+</g>
+<!-- rel_not_usr -->
+<g id="node10" class="node">
+<title>rel_not_usr</title>
+<polygon fill="#2ecc71" stroke="#1e8449" stroke-width="1.4" points="1835.15,-253.56 1777.95,-222.76 1835.15,-191.96 1892.34,-222.76 1835.15,-253.56"/>
+<text xml:space="preserve" text-anchor="middle" x="1835.15" y="-225.61" font-family="Arial" font-size="9.50" fill="white">dirigida_a</text>
+<text xml:space="preserve" text-anchor="middle" x="1835.15" y="-214.21" font-family="Arial" font-size="9.50" fill="white">(usuario)</text>
+</g>
+<!-- usuarios&#45;&gt;rel_not_usr -->
+<g id="edge58" class="edge">
+<title>usuarios-&gt;rel_not_usr</title>
+<path fill="none" stroke="black" d="M1464.83,-338.63C1543.91,-319.59 1765.15,-266.32 1765.15,-266.32 1765.15,-266.32 1788.86,-251.9 1808.68,-239.85"/>
+<text xml:space="preserve" text-anchor="middle" x="1668.5" y="-292.87" font-family="Arial" font-size="8.50" fill="#1b2631">(0,N)</text>
+</g>
+<!-- isa_usr_mec -->
+<g id="node12" class="node">
+<title>isa_usr_mec</title>
+<polygon fill="#27ae60" stroke="#145a32" stroke-width="1.4" points="1699.15,-266.32 1645.16,-200.98 1753.13,-200.98 1699.15,-266.32"/>
+<text xml:space="preserve" text-anchor="middle" x="1699.15" y="-225.61" font-family="Arial" font-size="9.50" fill="white">ISA</text>
+<text xml:space="preserve" text-anchor="middle" x="1699.15" y="-214.21" font-family="Arial" font-size="9.50" fill="white">(0..1)</text>
+</g>
+<!-- usuarios&#45;&gt;isa_usr_mec -->
+<g id="edge62" class="edge">
+<title>usuarios-&gt;isa_usr_mec</title>
+<path fill="none" stroke="black" d="M1464.81,-334.15C1518.84,-312.38 1633.15,-266.32 1633.15,-266.32 1633.15,-266.32 1656.72,-251.11 1675.69,-238.88"/>
+<text xml:space="preserve" text-anchor="middle" x="1578.49" y="-292.87" font-family="Arial" font-size="8.50" fill="#1b2631">(0,1)</text>
+</g>
+<!-- u_1 -->
+<g id="node27" class="node">
+<title>u_1</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="1944.15" cy="-222.76" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1944.15" y="-219.91" font-family="Arial" font-size="9.50" fill="#0e1a24">id (PK)</text>
+</g>
+<!-- usuarios&#45;&gt;u_1 -->
+<g id="edge15" class="edge">
+<title>usuarios-&gt;u_1</title>
+<path fill="none" stroke="#7f8c8d" d="M1464.67,-340.65C1564.99,-323.72 1905.15,-266.32 1905.15,-266.32 1905.15,-266.32 1919.26,-250.91 1930.51,-238.64"/>
+</g>
+<!-- u_2 -->
+<g id="node28" class="node">
+<title>u_2</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="2060.15" cy="-222.76" rx="64.03" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="2060.15" y="-219.91" font-family="Arial" font-size="9.50" fill="#0e1a24">nombre_usuario (UQ)</text>
+</g>
+<!-- usuarios&#45;&gt;u_2 -->
+<g id="edge16" class="edge">
+<title>usuarios-&gt;u_2</title>
+<path fill="none" stroke="#7f8c8d" d="M1464.82,-341.36C1541.69,-330.43 1752.15,-300.52 1752.15,-300.52 1752.15,-300.52 1984.15,-266.32 1984.15,-266.32 1984.15,-266.32 2010.59,-251.51 2032.28,-239.36"/>
+</g>
+<!-- u_3 -->
+<g id="node29" class="node">
+<title>u_3</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="2204.15" cy="-222.76" rx="54.63" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="2204.15" y="-219.91" font-family="Arial" font-size="9.50" fill="#0e1a24">nombre_completo</text>
+</g>
+<!-- usuarios&#45;&gt;u_3 -->
+<g id="edge17" class="edge">
+<title>usuarios-&gt;u_3</title>
+<path fill="none" stroke="#7f8c8d" d="M1464.59,-342.2C1594.01,-327.6 2137.15,-266.32 2137.15,-266.32 2137.15,-266.32 2160.46,-251.51 2179.58,-239.36"/>
+</g>
+<!-- u_4 -->
+<g id="node30" class="node">
+<title>u_4</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="2323.15" cy="-222.76" rx="39.26" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="2323.15" y="-219.91" font-family="Arial" font-size="9.50" fill="#0e1a24">correo (UQ)</text>
+</g>
+<!-- usuarios&#45;&gt;u_4 -->
+<g id="edge18" class="edge">
+<title>usuarios-&gt;u_4</title>
+<path fill="none" stroke="#7f8c8d" d="M1464.9,-342.67C1609.61,-328.96 2271.15,-266.32 2271.15,-266.32 2271.15,-266.32 2289.72,-251.11 2304.67,-238.88"/>
+</g>
+<!-- u_5 -->
+<g id="node31" class="node">
+<title>u_5</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="580.15" cy="-222.76" rx="38.02" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="580.15" y="-219.91" font-family="Arial" font-size="9.50" fill="#0e1a24">clave_hash</text>
+</g>
+<!-- usuarios&#45;&gt;u_5 -->
+<g id="edge19" class="edge">
+<title>usuarios-&gt;u_5</title>
+<path fill="none" stroke="#7f8c8d" d="M1409.4,-342.58C1267.67,-328.69 631.15,-266.32 631.15,-266.32 631.15,-266.32 612.93,-251.11 598.27,-238.88"/>
+</g>
+<!-- u_6 -->
+<g id="node32" class="node">
+<title>u_6</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="705.15" cy="-222.76" rx="61.53" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="705.15" y="-219.91" font-family="Arial" font-size="9.50" fill="#0e1a24">debe_cambiar_clave</text>
+</g>
+<!-- usuarios&#45;&gt;u_6 -->
+<g id="edge20" class="edge">
+<title>usuarios-&gt;u_6</title>
+<path fill="none" stroke="#7f8c8d" d="M1409.71,-342C1285.18,-327.05 779.15,-266.32 779.15,-266.32 779.15,-266.32 753.4,-251.51 732.28,-239.36"/>
+</g>
+<!-- u_7 -->
+<g id="node33" class="node">
+<title>u_7</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="841.15" cy="-222.76" rx="49.93" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="841.15" y="-219.91" font-family="Arial" font-size="9.50" fill="#0e1a24">intentos_fallidos</text>
+</g>
+<!-- usuarios&#45;&gt;u_7 -->
+<g id="edge21" class="edge">
+<title>usuarios-&gt;u_7</title>
+<path fill="none" stroke="#7f8c8d" d="M1409.61,-341.21C1300.47,-325.04 904.15,-266.32 904.15,-266.32 904.15,-266.32 881.94,-251.31 863.89,-239.12"/>
+</g>
+<!-- u_8 -->
+<g id="node34" class="node">
+<title>u_8</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="969.15" cy="-222.76" rx="52.77" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="969.15" y="-219.91" font-family="Arial" font-size="9.50" fill="#0e1a24">bloqueado_hasta</text>
+</g>
+<!-- usuarios&#45;&gt;u_8 -->
+<g id="edge22" class="edge">
+<title>usuarios-&gt;u_8</title>
+<path fill="none" stroke="#7f8c8d" d="M1409.45,-339.87C1318.4,-322.02 1034.15,-266.32 1034.15,-266.32 1034.15,-266.32 1011.23,-251.31 992.61,-239.12"/>
+</g>
+<!-- u_9 -->
+<g id="node35" class="node">
+<title>u_9</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="1092.15" cy="-222.76" rx="45.54" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1092.15" y="-219.91" font-family="Arial" font-size="9.50" fill="#0e1a24">ultimo_acceso</text>
+</g>
+<!-- usuarios&#45;&gt;u_9 -->
+<g id="edge23" class="edge">
+<title>usuarios-&gt;u_9</title>
+<path fill="none" stroke="#7f8c8d" d="M1409.37,-337.65C1337.34,-317.83 1150.15,-266.32 1150.15,-266.32 1150.15,-266.32 1129.7,-251.31 1113.09,-239.12"/>
+</g>
+<!-- u_10 -->
+<g id="node36" class="node">
+<title>u_10</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="1190.15" cy="-222.76" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1190.15" y="-219.91" font-family="Arial" font-size="9.50" fill="#0e1a24">activo</text>
+</g>
+<!-- usuarios&#45;&gt;u_10 -->
+<g id="edge24" class="edge">
+<title>usuarios-&gt;u_10</title>
+<path fill="none" stroke="#7f8c8d" d="M1409.53,-334.81C1352.95,-313.32 1229.15,-266.32 1229.15,-266.32 1229.15,-266.32 1215.03,-250.91 1203.79,-238.64"/>
+</g>
+<!-- u_11 -->
+<g id="node37" class="node">
+<title>u_11</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="1278.15" cy="-222.76" rx="36.15" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1278.15" y="-219.91" font-family="Arial" font-size="9.50" fill="#0e1a24">creado_en</text>
+</g>
+<!-- usuarios&#45;&gt;u_11 -->
+<g id="edge25" class="edge">
+<title>usuarios-&gt;u_11</title>
+<path fill="none" stroke="#7f8c8d" d="M1412.46,-327.57C1380.03,-304.28 1327.15,-266.32 1327.15,-266.32 1327.15,-266.32 1309.64,-251.11 1295.56,-238.88"/>
+</g>
+<!-- u_12 -->
+<g id="node38" class="node">
+<title>u_12</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="1387.15" cy="-222.76" rx="47.43" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1387.15" y="-219.91" font-family="Arial" font-size="9.50" fill="#0e1a24">actualizado_en</text>
+</g>
+<!-- usuarios&#45;&gt;u_12 -->
+<g id="edge26" class="edge">
+<title>usuarios-&gt;u_12</title>
+<path fill="none" stroke="#7f8c8d" d="M1429.88,-327.62C1420.34,-304.45 1403.72,-264.05 1394.26,-241.06"/>
+</g>
+<!-- u_13 -->
+<g id="node39" class="node">
+<title>u_13</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="1487.15" cy="-222.76" rx="27.67" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1487.15" y="-219.91" font-family="Arial" font-size="9.50" fill="#0e1a24">version</text>
+</g>
+<!-- usuarios&#45;&gt;u_13 -->
+<g id="edge27" class="edge">
+<title>usuarios-&gt;u_13</title>
+<path fill="none" stroke="#7f8c8d" d="M1444.42,-327.62C1454,-304.32 1470.76,-263.59 1480.19,-240.67"/>
+</g>
+<!-- bitacora -->
+<g id="node4" class="node">
+<title>bitacora</title>
+<path fill="#ff6b6b" stroke="#b71c1c" stroke-width="1.6" d="M1479.15,-121C1479.15,-121 1449.15,-121 1449.15,-121 1443.15,-121 1437.15,-115 1437.15,-109 1437.15,-109 1437.15,-97 1437.15,-97 1437.15,-91 1443.15,-85 1449.15,-85 1449.15,-85 1479.15,-85 1479.15,-85 1485.15,-85 1491.15,-91 1491.15,-97 1491.15,-97 1491.15,-109 1491.15,-109 1491.15,-115 1485.15,-121 1479.15,-121"/>
+<text xml:space="preserve" text-anchor="middle" x="1464.15" y="-100.15" font-family="Arial" font-size="9.50" fill="white">bitacora</text>
+</g>
+<!-- b_1 -->
+<g id="node40" class="node">
+<title>b_1</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="911.15" cy="-18" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="911.15" y="-15.15" font-family="Arial" font-size="9.50" fill="#0e1a24">id (PK)</text>
+</g>
+<!-- bitacora&#45;&gt;b_1 -->
+<g id="edge28" class="edge">
+<title>bitacora-&gt;b_1</title>
+<path fill="none" stroke="#7f8c8d" d="M1436.51,-98.45C1329.75,-84.74 950.15,-36 950.15,-36 950.15,-36 942.14,-32.51 933.38,-28.69"/>
+</g>
+<!-- b_2 -->
+<g id="node41" class="node">
+<title>b_2</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="1013.15" cy="-18" rx="50.25" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1013.15" y="-15.15" font-family="Arial" font-size="9.50" fill="#0e1a24">usuario_nombre</text>
+</g>
+<!-- bitacora&#45;&gt;b_2 -->
+<g id="edge29" class="edge">
+<title>bitacora-&gt;b_2</title>
+<path fill="none" stroke="#7f8c8d" d="M1436.48,-97.31C1347.61,-82.23 1075.15,-36 1075.15,-36 1075.15,-36 1064.72,-33.14 1052.41,-29.77"/>
+</g>
+<!-- b_3 -->
+<g id="node42" class="node">
+<title>b_3</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="1115.15" cy="-18" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1115.15" y="-15.15" font-family="Arial" font-size="9.50" fill="#0e1a24">fecha</text>
+</g>
+<!-- bitacora&#45;&gt;b_3 -->
+<g id="edge30" class="edge">
+<title>bitacora-&gt;b_3</title>
+<path fill="none" stroke="#7f8c8d" d="M1436.36,-96.08C1360.27,-79.89 1154.15,-36 1154.15,-36 1154.15,-36 1146.14,-32.51 1137.38,-28.69"/>
+</g>
+<!-- b_4 -->
+<g id="node43" class="node">
+<title>b_4</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="1194.15" cy="-18" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1194.15" y="-15.15" font-family="Arial" font-size="9.50" fill="#0e1a24">accion</text>
+</g>
+<!-- bitacora&#45;&gt;b_4 -->
+<g id="edge31" class="edge">
+<title>bitacora-&gt;b_4</title>
+<path fill="none" stroke="#7f8c8d" d="M1436.4,-94.04C1375.23,-76.48 1234.15,-36 1234.15,-36 1234.15,-36 1225.65,-32.39 1216.49,-28.49"/>
+</g>
+<!-- b_5 -->
+<g id="node44" class="node">
+<title>b_5</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="1274.15" cy="-18" rx="28" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1274.15" y="-15.15" font-family="Arial" font-size="9.50" fill="#0e1a24">entidad</text>
+</g>
+<!-- bitacora&#45;&gt;b_5 -->
+<g id="edge32" class="edge">
+<title>bitacora-&gt;b_5</title>
+<path fill="none" stroke="#7f8c8d" d="M1436.52,-89.93C1398.85,-73.48 1332.06,-44.3 1297.04,-29"/>
+</g>
+<!-- b_6 -->
+<g id="node45" class="node">
+<title>b_6</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="1363.15" cy="-18" rx="35.52" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1363.15" y="-15.15" font-family="Arial" font-size="9.50" fill="#0e1a24">entidad_id</text>
+</g>
+<!-- bitacora&#45;&gt;b_6 -->
+<g id="edge33" class="edge">
+<title>bitacora-&gt;b_6</title>
+<path fill="none" stroke="#7f8c8d" d="M1442.73,-84.4C1424.43,-69.36 1398.4,-47.97 1381.16,-33.8"/>
+</g>
+<!-- b_7 -->
+<g id="node46" class="node">
+<title>b_7</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="1464.15" cy="-18" rx="40.85" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1464.15" y="-15.15" font-family="Arial" font-size="9.50" fill="#0e1a24">metodo_http</text>
+</g>
+<!-- bitacora&#45;&gt;b_7 -->
+<g id="edge34" class="edge">
+<title>bitacora-&gt;b_7</title>
+<path fill="none" stroke="#7f8c8d" d="M1464.15,-84.4C1464.15,-70.22 1464.15,-50.39 1464.15,-36.29"/>
+</g>
+<!-- b_8 -->
+<g id="node47" class="node">
+<title>b_8</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="1557.15" cy="-18" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1557.15" y="-15.15" font-family="Arial" font-size="9.50" fill="#0e1a24">ruta</text>
+</g>
+<!-- bitacora&#45;&gt;b_8 -->
+<g id="edge35" class="edge">
+<title>bitacora-&gt;b_8</title>
+<path fill="none" stroke="#7f8c8d" d="M1483.87,-84.4C1501.04,-69.08 1525.59,-47.16 1541.46,-33"/>
+</g>
+<!-- b_9 -->
+<g id="node48" class="node">
+<title>b_9</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="1648.15" cy="-18" rx="38.65" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1648.15" y="-15.15" font-family="Arial" font-size="9.50" fill="#0e1a24">codigo_http</text>
+</g>
+<!-- bitacora&#45;&gt;b_9 -->
+<g id="edge36" class="edge">
+<title>bitacora-&gt;b_9</title>
+<path fill="none" stroke="#7f8c8d" d="M1491.69,-89.57C1526.58,-73.84 1586.32,-46.89 1621.01,-31.24"/>
+</g>
+<!-- b_10 -->
+<g id="node49" class="node">
+<title>b_10</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="1739.15" cy="-18" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1739.15" y="-15.15" font-family="Arial" font-size="9.50" fill="#0e1a24">ip</text>
+</g>
+<!-- bitacora&#45;&gt;b_10 -->
+<g id="edge37" class="edge">
+<title>bitacora-&gt;b_10</title>
+<path fill="none" stroke="#7f8c8d" d="M1491.56,-94.3C1553.55,-76.89 1699.15,-36 1699.15,-36 1699.15,-36 1707.64,-32.39 1716.81,-28.49"/>
+</g>
+<!-- b_11 -->
+<g id="node50" class="node">
+<title>b_11</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="1821.15" cy="-18" rx="29.56" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1821.15" y="-15.15" font-family="Arial" font-size="9.50" fill="#0e1a24">trace_id</text>
+</g>
+<!-- bitacora&#45;&gt;b_11 -->
+<g id="edge38" class="edge">
+<title>bitacora-&gt;b_11</title>
+<path fill="none" stroke="#7f8c8d" d="M1491.74,-96.2C1568.36,-80.1 1778.15,-36 1778.15,-36 1778.15,-36 1786.98,-32.51 1796.63,-28.69"/>
+</g>
+<!-- b_12 -->
+<g id="node51" class="node">
+<title>b_12</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="1903.15" cy="-18" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1903.15" y="-15.15" font-family="Arial" font-size="9.50" fill="#0e1a24">detalle</text>
+</g>
+<!-- bitacora&#45;&gt;b_12 -->
+<g id="edge39" class="edge">
+<title>bitacora-&gt;b_12</title>
+<path fill="none" stroke="#7f8c8d" d="M1491.89,-97.41C1582.37,-82.44 1863.15,-36 1863.15,-36 1863.15,-36 1871.64,-32.39 1880.81,-28.49"/>
+</g>
+<!-- notificaciones -->
+<g id="node5" class="node">
+<title>notificaciones</title>
+<path fill="#ff6b6b" stroke="#b71c1c" stroke-width="1.6" d="M2424.93,-121C2424.93,-121 2375.37,-121 2375.37,-121 2369.37,-121 2363.37,-115 2363.37,-109 2363.37,-109 2363.37,-97 2363.37,-97 2363.37,-91 2369.37,-85 2375.37,-85 2375.37,-85 2424.93,-85 2424.93,-85 2430.93,-85 2436.93,-91 2436.93,-97 2436.93,-97 2436.93,-109 2436.93,-109 2436.93,-115 2430.93,-121 2424.93,-121"/>
+<text xml:space="preserve" text-anchor="middle" x="2400.15" y="-100.15" font-family="Arial" font-size="9.50" fill="white">notificaciones</text>
+</g>
+<!-- n_1 -->
+<g id="node52" class="node">
+<title>n_1</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="1982.15" cy="-18" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1982.15" y="-15.15" font-family="Arial" font-size="9.50" fill="#0e1a24">id (PK)</text>
+</g>
+<!-- notificaciones&#45;&gt;n_1 -->
+<g id="edge40" class="edge">
+<title>notificaciones-&gt;n_1</title>
+<path fill="none" stroke="#7f8c8d" d="M2362.87,-95.49C2267.5,-78.84 2022.15,-36 2022.15,-36 2022.15,-36 2013.65,-32.39 2004.49,-28.49"/>
+</g>
+<!-- n_2 -->
+<g id="node53" class="node">
+<title>n_2</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="2061.15" cy="-18" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="2061.15" y="-15.15" font-family="Arial" font-size="9.50" fill="#0e1a24">tipo</text>
+</g>
+<!-- notificaciones&#45;&gt;n_2 -->
+<g id="edge41" class="edge">
+<title>notificaciones-&gt;n_2</title>
+<path fill="none" stroke="#7f8c8d" d="M2362.58,-93.71C2282.28,-75.98 2101.15,-36 2101.15,-36 2101.15,-36 2092.65,-32.39 2083.49,-28.49"/>
+</g>
+<!-- n_3 -->
+<g id="node54" class="node">
+<title>n_3</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="2147.15" cy="-18" rx="33.95" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="2147.15" y="-15.15" font-family="Arial" font-size="9.50" fill="#0e1a24">severidad</text>
+</g>
+<!-- notificaciones&#45;&gt;n_3 -->
+<g id="edge42" class="edge">
+<title>notificaciones-&gt;n_3</title>
+<path fill="none" stroke="#7f8c8d" d="M2362.84,-90.05C2303.48,-71.03 2194.15,-36 2194.15,-36 2194.15,-36 2184.99,-32.69 2174.76,-28.99"/>
+</g>
+<!-- n_4 -->
+<g id="node55" class="node">
+<title>n_4</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="2233.15" cy="-18" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="2233.15" y="-15.15" font-family="Arial" font-size="9.50" fill="#0e1a24">titulo</text>
+</g>
+<!-- notificaciones&#45;&gt;n_4 -->
+<g id="edge43" class="edge">
+<title>notificaciones-&gt;n_4</title>
+<path fill="none" stroke="#7f8c8d" d="M2364.73,-84.4C2331.22,-67.74 2282.03,-43.3 2254.27,-29.5"/>
+</g>
+<!-- n_5 -->
+<g id="node56" class="node">
+<title>n_5</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="2316.15" cy="-18" rx="30.81" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="2316.15" y="-15.15" font-family="Arial" font-size="9.50" fill="#0e1a24">mensaje</text>
+</g>
+<!-- notificaciones&#45;&gt;n_5 -->
+<g id="edge44" class="edge">
+<title>notificaciones-&gt;n_5</title>
+<path fill="none" stroke="#7f8c8d" d="M2382.33,-84.4C2367.21,-69.46 2345.74,-48.24 2331.4,-34.07"/>
+</g>
+<!-- n_6 -->
+<g id="node57" class="node">
+<title>n_6</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="2400.15" cy="-18" rx="28" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="2400.15" y="-15.15" font-family="Arial" font-size="9.50" fill="#0e1a24">entidad</text>
+</g>
+<!-- notificaciones&#45;&gt;n_6 -->
+<g id="edge45" class="edge">
+<title>notificaciones-&gt;n_6</title>
+<path fill="none" stroke="#7f8c8d" d="M2400.15,-84.4C2400.15,-70.22 2400.15,-50.39 2400.15,-36.29"/>
+</g>
+<!-- n_7 -->
+<g id="node58" class="node">
+<title>n_7</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="2489.15" cy="-18" rx="35.52" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="2489.15" y="-15.15" font-family="Arial" font-size="9.50" fill="#0e1a24">entidad_id</text>
+</g>
+<!-- notificaciones&#45;&gt;n_7 -->
+<g id="edge46" class="edge">
+<title>notificaciones-&gt;n_7</title>
+<path fill="none" stroke="#7f8c8d" d="M2419.02,-84.4C2434.94,-69.55 2457.5,-48.51 2472.69,-34.34"/>
+</g>
+<!-- n_8 -->
+<g id="node59" class="node">
+<title>n_8</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="2589.15" cy="-18" rx="39.28" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="2589.15" y="-15.15" font-family="Arial" font-size="9.50" fill="#0e1a24">clave_unica</text>
+</g>
+<!-- notificaciones&#45;&gt;n_8 -->
+<g id="edge47" class="edge">
+<title>notificaciones-&gt;n_8</title>
+<path fill="none" stroke="#7f8c8d" d="M2437.49,-85.6C2473.96,-69.59 2528.62,-45.58 2561.39,-31.19"/>
+</g>
+<!-- n_9 -->
+<g id="node60" class="node">
+<title>n_9</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="2680.15" cy="-18" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="2680.15" y="-15.15" font-family="Arial" font-size="9.50" fill="#0e1a24">leida</text>
+</g>
+<!-- notificaciones&#45;&gt;n_9 -->
+<g id="edge48" class="edge">
+<title>notificaciones-&gt;n_9</title>
+<path fill="none" stroke="#7f8c8d" d="M2437.54,-91.76C2505.23,-73.22 2641.15,-36 2641.15,-36 2641.15,-36 2649.15,-32.51 2657.91,-28.69"/>
+</g>
+<!-- n_10 -->
+<g id="node61" class="node">
+<title>n_10</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="2763.15" cy="-18" rx="30.82" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="2763.15" y="-15.15" font-family="Arial" font-size="9.50" fill="#0e1a24">leida_en</text>
+</g>
+<!-- notificaciones&#45;&gt;n_10 -->
+<g id="edge49" class="edge">
+<title>notificaciones-&gt;n_10</title>
+<path fill="none" stroke="#7f8c8d" d="M2437.48,-94.3C2521.89,-76.89 2720.15,-36 2720.15,-36 2720.15,-36 2728.67,-32.63 2738.13,-28.89"/>
+</g>
+<!-- n_11 -->
+<g id="node62" class="node">
+<title>n_11</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="2883.15" cy="-18" rx="64.35" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="2883.15" y="-15.15" font-family="Arial" font-size="9.50" fill="#0e1a24">clave_pendiente (UQ)</text>
+</g>
+<!-- notificaciones&#45;&gt;n_11 -->
+<g id="edge50" class="edge">
+<title>notificaciones-&gt;n_11</title>
+<path fill="none" stroke="#7f8c8d" d="M2437.61,-95.91C2538.12,-79.57 2806.15,-36 2806.15,-36 2806.15,-36 2818.85,-33.19 2833.95,-29.86"/>
+</g>
+<!-- n_12 -->
+<g id="node63" class="node">
+<title>n_12</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="3008.15" cy="-18" rx="36.15" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="3008.15" y="-15.15" font-family="Arial" font-size="9.50" fill="#0e1a24">creado_en</text>
+</g>
+<!-- notificaciones&#45;&gt;n_12 -->
+<g id="edge51" class="edge">
+<title>notificaciones-&gt;n_12</title>
+<path fill="none" stroke="#7f8c8d" d="M2437.32,-97.62C2562.4,-82.88 2960.15,-36 2960.15,-36 2960.15,-36 2969.01,-32.86 2979.12,-29.28"/>
+</g>
+<!-- mecanicos_ext -->
+<g id="node6" class="node">
+<title>mecanicos_ext</title>
+<polygon fill="#eaecee" stroke="#566573" stroke-width="1.4" stroke-dasharray="5,2" points="1729.85,-121 1668.44,-121 1668.44,-85 1729.85,-85 1729.85,-121"/>
+<text xml:space="preserve" text-anchor="middle" x="1699.15" y="-105.85" font-family="Arial" font-size="9.50" fill="#2c3e50">mecanicos</text>
+<text xml:space="preserve" text-anchor="middle" x="1699.15" y="-94.45" font-family="Arial" font-size="9.50" fill="#2c3e50">[Bloque 2]</text>
+</g>
+<!-- rel_rol_perm&#45;&gt;permisos -->
+<g id="edge53" class="edge">
+<title>rel_rol_perm-&gt;permisos</title>
+<path fill="none" stroke="black" d="M615.57,-491.23C547.84,-459.42 398.91,-389.46 337,-360.38"/>
+<text xml:space="preserve" text-anchor="middle" x="539.56" y="-420.32" font-family="Arial" font-size="8.50" fill="#1b2631">(0,N)</text>
+</g>
+<!-- rp_1 -->
+<g id="node26" class="node">
+<title>rp_1</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="650.15" cy="-346.29" rx="60.22" ry="21.78"/>
+<text xml:space="preserve" text-anchor="middle" x="650.15" y="-349.14" font-family="Arial" font-size="9.50" fill="#0e1a24">creado_en</text>
+<text xml:space="preserve" text-anchor="middle" x="650.15" y="-337.74" font-family="Arial" font-size="9.50" fill="#0e1a24">(en rol_permiso)</text>
+</g>
+<!-- rel_rol_perm&#45;&gt;rp_1 -->
+<g id="edge14" class="edge">
+<title>rel_rol_perm-&gt;rp_1</title>
+<path fill="none" stroke="#566573" stroke-dasharray="1,5" d="M650.15,-476.97C650.15,-445.2 650.15,-396.27 650.15,-368.48"/>
+</g>
+<!-- rel_usr_rol&#45;&gt;usuarios -->
+<g id="edge55" class="edge">
+<title>rel_usr_rol-&gt;usuarios</title>
+<path fill="none" stroke="black" d="M1437.15,-489.72C1437.15,-458.77 1437.15,-395.31 1437.15,-364.64"/>
+<text xml:space="preserve" text-anchor="middle" x="1445.89" y="-420.32" font-family="Arial" font-size="8.50" fill="#1b2631">(1,1)</text>
+</g>
+<!-- rel_usr_bit&#45;&gt;bitacora -->
+<g id="edge57" class="edge">
+<title>rel_usr_bit-&gt;bitacora</title>
+<path fill="none" stroke="black" d="M1568.17,-209.6C1547.56,-188.68 1505.32,-145.8 1481.49,-121.61"/>
+<text xml:space="preserve" text-anchor="middle" x="1520.5" y="-147.55" font-family="Arial" font-size="8.50" fill="#1b2631">(0,1)</text>
+</g>
+<!-- rel_not_usr&#45;&gt;notificaciones -->
+<g id="edge59" class="edge">
+<title>rel_not_usr-&gt;notificaciones</title>
+<path fill="none" stroke="black" d="M1861.61,-205.67C1881.43,-193.62 1905.15,-179.2 1905.15,-179.2 1905.15,-179.2 2247.82,-127.14 2362.94,-109.65"/>
+<text xml:space="preserve" text-anchor="middle" x="2131.75" y="-147.55" font-family="Arial" font-size="8.50" fill="#1b2631">(0,1)</text>
+</g>
+<!-- rel_not_rol&#45;&gt;notificaciones -->
+<g id="edge61" class="edge">
+<title>rel_not_rol-&gt;notificaciones</title>
+<path fill="none" stroke="black" d="M1992.49,-409.41C2091.2,-372.49 2375.15,-266.32 2375.15,-266.32 2375.15,-266.32 2390.94,-163.75 2397.42,-121.68"/>
+<text xml:space="preserve" text-anchor="middle" x="2316.74" y="-292.87" font-family="Arial" font-size="8.50" fill="#1b2631">(0,1)</text>
+</g>
+<!-- isa_usr_mec&#45;&gt;mecanicos_ext -->
+<g id="edge63" class="edge">
+<title>isa_usr_mec-&gt;mecanicos_ext</title>
+<path fill="none" stroke="#566573" stroke-dasharray="5,2" d="M1699.15,-200.43C1699.15,-181.48 1699.15,-153.63 1699.15,-132.72"/>
+<polygon fill="#566573" stroke="#566573" points="1702.65,-132.85 1699.15,-122.85 1695.65,-132.85 1702.65,-132.85"/>
+<text xml:space="preserve" text-anchor="middle" x="1724.19" y="-147.55" font-family="Arial" font-size="8.50" fill="#1b2631">es_mecanico</text>
+</g>
+</g>
+</svg>
