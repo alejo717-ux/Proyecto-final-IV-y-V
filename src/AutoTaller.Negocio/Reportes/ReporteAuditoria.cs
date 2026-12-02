@@ -1,64 +1,44 @@
 using System.Globalization;
-using System.Text;
-using AutoTaller.Entidades.Seguridad;
+using AutoTaller.Datos.Seguridad;
 
 namespace AutoTaller.Negocio.Reportes;
 
-public static class ReporteAuditoria
+public sealed class ReporteAuditoria : ReporteBase
 {
-    public static string GenerarResumenTexto(IEnumerable<BitacoraEntrada> entradas)
+    private readonly BitacoraBD bitacoraBD;
+
+    public ReporteAuditoria(BitacoraBD bitacoraBD)
     {
-        var lista = entradas.ToList();
-        var sb = new StringBuilder();
-
-        sb.AppendLine("=== REPORTE DE AUDITORÍA / BITÁCORA (AUTOTALLER) ===");
-        sb.AppendLine($"Generado (UTC): {DateTime.UtcNow.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture)}");
-        sb.AppendLine($"Total de registros: {lista.Count}");
-        sb.AppendLine(new string('-', 60));
-
-        foreach (var e in lista)
-        {
-            string fecha = e.Fecha.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture);
-            string usuario = string.IsNullOrWhiteSpace(e.UsuarioLogin) ? "(anónimo)" : e.UsuarioLogin;
-            string entidad = string.IsNullOrWhiteSpace(e.Entidad) ? "-" : $"{e.Entidad}#{e.EntidadId ?? "?"}";
-            string estadoHttp = e.CodigoHttp.HasValue ? e.CodigoHttp.Value.ToString() : "-";
-
-            sb.AppendLine($"[{fecha}] {usuario} | {e.Accion} | {entidad} | HTTP {estadoHttp} | {e.Detalle ?? ""}");
-        }
-
-        return sb.ToString();
+        this.bitacoraBD = bitacoraBD;
     }
 
-    public static byte[] ExportarCsvUtf8(IEnumerable<BitacoraEntrada> entradas)
+    public override string Codigo => "auditoria";
+    protected override string Titulo => "Reporte de Auditoría y Bitácora";
+    protected override IReadOnlyList<string> Encabezados =>
+    [
+        "Id", "Fecha", "UsuarioId", "UsuarioLogin", "Accion",
+        "Entidad", "EntidadId", "Ruta", "CodigoHttp", "Ip", "Detalle"
+    ];
+
+    protected override async Task<IReadOnlyList<IReadOnlyList<string>>> ObtenerFilas(DateTime? desde, DateTime? hasta)
     {
-        var sb = new StringBuilder();
-        sb.AppendLine("Id,FechaUtc,UsuarioId,UsuarioLogin,Accion,Entidad,EntidadId,Ruta,CodigoHttp,Ip,Detalle");
+        var entradas = await bitacoraBD.Listar(top: 200, desde: desde, hasta: hasta);
 
-        foreach (var e in entradas)
-        {
-            sb.AppendJoin(",",
-                e.Id,
-                EscaparCsv(e.Fecha.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture)),
-                e.UsuarioId?.ToString() ?? "",
-                EscaparCsv(e.UsuarioLogin),
-                EscaparCsv(e.Accion),
-                EscaparCsv(e.Entidad),
-                EscaparCsv(e.EntidadId),
-                EscaparCsv(e.Ruta),
-                e.CodigoHttp?.ToString() ?? "",
-                EscaparCsv(e.Ip),
-                EscaparCsv(e.Detalle));
-            sb.AppendLine();
-        }
-
-        return Encoding.UTF8.GetPreamble().Concat(Encoding.UTF8.GetBytes(sb.ToString())).ToArray();
-    }
-
-    private static string EscaparCsv(string? valor)
-    {
-        if (string.IsNullOrEmpty(valor))
-            return "\"\"";
-
-        return $"\"{valor.Replace("\"", "\"\"")}\"";
+        return entradas
+            .Select(e => (IReadOnlyList<string>)
+            [
+                e.Id.ToString(CultureInfo.InvariantCulture),
+                e.Fecha.ToString("yyyy-MM-dd HH:mm:ss", CultureInfo.InvariantCulture),
+                e.UsuarioId?.ToString(CultureInfo.InvariantCulture) ?? "",
+                e.UsuarioLogin ?? "",
+                e.Accion,
+                e.Entidad ?? "",
+                e.EntidadId ?? "",
+                e.Ruta ?? "",
+                e.CodigoHttp?.ToString(CultureInfo.InvariantCulture) ?? "",
+                e.Ip ?? "",
+                e.Detalle ?? ""
+            ])
+            .ToList();
     }
 }

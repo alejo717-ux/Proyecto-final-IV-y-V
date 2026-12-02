@@ -12,22 +12,25 @@ public sealed class UsuarioBD : RepositorioBase<Usuario>
     {
     }
 
-    public override async Task<IEnumerable<Usuario>> Listar()
+    public override async Task<IEnumerable<Usuario>> Listar(string? q = null)
     {
         var lista = new List<Usuario>();
         await using var conexion = await AbrirConexion();
 
         const string sql = @"
             SELECT u.id, u.rol_id, u.usuario_login, u.nombre_completo, u.correo,
-                   u.clave_hash, u.ultimo_acceso, u.activo, u.creado_en, u.actualizado_en, u.version,
+                   u.clave_hash, u.ultimo_acceso, u.activo, u.creado_en, u.actualizado_en,
                    r.codigo AS rol_codigo, r.nombre AS rol_nombre
             FROM usuarios u
             INNER JOIN roles r ON r.id = u.rol_id
+            WHERE (@q IS NULL OR u.usuario_login LIKE @patron OR u.nombre_completo LIKE @patron OR u.correo LIKE @patron)
             ORDER BY u.id;";
 
         await using var cmd = new MySqlCommand(sql, conexion);
-        await using var reader = await cmd.ExecuteReaderAsync();
+        cmd.Parameters.AddWithValue("@q", ANulo(q));
+        cmd.Parameters.AddWithValue("@patron", $"%{q?.Trim()}%");
 
+        await using var reader = await cmd.ExecuteReaderAsync();
         while (await reader.ReadAsync())
         {
             lista.Add(MapearUsuario(reader));
@@ -42,7 +45,7 @@ public sealed class UsuarioBD : RepositorioBase<Usuario>
 
         const string sql = @"
             SELECT u.id, u.rol_id, u.usuario_login, u.nombre_completo, u.correo,
-                   u.clave_hash, u.ultimo_acceso, u.activo, u.creado_en, u.actualizado_en, u.version,
+                   u.clave_hash, u.ultimo_acceso, u.activo, u.creado_en, u.actualizado_en,
                    r.codigo AS rol_codigo, r.nombre AS rol_nombre
             FROM usuarios u
             INNER JOIN roles r ON r.id = u.rol_id
@@ -62,7 +65,7 @@ public sealed class UsuarioBD : RepositorioBase<Usuario>
 
         const string sql = @"
             SELECT u.id, u.rol_id, u.usuario_login, u.nombre_completo, u.correo,
-                   u.clave_hash, u.ultimo_acceso, u.activo, u.creado_en, u.actualizado_en, u.version,
+                   u.clave_hash, u.ultimo_acceso, u.activo, u.creado_en, u.actualizado_en,
                    r.codigo AS rol_codigo, r.nombre AS rol_nombre
             FROM usuarios u
             INNER JOIN roles r ON r.id = u.rol_id
@@ -76,49 +79,11 @@ public sealed class UsuarioBD : RepositorioBase<Usuario>
         return await reader.ReadAsync() ? MapearUsuario(reader) : null;
     }
 
-    public override async Task<int> Insertar(Usuario entidad)
-    {
-        await using var conexion = await AbrirConexion();
+    public override Task<int> Insertar(Usuario entidad) =>
+        throw new NotSupportedException("La creación de usuarios no forma parte del alcance LITE-2.");
 
-        const string sql = @"
-            INSERT INTO usuarios (rol_id, usuario_login, nombre_completo, correo, clave_hash, activo)
-            VALUES (@rolId, @login, @nombre, @correo, @claveHash, @activo);
-            SELECT LAST_INSERT_ID();";
-
-        await using var cmd = new MySqlCommand(sql, conexion);
-        cmd.Parameters.AddWithValue("@rolId", entidad.RolId);
-        cmd.Parameters.AddWithValue("@login", entidad.UsuarioLogin.Trim());
-        cmd.Parameters.AddWithValue("@nombre", entidad.NombreCompleto.Trim());
-        cmd.Parameters.AddWithValue("@correo", entidad.Correo.Trim().ToLowerInvariant());
-        cmd.Parameters.AddWithValue("@claveHash", entidad.ClaveHash);
-        cmd.Parameters.AddWithValue("@activo", entidad.Activo ? 1 : 0);
-
-        object? escalar = await cmd.ExecuteScalarAsync();
-        return Convert.ToInt32(escalar);
-    }
-
-    public override async Task<bool> Actualizar(Usuario entidad)
-    {
-        await using var conexion = await AbrirConexion();
-
-        const string sql = @"
-            UPDATE usuarios
-            SET rol_id = @rolId,
-                nombre_completo = @nombre,
-                correo = @correo,
-                activo = @activo,
-                version = version + 1
-            WHERE id = @id;";
-
-        await using var cmd = new MySqlCommand(sql, conexion);
-        cmd.Parameters.AddWithValue("@id", entidad.Id);
-        cmd.Parameters.AddWithValue("@rolId", entidad.RolId);
-        cmd.Parameters.AddWithValue("@nombre", entidad.NombreCompleto.Trim());
-        cmd.Parameters.AddWithValue("@correo", entidad.Correo.Trim().ToLowerInvariant());
-        cmd.Parameters.AddWithValue("@activo", entidad.Activo ? 1 : 0);
-
-        return await cmd.ExecuteNonQueryAsync() > 0;
-    }
+    public override Task<bool> Actualizar(Usuario entidad) =>
+        throw new NotSupportedException("La edición de usuarios no forma parte del alcance LITE-2.");
 
     public async Task ActualizarUltimoAcceso(int usuarioId)
     {
@@ -143,10 +108,9 @@ public sealed class UsuarioBD : RepositorioBase<Usuario>
         Correo = reader.GetString("correo"),
         ClaveHash = reader.GetString("clave_hash"),
         UltimoAcceso = EsColumnaNula(reader, "ultimo_acceso") ? null : reader.GetDateTime("ultimo_acceso"),
-        Activo = reader.GetInt32("activo") == 1,
+        Activo = reader.GetBoolean("activo"),
         CreadoEn = reader.GetDateTime("creado_en"),
         ActualizadoEn = reader.GetDateTime("actualizado_en"),
-        Version = reader.GetInt32("version"),
         RolCodigo = EsColumnaNula(reader, "rol_codigo") ? null : reader.GetString("rol_codigo"),
         RolNombre = EsColumnaNula(reader, "rol_nombre") ? null : reader.GetString("rol_nombre")
     };

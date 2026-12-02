@@ -22,6 +22,7 @@ namespace AutoTaller.Desktop.Formularios
             mnuBitacora = new ToolStripMenuItem();
             mnuCerrarSesion = new ToolStripMenuItem();
             mnuSalir = new ToolStripMenuItem();
+            mnuReportes = new ToolStripMenuItem();
             statusPrincipal = new StatusStrip();
             tslUsuario = new ToolStripStatusLabel();
             menuPrincipal.SuspendLayout();
@@ -32,7 +33,7 @@ namespace AutoTaller.Desktop.Formularios
             // 
             menuPrincipal.BackColor = Color.FromArgb(28, 28, 28);
             menuPrincipal.ForeColor = Color.FromArgb(234, 226, 183);
-            menuPrincipal.Items.AddRange(new ToolStripItem[] { mnuSistema });
+            menuPrincipal.Items.AddRange(new ToolStripItem[] { mnuSistema, mnuReportes });
             menuPrincipal.Location = new Point(0, 0);
             menuPrincipal.Name = "menuPrincipal";
             menuPrincipal.Size = new Size(900, 25);
@@ -47,7 +48,6 @@ namespace AutoTaller.Desktop.Formularios
             mnuSistema.Name = "mnuSistema";
             mnuSistema.Size = new Size(68, 21);
             mnuSistema.Text = "Sistema";
-            mnuSistema.Click += mnuSistema_Click;
             // 
             // mnuBitacora
             // 
@@ -74,6 +74,14 @@ namespace AutoTaller.Desktop.Formularios
             mnuSalir.Name = "mnuSalir";
             mnuSalir.Size = new Size(180, 22);
             mnuSalir.Text = "Salir";
+            // 
+            // mnuReportes
+            // 
+            mnuReportes.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            mnuReportes.ForeColor = Color.FromArgb(247, 127, 0);
+            mnuReportes.Name = "mnuReportes";
+            mnuReportes.Size = new Size(74, 21);
+            mnuReportes.Text = "Reportes";
             // 
             // statusPrincipal
             // 
@@ -122,6 +130,7 @@ namespace AutoTaller.Desktop.Formularios
         private ToolStripMenuItem mnuBitacora;
         private ToolStripMenuItem mnuCerrarSesion;
         private ToolStripMenuItem mnuSalir;
+        private ToolStripMenuItem mnuReportes;
         private StatusStrip statusPrincipal;
         private ToolStripStatusLabel tslUsuario;
     }

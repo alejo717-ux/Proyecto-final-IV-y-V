@@ -1,7 +1,6 @@
 using System.Text.Json;
 using AutoTaller.Entidades.Dtos.Comunes;
 using AutoTaller.Negocio.Excepciones;
-using AutoTaller.Negocio.Seguridad;
 using Microsoft.AspNetCore.Diagnostics;
 using MySqlConnector;
 
@@ -11,6 +10,8 @@ public static class ManejadorErrores
 {
     public static void UsarManejadorErroresGlobal(this WebApplication app)
     {
+        var logger = app.Services.GetRequiredService<ILoggerFactory>().CreateLogger("ManejadorErrores");
+
         app.UseExceptionHandler(manejador =>
         {
             manejador.Run(async contexto =>
@@ -57,6 +58,26 @@ public static class ManejadorErrores
                         contexto.Request.Path,
                         contexto.TraceIdentifier)
                 };
+
+                if (problema.Status >= 500)
+                {
+                    logger.LogError(
+                        excepcion,
+                        "Error no controlado en {Metodo} {Ruta} (TraceId: {TraceId})",
+                        contexto.Request.Method,
+                        contexto.Request.Path,
+                        contexto.TraceIdentifier);
+                }
+                else
+                {
+                    logger.LogWarning(
+                        "Respuesta de error {Status} en {Metodo} {Ruta} (TraceId: {TraceId}): {Detalle}",
+                        problema.Status,
+                        contexto.Request.Method,
+                        contexto.Request.Path,
+                        contexto.TraceIdentifier,
+                        problema.Detail);
+                }
 
                 contexto.Response.StatusCode = problema.Status;
                 contexto.Response.ContentType = "application/problem+json; charset=utf-8";

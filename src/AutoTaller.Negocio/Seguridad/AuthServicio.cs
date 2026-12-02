@@ -7,6 +7,7 @@ namespace AutoTaller.Negocio.Seguridad;
 
 public sealed class AuthServicio : IAuthServicio
 {
+    private const string MensajeCredencialesInvalidas = "Credenciales inválidas.";
     private readonly UsuarioBD usuarioBD;
     private readonly GeneradorJwt generadorJwt;
 
@@ -28,12 +29,12 @@ public sealed class AuthServicio : IAuthServicio
         var usuario = await usuarioBD.ObtenerPorLoginOCorreo(solicitud.UsuarioLogin);
         if (usuario is null || !usuario.Activo)
         {
-            throw new NoAutorizadoException("Credenciales inválidas o usuario inactivo.");
+            throw new NoAutorizadoException(MensajeCredencialesInvalidas);
         }
 
         if (!HashContrasena.Verificar(solicitud.Clave, usuario.ClaveHash))
         {
-            throw new NoAutorizadoException("Credenciales inválidas.");
+            throw new NoAutorizadoException(MensajeCredencialesInvalidas);
         }
 
         string rolCodigo = usuario.RolCodigo ?? string.Empty;

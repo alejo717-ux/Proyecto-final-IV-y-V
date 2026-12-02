@@ -1,7 +1,6 @@
-using AutoTaller.Negocio.Excepciones;
 using MySqlConnector;
 
-namespace AutoTaller.Negocio.Seguridad;
+namespace AutoTaller.Negocio.Excepciones;
 
 public static class MapeadorErroresMySql
 {

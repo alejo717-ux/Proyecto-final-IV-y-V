@@ -6,5 +6,4 @@ public abstract class EntidadBase : IActivable
     public bool Activo { get; set; } = true;
     public DateTime CreadoEn { get; set; }
     public DateTime ActualizadoEn { get; set; }
-    public int Version { get; set; } = 1;
 }

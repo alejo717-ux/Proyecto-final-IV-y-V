@@ -4,11 +4,30 @@ namespace AutoTaller.Desktop.Formularios;
 
 public partial class FrmMenuPrincipal : Form
 {
+    private readonly System.Windows.Forms.Timer temporizadorAlertas;
+
+    private static readonly string[] PermisosReportes =
+    [
+        "reportes.auditoria",
+        "reportes.clientes",
+        "reportes.inventario",
+        "reportes.ordenes",
+        "reportes.ingresos"
+    ];
+
     public FrmMenuPrincipal()
     {
         InitializeComponent();
+        temporizadorAlertas = new System.Windows.Forms.Timer
+        {
+            Interval = 60000
+        };
+        temporizadorAlertas.Tick += temporizadorAlertas_Tick;
+
         Load += FrmMenuPrincipal_Load;
+        FormClosed += FrmMenuPrincipal_FormClosed;
         mnuBitacora.Click += mnuBitacora_Click;
+        mnuReportes.Click += mnuReportes_Click;
         mnuCerrarSesion.Click += mnuCerrarSesion_Click;
         mnuSalir.Click += mnuSalir_Click;
     }
@@ -16,6 +35,21 @@ public partial class FrmMenuPrincipal : Form
     private void FrmMenuPrincipal_Load(object? sender, EventArgs e)
     {
         AplicarPermisosPorRol();
+        if (SesionUsuario.EstaAutenticado && SesionUsuario.TienePermiso("alertas.ver"))
+        {
+            temporizadorAlertas.Start();
+        }
+    }
+
+    private void FrmMenuPrincipal_FormClosed(object? sender, FormClosedEventArgs e)
+    {
+        temporizadorAlertas.Stop();
+        temporizadorAlertas.Dispose();
+    }
+
+    private void temporizadorAlertas_Tick(object? sender, EventArgs e)
+    {
+        // En E3 se conecta aquí el contador/consulta periódica a alertas vía ConsumidorApi
     }
 
     private void AplicarPermisosPorRol()
@@ -24,12 +58,14 @@ public partial class FrmMenuPrincipal : Form
         {
             tslUsuario.Text = "Usuario: sin sesión";
             mnuBitacora.Visible = false;
+            mnuReportes.Visible = false;
             return;
         }
 
         var usuario = SesionUsuario.Actual;
         tslUsuario.Text = $"Usuario: {usuario.NombreCompleto} ({usuario.UsuarioLogin}) | Rol: {usuario.RolCodigo}";
         mnuBitacora.Visible = SesionUsuario.TienePermiso("bitacora.ver");
+        mnuReportes.Visible = PermisosReportes.Any(SesionUsuario.TienePermiso);
     }
 
     private void mnuBitacora_Click(object? sender, EventArgs e)
@@ -37,6 +73,12 @@ public partial class FrmMenuPrincipal : Form
         Validador.MostrarInfo(
             "La consulta detallada de auditoría está disponible en la sección Bitácora de reportes-alertas.html.",
             "Bitácora");
+    }
+
+    private void mnuReportes_Click(object? sender, EventArgs e)
+    {
+        using var frmReportes = new FrmReportes();
+        frmReportes.ShowDialog(this);
     }
 
     private void mnuCerrarSesion_Click(object? sender, EventArgs e)
@@ -50,6 +92,7 @@ public partial class FrmMenuPrincipal : Form
         if (respuesta != DialogResult.Yes)
             return;
 
+        temporizadorAlertas.Stop();
         SesionUsuario.CerrarSesion();
         Hide();
 
@@ -57,6 +100,8 @@ public partial class FrmMenuPrincipal : Form
         if (frmLogin.ShowDialog() == DialogResult.OK)
         {
             AplicarPermisosPorRol();
+            if (SesionUsuario.TienePermiso("alertas.ver"))
+                temporizadorAlertas.Start();
             Show();
         }
         else

@@ -17,14 +17,27 @@ public abstract class ConexionBD
     protected async Task<MySqlConnection> AbrirConexion()
     {
         var conexion = new MySqlConnection(cadenaConexion);
-        await conexion.OpenAsync();
+        try
+        {
+            await conexion.OpenAsync();
 
-        await using var cmdModo = new MySqlCommand(
-            "SET SESSION sql_mode = 'STRICT_ALL_TABLES,ERROR_FOR_DIVISION_BY_ZERO,NO_ZERO_DATE';",
-            conexion);
-        await cmdModo.ExecuteNonQueryAsync();
+            const string sqlModo = @"
+                SET SESSION sql_mode = CONCAT_WS(',',
+                    @@sql_mode,
+                    'STRICT_ALL_TABLES',
+                    'ERROR_FOR_DIVISION_BY_ZERO',
+                    'NO_ZERO_DATE');";
 
-        return conexion;
+            await using var cmdModo = new MySqlCommand(sqlModo, conexion);
+            await cmdModo.ExecuteNonQueryAsync();
+
+            return conexion;
+        }
+        catch
+        {
+            await conexion.DisposeAsync();
+            throw;
+        }
     }
 
     protected static object ANulo(string? valor) =>

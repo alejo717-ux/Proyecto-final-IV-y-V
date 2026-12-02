@@ -5,7 +5,6 @@ using Microsoft.OpenApi;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Configuration
-    .AddJsonFile("appsettings.json", optional: false, reloadOnChange: true)
     .AddJsonFile("appsettings.Local.json", optional: true, reloadOnChange: true)
     .AddEnvironmentVariables();
 
@@ -17,7 +16,22 @@ builder.Services.AddSwaggerGen(opciones =>
     {
         Title = "AutoTaller Pro API",
         Version = "v1",
-        Description = "API REST integrada para AutoTaller Pro (.NET 10)"
+        Description = "API REST integrada para AutoTaller Pro (.NET 10) - LITE-2"
+    });
+
+    opciones.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
+    {
+        Name = "Authorization",
+        Type = SecuritySchemeType.Http,
+        Scheme = "bearer",
+        BearerFormat = "JWT",
+        In = ParameterLocation.Header,
+        Description = "Ingresa el token JWT así: Bearer {tu_token}"
+    });
+
+    opciones.AddSecurityRequirement(doc => new OpenApiSecurityRequirement
+    {
+        [new OpenApiSecuritySchemeReference("Bearer", doc)] = []
     });
 });
 
@@ -39,8 +53,16 @@ app.UseCors(ConfigurarCors.NombrePolitica);
 app.UseAuthentication();
 app.UseAuthorization();
 
-app.MapearEndpointsSalud();
 app.MapearEndpointsAuth();
 app.MapearEndpointsBitacora();
+app.MapearEndpointsReportes();
+
+// Líneas comentadas para evitar choques en Git con E2, E3 y E4:
+// app.MapearEndpointsClientes();
+// app.MapearEndpointsVehiculos();
+// app.MapearEndpointsServicios();
+// app.MapearEndpointsRepuestos();
+// app.MapearEndpointsAlertas();
+// app.MapearEndpointsOrdenes();
 
 app.Run();

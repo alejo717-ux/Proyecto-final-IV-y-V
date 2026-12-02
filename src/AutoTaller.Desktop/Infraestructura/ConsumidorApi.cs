@@ -2,15 +2,25 @@ using System.Configuration;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text.Json;
+using AutoTaller.Entidades.Dtos.Comunes;
 
 namespace AutoTaller.Desktop.Infraestructura;
 
 public sealed class ConsumidorApi
 {
-    private readonly HttpClient httpClient;
+    private static readonly HttpClient clienteHttp = CrearClienteHttp();
     private readonly JsonSerializerOptions jsonOptions;
 
     public ConsumidorApi()
+    {
+        jsonOptions = new JsonSerializerOptions
+        {
+            PropertyNameCaseInsensitive = true,
+            PropertyNamingPolicy = JsonNamingPolicy.CamelCase
+        };
+    }
+
+    private static HttpClient CrearClienteHttp()
     {
         string baseUrl = ConfigurationManager.AppSettings["ApiBaseUrl"] ?? "https://localhost:7001/api";
         if (!baseUrl.EndsWith('/'))
@@ -20,32 +30,28 @@ public sealed class ConsumidorApi
             ? t
             : 15;
 
-        httpClient = new HttpClient
+        return new HttpClient
         {
             BaseAddress = new Uri(baseUrl),
             Timeout = TimeSpan.FromSeconds(timeoutSegundos)
         };
-
-        jsonOptions = new JsonSerializerOptions
-        {
-            PropertyNameCaseInsensitive = true,
-            PropertyNamingPolicy = JsonNamingPolicy.CamelCase
-        };
     }
 
-    private void AplicarToken()
+    private static void AdjuntarToken(HttpRequestMessage solicitud)
     {
         if (!string.IsNullOrWhiteSpace(SesionUsuario.Token))
-            httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", SesionUsuario.Token);
-        else
-            httpClient.DefaultRequestHeaders.Authorization = null;
+        {
+            solicitud.Headers.Authorization = new AuthenticationHeaderValue("Bearer", SesionUsuario.Token);
+        }
     }
 
     public async Task<T?> Obtener<T>(string rutaRelativa)
     {
-        AplicarToken();
-        using var respuesta = await httpClient.GetAsync(rutaRelativa.TrimStart('/'));
-        await ValidarRespuesta(respuesta);
+        using var solicitud = new HttpRequestMessage(HttpMethod.Get, rutaRelativa.TrimStart('/'));
+        AdjuntarToken(solicitud);
+
+        using var respuesta = await clienteHttp.SendAsync(solicitud);
+        await ValidarRespuesta(respuesta, jsonOptions);
         return await respuesta.Content.ReadFromJsonAsync<T>(jsonOptions);
     }
 
@@ -54,14 +60,14 @@ public sealed class ConsumidorApi
         string rutaRelativa,
         TRequest cuerpo)
     {
-        AplicarToken();
         using var solicitud = new HttpRequestMessage(metodo, rutaRelativa.TrimStart('/'))
         {
             Content = JsonContent.Create(cuerpo, options: jsonOptions)
         };
+        AdjuntarToken(solicitud);
 
-        using var respuesta = await httpClient.SendAsync(solicitud);
-        await ValidarRespuesta(respuesta);
+        using var respuesta = await clienteHttp.SendAsync(solicitud);
+        await ValidarRespuesta(respuesta, jsonOptions);
 
         if (respuesta.StatusCode == System.Net.HttpStatusCode.NoContent)
             return default;
@@ -74,16 +80,26 @@ public sealed class ConsumidorApi
         string rutaRelativa,
         object? cuerpo = null)
     {
-        AplicarToken();
         using var solicitud = new HttpRequestMessage(metodo, rutaRelativa.TrimStart('/'));
         if (cuerpo is not null)
             solicitud.Content = JsonContent.Create(cuerpo, options: jsonOptions);
+        AdjuntarToken(solicitud);
 
-        using var respuesta = await httpClient.SendAsync(solicitud);
-        await ValidarRespuesta(respuesta);
+        using var respuesta = await clienteHttp.SendAsync(solicitud);
+        await ValidarRespuesta(respuesta, jsonOptions);
     }
 
-    private static async Task ValidarRespuesta(HttpResponseMessage respuesta)
+    public async Task<byte[]> DescargarBytes(string rutaRelativa)
+    {
+        using var solicitud = new HttpRequestMessage(HttpMethod.Get, rutaRelativa.TrimStart('/'));
+        AdjuntarToken(solicitud);
+
+        using var respuesta = await clienteHttp.SendAsync(solicitud);
+        await ValidarRespuesta(respuesta, jsonOptions);
+        return await respuesta.Content.ReadAsByteArrayAsync();
+    }
+
+    private static async Task ValidarRespuesta(HttpResponseMessage respuesta, JsonSerializerOptions opciones)
     {
         if (respuesta.IsSuccessStatusCode)
             return;
@@ -103,8 +119,31 @@ public sealed class ConsumidorApi
             _ => $"Error HTTP {codigo}."
         };
 
+        ProblemaApi? problema = null;
         if (!string.IsNullOrWhiteSpace(cuerpoError))
-            mensaje = $"{mensaje}\n{cuerpoError}";
+        {
+            try
+            {
+                problema = JsonSerializer.Deserialize<ProblemaApi>(cuerpoError, opciones);
+            }
+            catch
+            {
+                problema = null;
+            }
+        }
+
+        if (problema is not null)
+        {
+            if (!string.IsNullOrWhiteSpace(problema.Detail))
+                mensaje = problema.Detail;
+
+            if (problema.Errores is { Count: > 0 })
+            {
+                var lineasErrores = problema.Errores
+                    .SelectMany(kv => kv.Value.Select(err => $"• {kv.Key}: {err}"));
+                mensaje = $"{mensaje}\n{string.Join(Environment.NewLine, lineasErrores)}";
+            }
+        }
 
         throw new HttpRequestException(mensaje, null, respuesta.StatusCode);
     }

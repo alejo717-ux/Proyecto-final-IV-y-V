@@ -1,32 +1,56 @@
 using System.Security.Claims;
+using AutoTaller.Datos.Seguridad;
 using AutoTaller.Entidades.Seguridad;
-using AutoTaller.Negocio.Contratos;
+using AutoTaller.Negocio.Excepciones;
 
 namespace AutoTaller.Api.Infraestructura;
 
 public sealed class FiltroBitacora : IEndpointFilter
 {
-    private readonly IBitacoraServicio bitacoraServicio;
+    private readonly BitacoraBD bitacoraBD;
 
-    public FiltroBitacora(IBitacoraServicio bitacoraServicio)
+    public FiltroBitacora(BitacoraBD bitacoraBD)
     {
-        this.bitacoraServicio = bitacoraServicio;
+        this.bitacoraBD = bitacoraBD;
     }
 
     public async ValueTask<object?> InvokeAsync(EndpointFilterInvocationContext contexto, EndpointFilterDelegate siguiente)
     {
-        object? resultado = await siguiente(contexto);
-
         HttpContext http = contexto.HttpContext;
         string metodo = http.Request.Method.ToUpperInvariant();
 
         if (metodo is not ("POST" or "PUT" or "PATCH" or "DELETE"))
-            return resultado;
+            return await siguiente(contexto);
 
-        int statusCode = resultado is IStatusCodeHttpResult resConCodigo && resConCodigo.StatusCode.HasValue
-            ? resConCodigo.StatusCode.Value
-            : http.Response.StatusCode;
+        object? resultado = null;
+        int statusCode;
 
+        try
+        {
+            resultado = await siguiente(contexto);
+            statusCode = resultado is IStatusCodeHttpResult resConCodigo && resConCodigo.StatusCode.HasValue
+                ? resConCodigo.StatusCode.Value
+                : http.Response.StatusCode;
+        }
+        catch (ExcepcionNegocio exNeg)
+        {
+            statusCode = exNeg.CodigoHttp;
+            await IntentarRegistrar(http, metodo, statusCode);
+            throw;
+        }
+        catch
+        {
+            statusCode = StatusCodes.Status500InternalServerError;
+            await IntentarRegistrar(http, metodo, statusCode);
+            throw;
+        }
+
+        await IntentarRegistrar(http, metodo, statusCode);
+        return resultado;
+    }
+
+    private async Task IntentarRegistrar(HttpContext http, string metodo, int statusCode)
+    {
         string accion = metodo switch
         {
             "POST" => "CREAR",
@@ -46,7 +70,7 @@ public sealed class FiltroBitacora : IEndpointFilter
 
         try
         {
-            await bitacoraServicio.Registrar(new BitacoraEntrada
+            await bitacoraBD.Insertar(new BitacoraEntrada
             {
                 UsuarioId = usuarioId,
                 UsuarioLogin = usuarioLogin,
@@ -63,8 +87,6 @@ public sealed class FiltroBitacora : IEndpointFilter
         {
             // No interrumpe la respuesta principal si la auditoría falla puntualmente
         }
-
-        return resultado;
     }
 
     private static string? ExtraerEntidad(string ruta)

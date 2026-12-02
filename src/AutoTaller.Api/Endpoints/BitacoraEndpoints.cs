@@ -1,6 +1,4 @@
-using AutoTaller.Entidades.Dtos;
-using AutoTaller.Entidades.Dtos.Comunes;
-using AutoTaller.Negocio.Contratos;
+using AutoTaller.Datos.Seguridad;
 
 namespace AutoTaller.Api.Endpoints;
 
@@ -13,37 +11,18 @@ public static class BitacoraEndpoints
             .RequireAuthorization("bitacora.ver");
 
         grupo.MapGet("/", async (
-            string? usuarioLogin,
-            string? accion,
-            string? entidad,
-            DateTime? desde,
-            DateTime? hasta,
-            int page = 1,
-            int pageSize = 20,
-            IBitacoraServicio bitacoraServicio = null!) =>
+            BitacoraBD bitacoraBD,
+            int top = 50,
+            string? usuarioLogin = null,
+            string? accion = null,
+            string? entidad = null,
+            DateTime? desde = null,
+            DateTime? hasta = null) =>
         {
-            var resultado = await bitacoraServicio.Consultar(
-                usuarioLogin, accion, entidad, desde, hasta, page, pageSize);
-
-            var items = resultado.Items
-                .Select(b => new BitacoraItemDto(
-                    b.Id,
-                    b.UsuarioId,
-                    b.UsuarioLogin,
-                    b.Fecha,
-                    b.Accion,
-                    b.Entidad,
-                    b.EntidadId,
-                    b.Ruta,
-                    b.CodigoHttp,
-                    b.Ip,
-                    b.Detalle))
-                .ToList();
-
-            return Results.Ok(new ResultadoPaginado<BitacoraItemDto>(
-                items, resultado.Total, resultado.Page, resultado.PageSize));
+            var items = await bitacoraBD.Listar(top, usuarioLogin, accion, entidad, desde, hasta);
+            return Results.Ok(items);
         })
-        .Produces<ResultadoPaginado<BitacoraItemDto>>(StatusCodes.Status200OK)
+        .Produces(StatusCodes.Status200OK)
         .Produces(StatusCodes.Status401Unauthorized)
         .Produces(StatusCodes.Status403Forbidden);
 

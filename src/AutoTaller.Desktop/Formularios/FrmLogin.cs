@@ -1,3 +1,4 @@
+using System.Net;
 using AutoTaller.Desktop.Infraestructura;
 using AutoTaller.Entidades.Dtos;
 
@@ -61,7 +62,14 @@ public partial class FrmLogin : Form
             DialogResult = DialogResult.OK;
             Close();
         }
-        catch (HttpRequestException ex)
+        catch (HttpRequestException ex) when (ex.StatusCode is null)
+        {
+            Validador.MostrarError(
+                "No se pudo conectar con la API. Verifica que el servidor esté encendido e intenta nuevamente.",
+                "Sin conexión");
+            txtUsuario.Focus();
+        }
+        catch (HttpRequestException ex) when (ex.StatusCode == HttpStatusCode.Unauthorized)
         {
             intentosFallidos++;
             Validador.MostrarError(
@@ -76,6 +84,10 @@ public partial class FrmLogin : Form
                 DialogResult = DialogResult.Cancel;
                 Close();
             }
+        }
+        catch (HttpRequestException ex)
+        {
+            Validador.MostrarError(ex.Message, "Error de solicitud");
         }
         catch (Exception ex)
         {
