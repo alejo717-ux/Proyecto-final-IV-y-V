@@ -1,0 +1,31 @@
+@baseUrl = https://localhost:7001/api
+
+### 1. Verificar salud de la API y MariaDB (200)
+GET {{baseUrl}}/salud
+
+### 2. Intentar consultar bitácora sin token (debe dar 401)
+GET {{baseUrl}}/bitacora
+
+### 3. Login incorrecto (debe dar 401 y registrar LOGIN_FALLIDO)
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "usuarioLogin": "admin",
+  "clave": "clave_incorrecta"
+}
+
+### 4. Login correcto como administrador (debe dar 200 con token)
+# @name loginAdmin
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "usuarioLogin": "admin",
+  "clave": "Admin123*"
+}
+
+### 5. Consultar bitácora con token de administrador (debe dar 200)
+@tokenAdmin = {{loginAdmin.response.body.token}}
+GET {{baseUrl}}/bitacora?page=1&pageSize=20
+Authorization: Bearer {{tokenAdmin}}

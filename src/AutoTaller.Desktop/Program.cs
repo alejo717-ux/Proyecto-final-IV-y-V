@@ -1,17 +1,19 @@
-namespace AutoTaller.Desktop
+using System.Configuration;
+
+namespace AutoTaller.Desktop;
+
+internal static class Program
 {
-    internal static class Program
+    [STAThread]
+    private static void Main()
     {
-        /// <summary>
-        ///  The main entry point for the application.
-        /// </summary>
-        [STAThread]
-        static void Main()
-        {
-            // To customize application configuration such as set high DPI settings or default font,
-            // see https://aka.ms/applicationconfiguration.
-            ApplicationConfiguration.Initialize();
-            Application.Run(new Form1());
-        }
+        ApplicationConfiguration.Initialize();
+
+        string apiBaseUrl = ConfigurationManager.AppSettings["ApiBaseUrl"] ?? "https://localhost:7001/api";
+        MessageBox.Show(
+            $"Núcleo de escritorio listo.\nAPI configurada en: {apiBaseUrl}",
+            "AutoTaller Pro",
+            MessageBoxButtons.OK,
+            MessageBoxIcon.Information);
     }
 }
