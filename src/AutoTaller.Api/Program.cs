@@ -58,9 +58,9 @@ app.MapearEndpointsBitacora();
 app.MapearEndpointsReportes();
 
 // Líneas comentadas para evitar choques en Git con E2, E3 y E4:
-// app.MapearEndpointsClientes();
-// app.MapearEndpointsVehiculos();
-// app.MapearEndpointsServicios();
+app.MapearEndpointsClientes();
+app.MapearEndpointsVehiculos();
+app.MapearEndpointsServicios();
 // app.MapearEndpointsRepuestos();
 // app.MapearEndpointsAlertas();
 // app.MapearEndpointsOrdenes();

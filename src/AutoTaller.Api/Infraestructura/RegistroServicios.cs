@@ -2,6 +2,8 @@ using AutoTaller.Datos.Seguridad;
 using AutoTaller.Negocio.Contratos;
 using AutoTaller.Negocio.Reportes;
 using AutoTaller.Negocio.Seguridad;
+using AutoTaller.Datos.Clientes;
+using AutoTaller.Datos.Servicios;
 
 namespace AutoTaller.Api.Infraestructura;
 
@@ -28,9 +30,9 @@ public static class RegistroServicios
         servicios.AddScoped<FiltroBitacora>();
 
         // Líneas comentadas para evitar choques en Git con E2, E3 y E4:
-        // servicios.AddScoped<ClienteBD>();
-        // servicios.AddScoped<VehiculoBD>();
-        // servicios.AddScoped<ServicioTallerBD>();
+        servicios.AddScoped<ClienteBD>();
+        servicios.AddScoped<VehiculoBD>();
+        servicios.AddScoped<ServicioTallerBD>();
         // servicios.AddScoped<RepuestoBD>();
         // servicios.AddScoped<AlertaBD>();
         // servicios.AddScoped<OrdenBD>();
@@ -38,7 +40,7 @@ public static class RegistroServicios
         // servicios.AddScoped<MotorAlertas>();
         // servicios.AddScoped<IReglaAlerta, ReglaMantenimientoProximo>();
         // servicios.AddScoped<IReglaAlerta, ReglaStockBajo>();
-        // servicios.AddScoped<IReporte, ReporteClientes>();
+        servicios.AddScoped<IReporte, ReporteClientes>();
         // servicios.AddScoped<IReporte, ReporteInventario>();
         // servicios.AddScoped<IReporte, ReporteOrdenes>();
         // servicios.AddScoped<IReporte, ReporteIngresos>();
