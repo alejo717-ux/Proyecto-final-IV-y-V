@@ -1,0 +1,32 @@
+@baseUrl = https://localhost:7001/api
+
+### 1. Intentar consultar bitácora sin token (401)
+GET {{baseUrl}}/bitacora
+
+### 2. Login incorrecto (401 y registra LOGIN_FALLIDO)
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "usuarioLogin": "admin",
+  "clave": "clave_incorrecta"
+}
+
+### 3. Login correcto como administrador (200 con token)
+# @name loginAdmin
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "usuarioLogin": "admin",
+  "clave": "Cambiar#2026"
+}
+
+### 4. Consultar bitácora con token de administrador (200)
+@tokenAdmin = {{loginAdmin.response.body.$.token}}
+GET {{baseUrl}}/bitacora?top=50
+Authorization: Bearer {{tokenAdmin}}
+
+### 5. Descargar reporte CSV de auditoría (200)
+GET {{baseUrl}}/reportes/auditoria
+Authorization: Bearer {{tokenAdmin}}

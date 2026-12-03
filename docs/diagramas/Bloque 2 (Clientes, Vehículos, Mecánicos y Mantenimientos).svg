@@ -1,0 +1,681 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="2766pt" height="595pt" viewBox="0.00 0.00 2766.00 595.00">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(36 558.6)">
+<title>Bloque2_ClientesVehiculos</title>
+<polygon fill="#f8fafc" stroke="none" points="-36,36 -36,-558.6 2729.53,-558.6 2729.53,36 -36,36"/>
+<text xml:space="preserve" text-anchor="middle" x="1346.76" y="-506" font-family="Arial" font-size="14.00">Bloque 2 — Clientes, Vehículos, Mecánicos y Mantenimientos</text>
+<!-- clientes -->
+<g id="node1" class="node">
+<title>clientes</title>
+<path fill="#ff6b6b" stroke="#b71c1c" stroke-width="1.6" d="M1342.85,-497.8C1342.85,-497.8 1312.85,-497.8 1312.85,-497.8 1306.85,-497.8 1300.85,-491.8 1300.85,-485.8 1300.85,-485.8 1300.85,-473.8 1300.85,-473.8 1300.85,-467.8 1306.85,-461.8 1312.85,-461.8 1312.85,-461.8 1342.85,-461.8 1342.85,-461.8 1348.85,-461.8 1354.85,-467.8 1354.85,-473.8 1354.85,-473.8 1354.85,-485.8 1354.85,-485.8 1354.85,-491.8 1348.85,-497.8 1342.85,-497.8"/>
+<text xml:space="preserve" text-anchor="middle" x="1327.85" y="-476.95" font-family="Arial" font-size="9.50" fill="white">clientes</text>
+</g>
+<!-- rel_cli_veh -->
+<g id="node8" class="node">
+<title>rel_cli_veh</title>
+<polygon fill="#2ecc71" stroke="#1e8449" stroke-width="1.4" points="643.85,-403.6 608.69,-385.6 643.85,-367.6 679.01,-385.6 643.85,-403.6"/>
+<text xml:space="preserve" text-anchor="middle" x="643.85" y="-382.75" font-family="Arial" font-size="9.50" fill="white">posee</text>
+</g>
+<!-- clientes&#45;&gt;rel_cli_veh -->
+<g id="edge50" class="edge">
+<title>clientes-&gt;rel_cli_veh</title>
+<path fill="none" stroke="black" d="M1300.33,-475.98C1209.85,-466.72 927.37,-437.8 927.37,-437.8 927.37,-437.8 690.85,-403.6 690.85,-403.6 690.85,-403.6 676.8,-398.52 664.06,-393.91"/>
+<text xml:space="preserve" text-anchor="middle" x="936.11" y="-430.15" font-family="Arial" font-size="8.50" fill="#1b2631">(1,1)</text>
+</g>
+<!-- c_1 -->
+<g id="node13" class="node">
+<title>c_1</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="730.85" cy="-385.6" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="730.85" y="-382.75" font-family="Arial" font-size="9.50" fill="#0e1a24">id (PK)</text>
+</g>
+<!-- clientes&#45;&gt;c_1 -->
+<g id="edge1" class="edge">
+<title>clientes-&gt;c_1</title>
+<path fill="none" stroke="#7f8c8d" d="M1300.23,-475.07C1187.84,-459.9 770.85,-403.6 770.85,-403.6 770.85,-403.6 762.35,-399.99 753.19,-396.09"/>
+</g>
+<!-- c_2 -->
+<g id="node14" class="node">
+<title>c_2</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="832.85" cy="-385.6" rx="49.62" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="832.85" y="-382.75" font-family="Arial" font-size="9.50" fill="#0e1a24">tipo_documento</text>
+</g>
+<!-- clientes&#45;&gt;c_2 -->
+<g id="edge2" class="edge">
+<title>clientes-&gt;c_2</title>
+<path fill="none" stroke="#7f8c8d" d="M1300.11,-473.98C1204.54,-457.38 894.85,-403.6 894.85,-403.6 894.85,-403.6 884.22,-400.69 871.77,-397.27"/>
+</g>
+<!-- c_3 -->
+<g id="node15" class="node">
+<title>c_3</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="966.85" cy="-385.6" rx="59.65" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="966.85" y="-382.75" font-family="Arial" font-size="9.50" fill="#0e1a24">numero_documento</text>
+</g>
+<!-- clientes&#45;&gt;c_3 -->
+<g id="edge3" class="edge">
+<title>clientes-&gt;c_3</title>
+<path fill="none" stroke="#7f8c8d" d="M1300.12,-471.72C1237.96,-455.84 1087.01,-417.29 1011.46,-397.99"/>
+</g>
+<!-- c_4 -->
+<g id="node16" class="node">
+<title>c_4</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="1079.85" cy="-385.6" rx="28.62" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1079.85" y="-382.75" font-family="Arial" font-size="9.50" fill="#0e1a24">nombre</text>
+</g>
+<!-- clientes&#45;&gt;c_4 -->
+<g id="edge4" class="edge">
+<title>clientes-&gt;c_4</title>
+<path fill="none" stroke="#7f8c8d" d="M1300.07,-468.66C1243.84,-448.13 1121.85,-403.6 1121.85,-403.6 1121.85,-403.6 1112.93,-399.99 1103.31,-396.09"/>
+</g>
+<!-- c_5 -->
+<g id="node17" class="node">
+<title>c_5</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="1162.85" cy="-385.6" rx="28.94" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1162.85" y="-382.75" font-family="Arial" font-size="9.50" fill="#0e1a24">apellido</text>
+</g>
+<!-- clientes&#45;&gt;c_5 -->
+<g id="edge5" class="edge">
+<title>clientes-&gt;c_5</title>
+<path fill="none" stroke="#7f8c8d" d="M1300.23,-463.37C1267.39,-445.02 1213.31,-414.8 1183.75,-398.28"/>
+</g>
+<!-- c_6 -->
+<g id="node18" class="node">
+<title>c_6</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="1245.85" cy="-385.6" rx="29.56" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1245.85" y="-382.75" font-family="Arial" font-size="9.50" fill="#0e1a24">telefono</text>
+</g>
+<!-- clientes&#45;&gt;c_6 -->
+<g id="edge6" class="edge">
+<title>clientes-&gt;c_6</title>
+<path fill="none" stroke="#7f8c8d" d="M1312.04,-461.02C1296.78,-443.86 1273.91,-418.14 1259.44,-401.88"/>
+</g>
+<!-- c_7 -->
+<g id="node19" class="node">
+<title>c_7</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="1327.85" cy="-385.6" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1327.85" y="-382.75" font-family="Arial" font-size="9.50" fill="#0e1a24">correo</text>
+</g>
+<!-- clientes&#45;&gt;c_7 -->
+<g id="edge7" class="edge">
+<title>clientes-&gt;c_7</title>
+<path fill="none" stroke="#7f8c8d" d="M1327.85,-461.02C1327.85,-444.59 1327.85,-420.32 1327.85,-404.01"/>
+</g>
+<!-- c_8 -->
+<g id="node20" class="node">
+<title>c_8</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="1411.85" cy="-385.6" rx="32.06" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1411.85" y="-382.75" font-family="Arial" font-size="9.50" fill="#0e1a24">direccion</text>
+</g>
+<!-- clientes&#45;&gt;c_8 -->
+<g id="edge8" class="edge">
+<title>clientes-&gt;c_8</title>
+<path fill="none" stroke="#7f8c8d" d="M1344.05,-461.02C1359.59,-443.96 1382.83,-418.46 1397.66,-402.18"/>
+</g>
+<!-- c_9 -->
+<g id="node21" class="node">
+<title>c_9</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="1510.85" cy="-385.6" rx="42.1" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1510.85" y="-382.75" font-family="Arial" font-size="9.50" fill="#0e1a24">es_frecuente</text>
+</g>
+<!-- clientes&#45;&gt;c_9 -->
+<g id="edge9" class="edge">
+<title>clientes-&gt;c_9</title>
+<path fill="none" stroke="#7f8c8d" d="M1355.65,-464.8C1390.54,-447.22 1449.98,-417.27 1484.29,-399.98"/>
+</g>
+<!-- c_10 -->
+<g id="node22" class="node">
+<title>c_10</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="1604.85" cy="-385.6" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1604.85" y="-382.75" font-family="Arial" font-size="9.50" fill="#0e1a24">notas</text>
+</g>
+<!-- clientes&#45;&gt;c_10 -->
+<g id="edge10" class="edge">
+<title>clientes-&gt;c_10</title>
+<path fill="none" stroke="#7f8c8d" d="M1355.62,-470.03C1418.4,-450.19 1565.85,-403.6 1565.85,-403.6 1565.85,-403.6 1573.86,-400.11 1582.62,-396.29"/>
+</g>
+<!-- c_11 -->
+<g id="node23" class="node">
+<title>c_11</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="1683.85" cy="-385.6" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1683.85" y="-382.75" font-family="Arial" font-size="9.50" fill="#0e1a24">activo</text>
+</g>
+<!-- clientes&#45;&gt;c_11 -->
+<g id="edge11" class="edge">
+<title>clientes-&gt;c_11</title>
+<path fill="none" stroke="#7f8c8d" d="M1355.62,-472.19C1432.73,-453.84 1643.85,-403.6 1643.85,-403.6 1643.85,-403.6 1652.35,-399.99 1661.51,-396.09"/>
+</g>
+<!-- c_12 -->
+<g id="node24" class="node">
+<title>c_12</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="1771.85" cy="-385.6" rx="36.15" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1771.85" y="-382.75" font-family="Arial" font-size="9.50" fill="#0e1a24">creado_en</text>
+</g>
+<!-- clientes&#45;&gt;c_12 -->
+<g id="edge12" class="edge">
+<title>clientes-&gt;c_12</title>
+<path fill="none" stroke="#7f8c8d" d="M1355.63,-473.51C1445.54,-456.39 1722.85,-403.6 1722.85,-403.6 1722.85,-403.6 1732.23,-400.35 1742.78,-396.69"/>
+</g>
+<!-- c_13 -->
+<g id="node25" class="node">
+<title>c_13</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="1880.85" cy="-385.6" rx="47.43" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1880.85" y="-382.75" font-family="Arial" font-size="9.50" fill="#0e1a24">actualizado_en</text>
+</g>
+<!-- clientes&#45;&gt;c_13 -->
+<g id="edge13" class="edge">
+<title>clientes-&gt;c_13</title>
+<path fill="none" stroke="#7f8c8d" d="M1355.41,-474.6C1459.24,-458.76 1820.85,-403.6 1820.85,-403.6 1820.85,-403.6 1831.33,-400.63 1843.54,-397.17"/>
+</g>
+<!-- c_14 -->
+<g id="node26" class="node">
+<title>c_14</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="1980.85" cy="-385.6" rx="27.67" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1980.85" y="-382.75" font-family="Arial" font-size="9.50" fill="#0e1a24">version</text>
+</g>
+<!-- clientes&#45;&gt;c_14 -->
+<g id="edge14" class="edge">
+<title>clientes-&gt;c_14</title>
+<path fill="none" stroke="#7f8c8d" d="M1355.38,-475.42C1474.66,-460.79 1940.85,-403.6 1940.85,-403.6 1940.85,-403.6 1949.06,-400.11 1958.05,-396.29"/>
+</g>
+<!-- vehiculos -->
+<g id="node2" class="node">
+<title>vehiculos</title>
+<path fill="#ff6b6b" stroke="#b71c1c" stroke-width="1.6" d="M659.65,-309.4C659.65,-309.4 628.05,-309.4 628.05,-309.4 622.05,-309.4 616.05,-303.4 616.05,-297.4 616.05,-297.4 616.05,-285.4 616.05,-285.4 616.05,-279.4 622.05,-273.4 628.05,-273.4 628.05,-273.4 659.65,-273.4 659.65,-273.4 665.65,-273.4 671.65,-279.4 671.65,-285.4 671.65,-285.4 671.65,-297.4 671.65,-297.4 671.65,-303.4 665.65,-309.4 659.65,-309.4"/>
+<text xml:space="preserve" text-anchor="middle" x="643.85" y="-288.55" font-family="Arial" font-size="9.50" fill="white">vehiculos</text>
+</g>
+<!-- rel_veh_man -->
+<g id="node9" class="node">
+<title>rel_veh_man</title>
+<polygon fill="#2ecc71" stroke="#1e8449" stroke-width="1.4" points="64.85,-215.2 0,-197.2 64.85,-179.2 129.7,-197.2 64.85,-215.2"/>
+<text xml:space="preserve" text-anchor="middle" x="64.85" y="-194.35" font-family="Arial" font-size="9.50" fill="white">requiere_mant</text>
+</g>
+<!-- vehiculos&#45;&gt;rel_veh_man -->
+<g id="edge52" class="edge">
+<title>vehiculos-&gt;rel_veh_man</title>
+<path fill="none" stroke="black" d="M615.29,-286.62C538.68,-276.47 334.37,-249.4 334.37,-249.4 334.37,-249.4 141.85,-215.2 141.85,-215.2 141.85,-215.2 120.44,-210.47 100.2,-206"/>
+<text xml:space="preserve" text-anchor="middle" x="343.11" y="-241.75" font-family="Arial" font-size="8.50" fill="#1b2631">(1,1)</text>
+</g>
+<!-- v_1 -->
+<g id="node27" class="node">
+<title>v_1</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="181.85" cy="-197.2" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="181.85" y="-194.35" font-family="Arial" font-size="9.50" fill="#0e1a24">id (PK)</text>
+</g>
+<!-- vehiculos&#45;&gt;v_1 -->
+<g id="edge15" class="edge">
+<title>vehiculos-&gt;v_1</title>
+<path fill="none" stroke="#7f8c8d" d="M615.51,-285.35C520.89,-268.49 221.85,-215.2 221.85,-215.2 221.85,-215.2 213.35,-211.59 204.19,-207.69"/>
+</g>
+<!-- v_2 -->
+<g id="node28" class="node">
+<title>v_2</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="270.85" cy="-197.2" rx="36.76" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="270.85" y="-194.35" font-family="Arial" font-size="9.50" fill="#0e1a24">placa (UQ)</text>
+</g>
+<!-- vehiculos&#45;&gt;v_2 -->
+<g id="edge16" class="edge">
+<title>vehiculos-&gt;v_2</title>
+<path fill="none" stroke="#7f8c8d" d="M615.38,-283.79C536.32,-265.44 319.85,-215.2 319.85,-215.2 319.85,-215.2 310.64,-212 300.2,-208.38"/>
+</g>
+<!-- v_3 -->
+<g id="node29" class="node">
+<title>v_3</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="362.85" cy="-197.2" rx="30.49" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="362.85" y="-194.35" font-family="Arial" font-size="9.50" fill="#0e1a24">vin (UQ)</text>
+</g>
+<!-- vehiculos&#45;&gt;v_3 -->
+<g id="edge17" class="edge">
+<title>vehiculos-&gt;v_3</title>
+<path fill="none" stroke="#7f8c8d" d="M615.5,-281.48C552.19,-261.56 404.85,-215.2 404.85,-215.2 404.85,-215.2 396.52,-211.83 387.28,-208.09"/>
+</g>
+<!-- v_4 -->
+<g id="node30" class="node">
+<title>v_4</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="444.85" cy="-197.2" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="444.85" y="-194.35" font-family="Arial" font-size="9.50" fill="#0e1a24">marca</text>
+</g>
+<!-- vehiculos&#45;&gt;v_4 -->
+<g id="edge18" class="edge">
+<title>vehiculos-&gt;v_4</title>
+<path fill="none" stroke="#7f8c8d" d="M615.34,-277.19C575.15,-258.57 502.7,-225 466.57,-208.26"/>
+</g>
+<!-- v_5 -->
+<g id="node31" class="node">
+<title>v_5</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="524.85" cy="-197.2" rx="27.99" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="524.85" y="-194.35" font-family="Arial" font-size="9.50" fill="#0e1a24">modelo</text>
+</g>
+<!-- vehiculos&#45;&gt;v_5 -->
+<g id="edge19" class="edge">
+<title>vehiculos-&gt;v_5</title>
+<path fill="none" stroke="#7f8c8d" d="M620.91,-272.62C597.94,-254.83 563.12,-227.85 542.32,-211.73"/>
+</g>
+<!-- v_6 -->
+<g id="node32" class="node">
+<title>v_6</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="604.85" cy="-197.2" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="604.85" y="-194.35" font-family="Arial" font-size="9.50" fill="#0e1a24">anio</text>
+</g>
+<!-- vehiculos&#45;&gt;v_6 -->
+<g id="edge20" class="edge">
+<title>vehiculos-&gt;v_6</title>
+<path fill="none" stroke="#7f8c8d" d="M636.33,-272.62C629.29,-255.98 618.85,-231.3 611.95,-214.99"/>
+</g>
+<!-- v_7 -->
+<g id="node33" class="node">
+<title>v_7</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="683.85" cy="-197.2" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="683.85" y="-194.35" font-family="Arial" font-size="9.50" fill="#0e1a24">color</text>
+</g>
+<!-- vehiculos&#45;&gt;v_7 -->
+<g id="edge21" class="edge">
+<title>vehiculos-&gt;v_7</title>
+<path fill="none" stroke="#7f8c8d" d="M651.56,-272.62C658.78,-255.98 669.49,-231.3 676.57,-214.99"/>
+</g>
+<!-- v_8 -->
+<g id="node34" class="node">
+<title>v_8</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="775.85" cy="-197.2" rx="39.59" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="775.85" y="-194.35" font-family="Arial" font-size="9.50" fill="#0e1a24">combustible</text>
+</g>
+<!-- vehiculos&#45;&gt;v_8 -->
+<g id="edge22" class="edge">
+<title>vehiculos-&gt;v_8</title>
+<path fill="none" stroke="#7f8c8d" d="M669.3,-272.62C694.18,-255.25 731.59,-229.11 754.83,-212.89"/>
+</g>
+<!-- v_9 -->
+<g id="node35" class="node">
+<title>v_9</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="875.85" cy="-197.2" rx="35.2" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="875.85" y="-194.35" font-family="Arial" font-size="9.50" fill="#0e1a24">km_actual</text>
+</g>
+<!-- vehiculos&#45;&gt;v_9 -->
+<g id="edge23" class="edge">
+<title>vehiculos-&gt;v_9</title>
+<path fill="none" stroke="#7f8c8d" d="M672.3,-279.09C717.31,-261.21 804.37,-226.61 848.61,-209.02"/>
+</g>
+<!-- v_10 -->
+<g id="node36" class="node">
+<title>v_10</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="962.85" cy="-197.2" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="962.85" y="-194.35" font-family="Arial" font-size="9.50" fill="#0e1a24">activo</text>
+</g>
+<!-- vehiculos&#45;&gt;v_10 -->
+<g id="edge24" class="edge">
+<title>vehiculos-&gt;v_10</title>
+<path fill="none" stroke="#7f8c8d" d="M672.24,-282.78C743.42,-263.66 923.85,-215.2 923.85,-215.2 923.85,-215.2 931.86,-211.71 940.62,-207.89"/>
+</g>
+<!-- v_11 -->
+<g id="node37" class="node">
+<title>v_11</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="1050.85" cy="-197.2" rx="36.15" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1050.85" y="-194.35" font-family="Arial" font-size="9.50" fill="#0e1a24">creado_en</text>
+</g>
+<!-- vehiculos&#45;&gt;v_11 -->
+<g id="edge25" class="edge">
+<title>vehiculos-&gt;v_11</title>
+<path fill="none" stroke="#7f8c8d" d="M672.24,-284.44C756.92,-266.65 1001.85,-215.2 1001.85,-215.2 1001.85,-215.2 1011.23,-211.95 1021.78,-208.29"/>
+</g>
+<!-- v_12 -->
+<g id="node38" class="node">
+<title>v_12</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="1159.85" cy="-197.2" rx="47.43" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1159.85" y="-194.35" font-family="Arial" font-size="9.50" fill="#0e1a24">actualizado_en</text>
+</g>
+<!-- vehiculos&#45;&gt;v_12 -->
+<g id="edge26" class="edge">
+<title>vehiculos-&gt;v_12</title>
+<path fill="none" stroke="#7f8c8d" d="M672.38,-285.7C772.21,-269.23 1099.85,-215.2 1099.85,-215.2 1099.85,-215.2 1110.33,-212.23 1122.54,-208.77"/>
+</g>
+<!-- v_13 -->
+<g id="node39" class="node">
+<title>v_13</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="1259.85" cy="-197.2" rx="27.67" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1259.85" y="-194.35" font-family="Arial" font-size="9.50" fill="#0e1a24">version</text>
+</g>
+<!-- vehiculos&#45;&gt;v_13 -->
+<g id="edge27" class="edge">
+<title>vehiculos-&gt;v_13</title>
+<path fill="none" stroke="#7f8c8d" d="M672.42,-286.67C788.64,-271.5 1219.85,-215.2 1219.85,-215.2 1219.85,-215.2 1228.06,-211.71 1237.05,-207.89"/>
+</g>
+<!-- mecanicos -->
+<g id="node3" class="node">
+<title>mecanicos</title>
+<path fill="#ff6b6b" stroke="#b71c1c" stroke-width="1.6" d="M2120.56,-309.4C2120.56,-309.4 2083.15,-309.4 2083.15,-309.4 2077.15,-309.4 2071.15,-303.4 2071.15,-297.4 2071.15,-297.4 2071.15,-285.4 2071.15,-285.4 2071.15,-279.4 2077.15,-273.4 2083.15,-273.4 2083.15,-273.4 2120.56,-273.4 2120.56,-273.4 2126.56,-273.4 2132.56,-279.4 2132.56,-285.4 2132.56,-285.4 2132.56,-297.4 2132.56,-297.4 2132.56,-303.4 2126.56,-309.4 2120.56,-309.4"/>
+<text xml:space="preserve" text-anchor="middle" x="2101.85" y="-288.55" font-family="Arial" font-size="9.50" fill="white">mecanicos</text>
+</g>
+<!-- m_1 -->
+<g id="node40" class="node">
+<title>m_1</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="1659.85" cy="-197.2" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1659.85" y="-194.35" font-family="Arial" font-size="9.50" fill="#0e1a24">id (PK)</text>
+</g>
+<!-- mecanicos&#45;&gt;m_1 -->
+<g id="edge28" class="edge">
+<title>mecanicos-&gt;m_1</title>
+<path fill="none" stroke="#7f8c8d" d="M2070.52,-284.61C2009.32,-273.31 1879.85,-249.4 1879.85,-249.4 1879.85,-249.4 1699.85,-215.2 1699.85,-215.2 1699.85,-215.2 1691.35,-211.59 1682.19,-207.69"/>
+</g>
+<!-- m_2 -->
+<g id="node41" class="node">
+<title>m_2</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="1740.85" cy="-197.2" rx="28.62" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1740.85" y="-194.35" font-family="Arial" font-size="9.50" fill="#0e1a24">nombre</text>
+</g>
+<!-- mecanicos&#45;&gt;m_2 -->
+<g id="edge29" class="edge">
+<title>mecanicos-&gt;m_2</title>
+<path fill="none" stroke="#7f8c8d" d="M2070.39,-282.98C1989.91,-264.01 1782.85,-215.2 1782.85,-215.2 1782.85,-215.2 1773.93,-211.59 1764.31,-207.69"/>
+</g>
+<!-- m_3 -->
+<g id="node42" class="node">
+<title>m_3</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="1823.85" cy="-197.2" rx="28.94" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1823.85" y="-194.35" font-family="Arial" font-size="9.50" fill="#0e1a24">apellido</text>
+</g>
+<!-- mecanicos&#45;&gt;m_3 -->
+<g id="edge30" class="edge">
+<title>mecanicos-&gt;m_3</title>
+<path fill="none" stroke="#7f8c8d" d="M2070.38,-280.41C2005.91,-259.96 1864.85,-215.2 1864.85,-215.2 1864.85,-215.2 1856.72,-211.83 1847.7,-208.09"/>
+</g>
+<!-- m_4 -->
+<g id="node43" class="node">
+<title>m_4</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="1906.85" cy="-197.2" rx="29.56" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1906.85" y="-194.35" font-family="Arial" font-size="9.50" fill="#0e1a24">telefono</text>
+</g>
+<!-- mecanicos&#45;&gt;m_4 -->
+<g id="edge31" class="edge">
+<title>mecanicos-&gt;m_4</title>
+<path fill="none" stroke="#7f8c8d" d="M2070.52,-275.59C2031.23,-257.01 1964.78,-225.59 1929.86,-209.08"/>
+</g>
+<!-- m_5 -->
+<g id="node44" class="node">
+<title>m_5</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="1988.85" cy="-197.2" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1988.85" y="-194.35" font-family="Arial" font-size="9.50" fill="#0e1a24">correo</text>
+</g>
+<!-- mecanicos&#45;&gt;m_5 -->
+<g id="edge32" class="edge">
+<title>mecanicos-&gt;m_5</title>
+<path fill="none" stroke="#7f8c8d" d="M2080.06,-272.62C2058.26,-254.83 2025.19,-227.85 2005.43,-211.73"/>
+</g>
+<!-- m_6 -->
+<g id="node45" class="node">
+<title>m_6</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="2081.85" cy="-197.2" rx="40.85" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="2081.85" y="-194.35" font-family="Arial" font-size="9.50" fill="#0e1a24">especialidad</text>
+</g>
+<!-- mecanicos&#45;&gt;m_6 -->
+<g id="edge33" class="edge">
+<title>mecanicos-&gt;m_6</title>
+<path fill="none" stroke="#7f8c8d" d="M2098,-272.62C2094.43,-256.19 2089.17,-231.92 2085.63,-215.61"/>
+</g>
+<!-- m_7 -->
+<g id="node46" class="node">
+<title>m_7</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="2174.85" cy="-197.2" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="2174.85" y="-194.35" font-family="Arial" font-size="9.50" fill="#0e1a24">estado</text>
+</g>
+<!-- mecanicos&#45;&gt;m_7 -->
+<g id="edge34" class="edge">
+<title>mecanicos-&gt;m_7</title>
+<path fill="none" stroke="#7f8c8d" d="M2115.93,-272.62C2129.43,-255.56 2149.63,-230.06 2162.52,-213.78"/>
+</g>
+<!-- m_8 -->
+<g id="node47" class="node">
+<title>m_8</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="2271.85" cy="-197.2" rx="44.92" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="2271.85" y="-194.35" font-family="Arial" font-size="9.50" fill="#0e1a24">fecha_ingreso</text>
+</g>
+<!-- mecanicos&#45;&gt;m_8 -->
+<g id="edge35" class="edge">
+<title>mecanicos-&gt;m_8</title>
+<path fill="none" stroke="#7f8c8d" d="M2133.03,-273.49C2165.43,-255.92 2215.55,-228.73 2245.88,-212.29"/>
+</g>
+<!-- m_9 -->
+<g id="node48" class="node">
+<title>m_9</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="2368.85" cy="-197.2" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="2368.85" y="-194.35" font-family="Arial" font-size="9.50" fill="#0e1a24">activo</text>
+</g>
+<!-- mecanicos&#45;&gt;m_9 -->
+<g id="edge36" class="edge">
+<title>mecanicos-&gt;m_9</title>
+<path fill="none" stroke="#7f8c8d" d="M2132.94,-280.1C2195.11,-259.51 2328.85,-215.2 2328.85,-215.2 2328.85,-215.2 2337.35,-211.59 2346.51,-207.69"/>
+</g>
+<!-- m_10 -->
+<g id="node49" class="node">
+<title>m_10</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="2456.85" cy="-197.2" rx="36.15" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="2456.85" y="-194.35" font-family="Arial" font-size="9.50" fill="#0e1a24">creado_en</text>
+</g>
+<!-- mecanicos&#45;&gt;m_10 -->
+<g id="edge37" class="edge">
+<title>mecanicos-&gt;m_10</title>
+<path fill="none" stroke="#7f8c8d" d="M2133.26,-282.71C2211.51,-263.54 2408.85,-215.2 2408.85,-215.2 2408.85,-215.2 2417.71,-212.06 2427.82,-208.48"/>
+</g>
+<!-- m_11 -->
+<g id="node50" class="node">
+<title>m_11</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="2565.85" cy="-197.2" rx="47.43" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="2565.85" y="-194.35" font-family="Arial" font-size="9.50" fill="#0e1a24">actualizado_en</text>
+</g>
+<!-- mecanicos&#45;&gt;m_11 -->
+<g id="edge38" class="edge">
+<title>mecanicos-&gt;m_11</title>
+<path fill="none" stroke="#7f8c8d" d="M2133.22,-284.56C2228.14,-266.89 2505.85,-215.2 2505.85,-215.2 2505.85,-215.2 2516.33,-212.23 2528.54,-208.77"/>
+</g>
+<!-- m_12 -->
+<g id="node51" class="node">
+<title>m_12</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="2665.85" cy="-197.2" rx="27.67" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="2665.85" y="-194.35" font-family="Arial" font-size="9.50" fill="#0e1a24">version</text>
+</g>
+<!-- mecanicos&#45;&gt;m_12 -->
+<g id="edge39" class="edge">
+<title>mecanicos-&gt;m_12</title>
+<path fill="none" stroke="#7f8c8d" d="M2133.06,-285.92C2245.87,-269.73 2625.85,-215.2 2625.85,-215.2 2625.85,-215.2 2634.06,-211.71 2643.05,-207.89"/>
+</g>
+<!-- mantenimientos_programados -->
+<g id="node4" class="node">
+<title>mantenimientos_programados</title>
+<path fill="#ff6b6b" stroke="#b71c1c" stroke-width="1.6" d="M1438.01,-121C1438.01,-121 1317.69,-121 1317.69,-121 1311.69,-121 1305.69,-115 1305.69,-109 1305.69,-109 1305.69,-97 1305.69,-97 1305.69,-91 1311.69,-85 1317.69,-85 1317.69,-85 1438.01,-85 1438.01,-85 1444.01,-85 1450.01,-91 1450.01,-97 1450.01,-97 1450.01,-109 1450.01,-109 1450.01,-115 1444.01,-121 1438.01,-121"/>
+<text xml:space="preserve" text-anchor="middle" x="1377.85" y="-100.15" font-family="Arial" font-size="9.50" fill="white">mantenimientos_programados</text>
+</g>
+<!-- mp_1 -->
+<g id="node52" class="node">
+<title>mp_1</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="925.85" cy="-18" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="925.85" y="-15.15" font-family="Arial" font-size="9.50" fill="#0e1a24">id (PK)</text>
+</g>
+<!-- mantenimientos_programados&#45;&gt;mp_1 -->
+<g id="edge40" class="edge">
+<title>mantenimientos_programados-&gt;mp_1</title>
+<path fill="none" stroke="#7f8c8d" d="M1304.97,-90.35C1186.4,-71.41 964.85,-36 964.85,-36 964.85,-36 956.84,-32.51 948.09,-28.69"/>
+</g>
+<!-- mp_2 -->
+<g id="node53" class="node">
+<title>mp_2</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="1023.85" cy="-18" rx="46.48" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1023.85" y="-15.15" font-family="Arial" font-size="9.50" fill="#0e1a24">fecha_proxima</text>
+</g>
+<!-- mantenimientos_programados&#45;&gt;mp_2 -->
+<g id="edge41" class="edge">
+<title>mantenimientos_programados-&gt;mp_2</title>
+<path fill="none" stroke="#7f8c8d" d="M1304.93,-85.69C1217.57,-66.14 1082.85,-36 1082.85,-36 1082.85,-36 1072.54,-33.03 1060.55,-29.57"/>
+</g>
+<!-- mp_3 -->
+<g id="node54" class="node">
+<title>mp_3</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="1135.85" cy="-18" rx="40.2" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1135.85" y="-15.15" font-family="Arial" font-size="9.50" fill="#0e1a24">km_proximo</text>
+</g>
+<!-- mantenimientos_programados&#45;&gt;mp_3 -->
+<g id="edge42" class="edge">
+<title>mantenimientos_programados-&gt;mp_3</title>
+<path fill="none" stroke="#7f8c8d" d="M1326.23,-84.3C1277.93,-67.73 1207.34,-43.52 1167.07,-29.71"/>
+</g>
+<!-- mp_4 -->
+<g id="node55" class="node">
+<title>mp_4</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="1227.85" cy="-18" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1227.85" y="-15.15" font-family="Arial" font-size="9.50" fill="#0e1a24">estado</text>
+</g>
+<!-- mantenimientos_programados&#45;&gt;mp_4 -->
+<g id="edge43" class="edge">
+<title>mantenimientos_programados-&gt;mp_4</title>
+<path fill="none" stroke="#7f8c8d" d="M1346.04,-84.4C1316.46,-68.03 1273.27,-44.13 1248.12,-30.22"/>
+</g>
+<!-- mp_5 -->
+<g id="node56" class="node">
+<title>mp_5</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="1327.85" cy="-18" rx="48.06" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1327.85" y="-15.15" font-family="Arial" font-size="9.50" fill="#0e1a24">completado_en</text>
+</g>
+<!-- mantenimientos_programados&#45;&gt;mp_5 -->
+<g id="edge44" class="edge">
+<title>mantenimientos_programados-&gt;mp_5</title>
+<path fill="none" stroke="#7f8c8d" d="M1367.25,-84.4C1358.65,-70.12 1346.6,-50.12 1338.1,-36.01"/>
+</g>
+<!-- mp_6 -->
+<g id="node57" class="node">
+<title>mp_6</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="1427.85" cy="-18" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1427.85" y="-15.15" font-family="Arial" font-size="9.50" fill="#0e1a24">notas</text>
+</g>
+<!-- mantenimientos_programados&#45;&gt;mp_6 -->
+<g id="edge45" class="edge">
+<title>mantenimientos_programados-&gt;mp_6</title>
+<path fill="none" stroke="#7f8c8d" d="M1388.46,-84.4C1397.23,-69.84 1409.59,-49.32 1418.11,-35.17"/>
+</g>
+<!-- mp_7 -->
+<g id="node58" class="node">
+<title>mp_7</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="1506.85" cy="-18" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1506.85" y="-15.15" font-family="Arial" font-size="9.50" fill="#0e1a24">activo</text>
+</g>
+<!-- mantenimientos_programados&#45;&gt;mp_7 -->
+<g id="edge46" class="edge">
+<title>mantenimientos_programados-&gt;mp_7</title>
+<path fill="none" stroke="#7f8c8d" d="M1405.21,-84.4C1430.06,-68.41 1466.07,-45.24 1487.89,-31.2"/>
+</g>
+<!-- mp_8 -->
+<g id="node59" class="node">
+<title>mp_8</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="1594.85" cy="-18" rx="36.15" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1594.85" y="-15.15" font-family="Arial" font-size="9.50" fill="#0e1a24">creado_en</text>
+</g>
+<!-- mantenimientos_programados&#45;&gt;mp_8 -->
+<g id="edge47" class="edge">
+<title>mantenimientos_programados-&gt;mp_8</title>
+<path fill="none" stroke="#7f8c8d" d="M1424.14,-84.3C1467.45,-67.73 1530.75,-43.52 1566.86,-29.71"/>
+</g>
+<!-- mp_9 -->
+<g id="node60" class="node">
+<title>mp_9</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="1703.85" cy="-18" rx="47.43" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1703.85" y="-15.15" font-family="Arial" font-size="9.50" fill="#0e1a24">actualizado_en</text>
+</g>
+<!-- mantenimientos_programados&#45;&gt;mp_9 -->
+<g id="edge48" class="edge">
+<title>mantenimientos_programados-&gt;mp_9</title>
+<path fill="none" stroke="#7f8c8d" d="M1449.49,-84.23C1528.27,-64.68 1643.85,-36 1643.85,-36 1643.85,-36 1654.33,-33.03 1666.54,-29.57"/>
+</g>
+<!-- mp_10 -->
+<g id="node61" class="node">
+<title>mp_10</title>
+<ellipse fill="#5dade2" stroke="#1f618d" stroke-width="1.1" cx="1803.85" cy="-18" rx="27.67" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="1803.85" y="-15.15" font-family="Arial" font-size="9.50" fill="#0e1a24">version</text>
+</g>
+<!-- mantenimientos_programados&#45;&gt;mp_10 -->
+<g id="edge49" class="edge">
+<title>mantenimientos_programados-&gt;mp_10</title>
+<path fill="none" stroke="#7f8c8d" d="M1450.46,-89.59C1562.27,-70.47 1763.85,-36 1763.85,-36 1763.85,-36 1772.06,-32.51 1781.05,-28.69"/>
+</g>
+<!-- usuarios_ext -->
+<g id="node5" class="node">
+<title>usuarios_ext</title>
+<polygon fill="#eaecee" stroke="#566573" stroke-width="1.4" stroke-dasharray="5,2" points="2131.24,-497.8 2072.46,-497.8 2072.46,-461.8 2131.24,-461.8 2131.24,-497.8"/>
+<text xml:space="preserve" text-anchor="middle" x="2101.85" y="-482.65" font-family="Arial" font-size="9.50" fill="#2c3e50">usuarios</text>
+<text xml:space="preserve" text-anchor="middle" x="2101.85" y="-471.25" font-family="Arial" font-size="9.50" fill="#2c3e50">[Bloque 1]</text>
+</g>
+<!-- rel_usr_mec -->
+<g id="node10" class="node">
+<title>rel_usr_mec</title>
+<polygon fill="#2ecc71" stroke="#1e8449" stroke-width="1.4" points="2101.85,-403.6 2033.89,-385.6 2101.85,-367.6 2169.82,-385.6 2101.85,-403.6"/>
+<text xml:space="preserve" text-anchor="middle" x="2101.85" y="-382.75" font-family="Arial" font-size="9.50" fill="white">cuenta_usuario</text>
+</g>
+<!-- usuarios_ext&#45;&gt;rel_usr_mec -->
+<g id="edge54" class="edge">
+<title>usuarios_ext-&gt;rel_usr_mec</title>
+<path fill="none" stroke="#566573" stroke-dasharray="5,2" d="M2101.85,-461.46C2101.85,-445.08 2101.85,-420.63 2101.85,-404.18"/>
+<text xml:space="preserve" text-anchor="middle" x="2110.59" y="-430.15" font-family="Arial" font-size="8.50" fill="#1b2631">(0,1)</text>
+</g>
+<!-- servicios_ext -->
+<g id="node6" class="node">
+<title>servicios_ext</title>
+<polygon fill="#eaecee" stroke="#566573" stroke-width="1.4" stroke-dasharray="5,2" points="1407.24,-309.4 1348.46,-309.4 1348.46,-273.4 1407.24,-273.4 1407.24,-309.4"/>
+<text xml:space="preserve" text-anchor="middle" x="1377.85" y="-294.25" font-family="Arial" font-size="9.50" fill="#2c3e50">servicios</text>
+<text xml:space="preserve" text-anchor="middle" x="1377.85" y="-282.85" font-family="Arial" font-size="9.50" fill="#2c3e50">[Bloque 3]</text>
+</g>
+<!-- rel_srv_man -->
+<g id="node11" class="node">
+<title>rel_srv_man</title>
+<polygon fill="#2ecc71" stroke="#1e8449" stroke-width="1.4" points="1377.85,-215.2 1313,-197.2 1377.85,-179.2 1442.7,-197.2 1377.85,-215.2"/>
+<text xml:space="preserve" text-anchor="middle" x="1377.85" y="-194.35" font-family="Arial" font-size="9.50" fill="white">programa_con</text>
+</g>
+<!-- servicios_ext&#45;&gt;rel_srv_man -->
+<g id="edge56" class="edge">
+<title>servicios_ext-&gt;rel_srv_man</title>
+<path fill="none" stroke="#566573" stroke-dasharray="5,2" d="M1377.85,-273.06C1377.85,-256.68 1377.85,-232.23 1377.85,-215.78"/>
+<text xml:space="preserve" text-anchor="middle" x="1386.59" y="-241.75" font-family="Arial" font-size="8.50" fill="#1b2631">(1,1)</text>
+</g>
+<!-- ordenes_ext -->
+<g id="node7" class="node">
+<title>ordenes_ext</title>
+<polygon fill="#eaecee" stroke="#566573" stroke-width="1.4" stroke-dasharray="5,2" points="1569.18,-309.4 1484.52,-309.4 1484.52,-273.4 1569.18,-273.4 1569.18,-309.4"/>
+<text xml:space="preserve" text-anchor="middle" x="1526.85" y="-294.25" font-family="Arial" font-size="9.50" fill="#2c3e50">ordenes_trabajo</text>
+<text xml:space="preserve" text-anchor="middle" x="1526.85" y="-282.85" font-family="Arial" font-size="9.50" fill="#2c3e50">[Bloque 3]</text>
+</g>
+<!-- rel_ord_man -->
+<g id="node12" class="node">
+<title>rel_ord_man</title>
+<polygon fill="#2ecc71" stroke="#1e8449" stroke-width="1.4" points="1526.85,-215.2 1467.32,-197.2 1526.85,-179.2 1586.39,-197.2 1526.85,-215.2"/>
+<text xml:space="preserve" text-anchor="middle" x="1526.85" y="-194.35" font-family="Arial" font-size="9.50" fill="white">origina_mant</text>
+</g>
+<!-- ordenes_ext&#45;&gt;rel_ord_man -->
+<g id="edge58" class="edge">
+<title>ordenes_ext-&gt;rel_ord_man</title>
+<path fill="none" stroke="#566573" stroke-dasharray="5,2" d="M1526.85,-273.06C1526.85,-256.68 1526.85,-232.23 1526.85,-215.78"/>
+<text xml:space="preserve" text-anchor="middle" x="1535.59" y="-241.75" font-family="Arial" font-size="8.50" fill="#1b2631">(0,1)</text>
+</g>
+<!-- rel_cli_veh&#45;&gt;vehiculos -->
+<g id="edge51" class="edge">
+<title>rel_cli_veh-&gt;vehiculos</title>
+<path fill="none" stroke="black" d="M643.85,-366.82C643.85,-350.5 643.85,-326.43 643.85,-310.12"/>
+<text xml:space="preserve" text-anchor="middle" x="653.3" y="-335.95" font-family="Arial" font-size="8.50" fill="#1b2631">(0,N)</text>
+</g>
+<!-- rel_veh_man&#45;&gt;mantenimientos_programados -->
+<g id="edge53" class="edge">
+<title>rel_veh_man-&gt;mantenimientos_programados</title>
+<path fill="none" stroke="black" d="M100.2,-188.4C120.44,-183.93 141.85,-179.2 141.85,-179.2 141.85,-179.2 1040.21,-124.54 1305.15,-108.42"/>
+<text xml:space="preserve" text-anchor="middle" x="695.29" y="-147.55" font-family="Arial" font-size="8.50" fill="#1b2631">(0,N)</text>
+</g>
+<!-- rel_usr_mec&#45;&gt;mecanicos -->
+<g id="edge55" class="edge">
+<title>rel_usr_mec-&gt;mecanicos</title>
+<path fill="none" stroke="#566573" stroke-dasharray="5,2" d="M2101.85,-367.26C2101.85,-350.88 2101.85,-326.43 2101.85,-309.98"/>
+<text xml:space="preserve" text-anchor="middle" x="2110.59" y="-335.95" font-family="Arial" font-size="8.50" fill="#1b2631">(0,1)</text>
+</g>
+<!-- rel_srv_man&#45;&gt;mantenimientos_programados -->
+<g id="edge57" class="edge">
+<title>rel_srv_man-&gt;mantenimientos_programados</title>
+<path fill="none" stroke="#566573" stroke-dasharray="5,2" d="M1377.85,-178.86C1377.85,-162.48 1377.85,-138.03 1377.85,-121.58"/>
+<text xml:space="preserve" text-anchor="middle" x="1387.3" y="-147.55" font-family="Arial" font-size="8.50" fill="#1b2631">(0,N)</text>
+</g>
+<!-- rel_ord_man&#45;&gt;mantenimientos_programados -->
+<g id="edge59" class="edge">
+<title>rel_ord_man-&gt;mantenimientos_programados</title>
+<path fill="none" stroke="#566573" stroke-dasharray="5,2" d="M1507.68,-184.34C1481.98,-168.43 1436.15,-140.07 1406.39,-121.66"/>
+<text xml:space="preserve" text-anchor="middle" x="1466.26" y="-147.55" font-family="Arial" font-size="8.50" fill="#1b2631">(0,N)</text>
+</g>
+</g>
+</svg>
