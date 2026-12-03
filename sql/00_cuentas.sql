@@ -1,19 +1,22 @@
 -- ============================================================================
--- AutoTaller Pro (TallerDB) - Etapa 0: Base de Datos y Cuentas Técnicas
--- Motor: MariaDB 10.6+ / 11.x (InnoDB, utf8mb4_unicode_ci)
--- Responsable: Coordinador del Grupo (Bloque 1 - Núcleo y Seguridad)
+-- AutoTaller Pro LITE-2 · 00_cuentas.example.sql (PLANTILLA · dueño: E1)
+-- Crea la base de datos y las cuentas técnicas para MariaDB.
+--
+-- USO: copiar este archivo a 00_cuentas.local.sql (ignorado por Git),
+--      reemplazar las contraseñas de ejemplo y ejecutarlo con una cuenta
+--      administradora (por ejemplo root) antes de cargar 01_base.sql.
+-- NUNCA subir a Git archivos con contraseñas reales.
 -- ============================================================================
 
-CREATE DATABASE IF NOT EXISTS autotaller_pro
+CREATE DATABASE IF NOT EXISTS autotaller
     CHARACTER SET utf8mb4
     COLLATE utf8mb4_unicode_ci;
 
--- Usuario para la aplicación C# WinForms (CRUD operativo, sin DDL)
-CREATE USER IF NOT EXISTS 'autotaller_app'@'localhost' IDENTIFIED BY 'CambiarClaveApp_2026!';
-GRANT SELECT, INSERT, UPDATE, DELETE, EXECUTE ON autotaller_pro.* TO 'autotaller_app'@'localhost';
+CREATE USER IF NOT EXISTS 'autotaller_api'@'localhost' IDENTIFIED BY 'CAMBIAR_CLAVE_API';
+CREATE USER IF NOT EXISTS 'autotaller_api'@'127.0.0.1' IDENTIFIED BY 'CAMBIAR_CLAVE_API';
 
--- Usuario de solo lectura para reportes/consultas
-CREATE USER IF NOT EXISTS 'autotaller_ro'@'localhost' IDENTIFIED BY 'CambiarClaveRO_2026!';
-GRANT SELECT ON autotaller_pro.* TO 'autotaller_ro'@'localhost';
+CREATE USER IF NOT EXISTS 'autotaller_lectura'@'localhost' IDENTIFIED BY 'CAMBIAR_CLAVE_LECTURA';
+CREATE USER IF NOT EXISTS 'autotaller_lectura'@'127.0.0.1' IDENTIFIED BY 'CAMBIAR_CLAVE_LECTURA';
 
-FLUSH PRIVILEGES;
+-- Comprobación:
+-- SELECT user, host FROM mysql.user WHERE user LIKE 'autotaller%';
