@@ -61,8 +61,8 @@ app.MapearEndpointsReportes();
 app.MapearEndpointsClientes();
 app.MapearEndpointsVehiculos();
 app.MapearEndpointsServicios();
-// app.MapearEndpointsRepuestos();
-// app.MapearEndpointsAlertas();
+app.MapearEndpointsRepuestos();
+app.MapearEndpointsAlertas();
 // app.MapearEndpointsOrdenes();
 
 app.Run();
