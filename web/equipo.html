@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoTaller Pro · Nuestro equipo</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="barra-superior">
+    <div class="logo">
+    <div class="logo-circulo"><span>A</span><b>T</b></div>
+    <div class="logo-texto"><strong>AutoTaller</strong><small>PRO</small></div>
+  </div>
+
+  <!-- Botón colapsar sidebar -->
+  <button class="boton-colapsar" id="boton-colapsar" title="Colapsar menú">‹</button>
+
+  <div class="barra-derecha">
+    <!-- Campana -->
+<div class="envoltorio-campana">
+  <button class="boton-campana" id="boton-campana" title="Notificaciones">
+    🔔
+    <span class="badge-campana" id="badge-campana">3</span>
+  </button>
+  <div class="panel-campana" id="panel-campana">
+    <div class="cabecera-campana">
+      <span class="etiqueta">CENTRO DE AVISOS</span>
+      <h3>ALERTAS ACTIVAS <span class="badge-pendientes" id="badge-pendientes">3 pendientes</span></h3>
+    </div>
+
+    <div class="item-campana" data-id="1">
+      <span class="icono-alerta-mini">📦</span>
+      <div>
+        <b>Stock bajo</b>
+        <p>Filtro de aceite Toyota (3 uds / mín. 8)</p>
+        <small>Hace 12 min</small>
+      </div>
+      <button class="boton-atender-campana">Atender</button>
+    </div>
+
+    <div class="item-campana" data-id="2">
+      <span class="icono-alerta-mini">⏰</span>
+      <div>
+        <b>Orden atrasada</b>
+        <p>OT-1052 supera el tiempo estimado de entrega</p>
+        <small>Hace 1 h</small>
+      </div>
+      <button class="boton-atender-campana">Atender</button>
+    </div>
+
+    <div class="item-campana" data-id="3">
+      <span class="icono-alerta-mini suave">🚗</span>
+      <div>
+        <b>Mantenimiento próximo</b>
+        <p>Toyota RAV4 AC-4589 en los próximos 15 días</p>
+        <small>Hace 3 h</small>
+      </div>
+      <button class="boton-atender-campana">Atender</button>
+    </div>
+
+    <div class="pie-campana">
+      <a href="reportes-alertas.html">Ver centro de alertas ›</a>
+    </div>
+  </div>
+</div>
+
+    <!-- Usuario -->
+    <div class="bloque-usuario">
+      <span class="iniciales" id="iniciales-usuario">AD</span>
+      <div>
+        <b id="nombre-usuario">Usuario</b>
+        <small id="rol-usuario">rol</small>
+      </div>
+    </div>
+
+    <!-- Cerrar sesión con icono -->
+    <button class="boton-salir" id="boton-cerrar-sesion">
+      ⎋ Cerrar sesión
+    </button>
+  </div>
+  </header>
+
+  <!-- Sidebar -->
+<aside class="menu-lateral" id="menu-lateral">
+  <span class="etiqueta-menu">MENÚ PRINCIPAL</span>
+  <nav>
+    <button data-pagina="clientes" onclick="location.href='clientes-vehiculos.html'">
+      <span class="icono-menu">👥</span><span>Clientes y vehículos</span>
+    </button>
+    <button data-pagina="catalogo" onclick="location.href='catalogo.html'">
+      <span class="icono-menu">📦</span><span>Catálogo</span>
+    </button>
+    <button data-pagina="ordenes" onclick="location.href='ordenes.html'">
+      <span class="icono-menu">📋</span><span>Órdenes de trabajo</span>
+    </button>
+    <button data-pagina="reportes" onclick="location.href='reportes-alertas.html'">
+      <span class="icono-menu">📊</span><span>Reportes y alertas</span>
+    </button>
+    <button data-pagina="equipo" onclick="location.href='equipo.html'">
+      <span class="icono-menu">👤</span><span>Nuestro equipo</span>
+    </button>
+  </nav>
+  <div class="estado-taller">
+    <span>● TALLER OPERATIVO</span>
+    <b>14 órdenes activas</b>
+    <small>Última sincronización: ahora</small>
+  </div>
+</aside>
+
+  <!-- Contenido -->
+  <main class="contenido">
+    <section class="hero-equipo">
+      <span class="etiqueta">Proyecto integrador DS IV + DS V</span>
+      <h1>Diseñado por personas.<br><em>Construido para talleres.</em></h1>
+      <p>
+        Somos un equipo de cuatro estudiantes unidos por una idea:
+        hacer que la tecnología se sienta tan confiable como una herramienta bien calibrada.
+      </p>
+      <div class="linea-hero">
+        <span></span> AUTO TALLER PRO · 2026 <span></span>
+      </div>
+    </section>
+
+    <section class="rejilla-equipo">
+      <!-- 01 -->
+      <article class="tarjeta-perfil" id="andrea-morales">
+        <div class="perfil-arriba">
+          <span class="numero-perfil">01</span>
+          <div class="avatar"><span>AM</span></div>
+          <span class="habilidad">ESTRATEGIA & DISEÑO</span>
+        </div>
+        <div class="perfil-info">
+          <h2>Andrea Morales</h2>
+          <b>Líder de proyecto · UX/UI</b>
+          <p>“Transforma procesos complejos en experiencias claras y humanas.”</p>
+        </div>
+      </article>
+
+      <!-- 02 -->
+      <article class="tarjeta-perfil" id="javier-rios">
+        <div class="perfil-arriba">
+          <span class="numero-perfil">02</span>
+          <div class="avatar"><span>JR</span></div>
+          <span class="habilidad">DATOS & SISTEMAS</span>
+        </div>
+        <div class="perfil-info">
+          <h2>Javier Ríos</h2>
+          <b>Arquitectura · Backend</b>
+          <p>“Construye la lógica que mantiene cada engranaje funcionando.”</p>
+        </div>
+      </article>
+
+      <!-- 03 -->
+      <article class="tarjeta-perfil" id="laura-castillo">
+        <div class="perfil-arriba">
+          <span class="numero-perfil">03</span>
+          <div class="avatar"><span>LC</span></div>
+          <span class="habilidad">CÓDIGO & INTERACCIÓN</span>
+        </div>
+        <div class="perfil-info">
+          <h2>Laura Castillo</h2>
+          <b>Frontend · Integración</b>
+          <p>“Convierte las ideas del equipo en interfaces rápidas y precisas.”</p>
+        </div>
+      </article>
+
+      <!-- 04 -->
+      <article class="tarjeta-perfil" id="diego-mendez">
+        <div class="perfil-arriba">
+          <span class="numero-perfil">04</span>
+          <div class="avatar"><span>DM</span></div>
+          <span class="habilidad">CALIDAD & PROCESOS</span>
+        </div>
+        <div class="perfil-info">
+          <h2>Diego Méndez</h2>
+          <b>QA · Documentación</b>
+          <p>“Garantiza calidad, consistencia y una entrega sin cabos sueltos.”</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="manifiesto">
+      <div class="logo">
+        <div class="logo-circulo"><span>A</span><b>T</b></div>
+        <div class="logo-texto"><strong>AutoTaller</strong><small>PRO</small></div>
+      </div>
+      <p>
+        “Un buen sistema no reemplaza el oficio.<br>
+        Le da más tiempo para hacerlo mejor.”
+      </p>
+      <small>DESARROLLADO CON PRECISIÓN EN PANAMÁ</small>
+    </section>
+
+    <!-- Footer -->
+    <footer class="pie-sitio">
+      <div class="pie-marca">
+        <div class="logo">
+          <div class="logo-circulo"><span>A</span><b>T</b></div>
+          <div class="logo-texto"><strong>AutoTaller</strong><small>PRO</small></div>
+        </div>
+        <p>Gestión inteligente para talleres que trabajan con precisión.</p>
+      </div>
+      <div class="pie-enlaces">
+        <b>Navegación</b>
+        <button onclick="location.href='clientes-vehiculos.html'">Clientes y vehículos</button>
+        <button onclick="location.href='catalogo.html'">Catálogo</button>
+        <button onclick="location.href='ordenes.html'">Órdenes de trabajo</button>
+        <button onclick="location.href='reportes-alertas.html'">Reportes y alertas</button>
+        <button onclick="location.href='equipo.html'">Nuestro equipo</button>
+      </div>
+      <div class="pie-enlaces">
+        <b>El equipo</b>
+        <button onclick="document.getElementById('andrea-morales').scrollIntoView({behavior:'smooth'})">Andrea Morales</button>
+        <button onclick="document.getElementById('javier-rios').scrollIntoView({behavior:'smooth'})">Javier Ríos</button>
+        <button onclick="document.getElementById('laura-castillo').scrollIntoView({behavior:'smooth'})">Laura Castillo</button>
+        <button onclick="document.getElementById('diego-mendez').scrollIntoView({behavior:'smooth'})">Diego Méndez</button>
+      </div>
+      <div class="pie-abajo">
+        <span>© 2026 AutoTaller Pro</span>
+        <span>Proyecto integrador DS IV + DS V – 2026</span>
+      </div>
+    </footer>
+  </main>
+
+  <script src="js/nucleo/configuracion.js"></script>
+  <script src="js/nucleo/sesion.js"></script>
+  <script src="js/nucleo/barra.js"></script>
+  <script>
+    dibujarBarra("equipo");
+  </script>
+</body>
+</html>
