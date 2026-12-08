@@ -1233,6 +1233,56 @@ body {
   to   { opacity: 1; transform: translateY(0); }
 }
 
+/* =========================================================
+   CRUD (E2): clientes, vehículos y servicios
+   ========================================================= */
+.crud { margin-bottom: 24px; }
+.crud-cuerpo { padding: 18px; font-size: 13px; }
+.crud [hidden] { display: none; }
+.crud-filtros { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+.crud input, .crud select {
+  font-family: inherit;
+  font-size: 13px;
+  padding: 8px 10px;
+  border: 1px solid var(--linea);
+  border-radius: 3px;
+  background: #fff;
+}
+.crud-filtros input[type="search"] { flex: 1 1 220px; max-width: 360px; }
+.crud-estado { color: var(--apagado); }
+.crud-estado.error { color: var(--cereza); font-weight: 600; }
+.crud-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  padding: 16px;
+  margin-bottom: 18px;
+  background: var(--papel);
+  border-left: 3px solid var(--naranja);
+}
+.crud-form h3, .crud-acciones { grid-column: 1 / -1; margin: 0; }
+.crud-form label { display: flex; flex-direction: column; gap: 4px; font-weight: 600; font-size: 11px; }
+.crud-boton {
+  display: inline-block;
+  border: 0;
+  border-radius: 3px;
+  padding: 8px 14px;
+  margin: 2px;
+  background: var(--naranja);
+  color: #fff;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+.crud-boton.secundario { background: var(--prusia); }
+.crud-boton.peligro { background: var(--cereza); }
+.crud-tabla { overflow-x: auto; }
+.crud table { width: 100%; border-collapse: collapse; }
+.crud th, .crud td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--linea); }
+.crud th { font-size: 11px; color: var(--apagado); }
+.crud tr.proximo td { background: #ffe082; }
 /* Stock bajo en tabla de repuestos */
 .fila-stock-bajo {
   background: #fff4f4;
