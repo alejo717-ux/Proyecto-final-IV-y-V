@@ -6,328 +6,156 @@
 //   PUT    /api/repuestos/{id}         actualizar  -> 204 | 404 | 409 | 422
 //   DELETE /api/repuestos/{id}         baja lógica -> 204 | 404
 // ============================================================================
-import { peticion, feedback, tienePermiso, formatearDinero } from "./inventario-comun.js";
 
-const $ = (id) => document.getElementById(id);
+// =========================================================
+// AutoTaller Pro · repuestos.js  (E3)
+// Pinta #seccion-repuestos · stock bajo resaltado
+// =========================================================
 
-const CAMPOS = ["codigo", "nombre", "descripcion", "costo", "margenPct", "stock", "stockMinimo"];
-
-let repuestos = [];        // última lista recibida de la API
-let editandoId = null;     // null = creando; número = editando ese id
-let iniciado = false;
-let temporizadorBusqueda = null;
-
-export function iniciarRepuestos() {
-    if (!iniciado) {
-        registrarEventos();
-        iniciado = true;
-    }
-    $("btn-nuevo").hidden = !tienePermiso("repuestos.crear");
-    listarRepuestos();
+function formatearDinero(valor) {
+  return "B/. " + Number(valor || 0).toFixed(2);
 }
 
-function registrarEventos() {
-    $("btn-nuevo").addEventListener("click", () => abrirFormulario(null));
-    $("btn-refrescar").addEventListener("click", listarRepuestos);
-    $("solo-bajos").addEventListener("change", listarRepuestos);
+function mostrarEstadoRepuestos(texto, esError) {
+  const estado = document.getElementById("estado-repuestos");
+  if (!estado) return;
+  estado.textContent = texto || "";
+  estado.style.color = esError ? "#d62828" : "#666";
+}
 
-    // Búsqueda con espera de 300 ms tras la última tecla (debounce)
-    $("busqueda").addEventListener("input", () => {
-        clearTimeout(temporizadorBusqueda);
-        temporizadorBusqueda = setTimeout(listarRepuestos, 300);
+async function cargarRepuestos() {
+  const cuerpo = document.getElementById("filas-repuestos");
+  const vacio = document.getElementById("sin-repuestos");
+  if (!cuerpo) return;
+
+  if (!tienePermiso("repuestos.ver") && !tienePermiso("inventario.ver")) {
+    mostrarEstadoRepuestos("No tienes permiso para ver el inventario.", true);
+    return;
+  }
+
+  mostrarEstadoRepuestos("Cargando repuestos...");
+
+  try {
+    const busqueda = document.getElementById("busqueda-repuesto");
+    const soloBajos = document.getElementById("solo-bajos");
+    const q = busqueda ? busqueda.value.trim() : "";
+    const bajos = soloBajos ? soloBajos.checked : false;
+
+    let ruta = "/repuestos";
+    const params = [];
+    if (q !== "") params.push("q=" + encodeURIComponent(q));
+    if (bajos) params.push("soloBajos=true");
+    if (params.length > 0) ruta += "?" + params.join("&");
+
+    const datos = await peticion(ruta);
+    const lista = Array.isArray(datos) ? datos : [];
+
+    cuerpo.innerHTML = "";
+
+    if (lista.length === 0) {
+      if (vacio) vacio.hidden = false;
+      mostrarEstadoRepuestos("No hay repuestos para mostrar.");
+      return;
+    }
+
+    if (vacio) vacio.hidden = true;
+
+    lista.forEach(function (r) {
+      const stock = Number(r.stock ?? 0);
+      const minimo = Number(r.stockMinimo ?? r.stock_minimo ?? 0);
+      const esBajo = stock <= minimo;
+
+      const tr = document.createElement("tr");
+      if (esBajo) tr.className = "fila-stock-bajo";
+
+      tr.innerHTML =
+        "<td>" + (r.codigo || "") + "</td>" +
+        "<td>" + (r.nombre || "") + "</td>" +
+        "<td>" + formatearDinero(r.costo) + "</td>" +
+        "<td class='" + (esBajo ? "stock-bajo" : "") + "'>" + stock + "</td>" +
+        "<td>" + minimo + "</td>" +
+        "<td>" +
+          "<button type='button' class='boton-tabla btn-editar-repuesto' data-id='" + r.id + "'>Editar</button> " +
+          "<button type='button' class='boton-tabla btn-baja-repuesto' data-id='" + r.id + "'>Baja</button>" +
+        "</td>";
+
+      cuerpo.appendChild(tr);
     });
 
-    $("form-repuesto").addEventListener("submit", guardarRepuesto);
-
-    // Al corregir un campo se quita su mensaje de error
-    $("form-repuesto").addEventListener("input", (evento) => {
-        const campo = evento.target.name;
-        if (!CAMPOS.includes(campo)) return;
-        evento.target.removeAttribute("aria-invalid");
-        $(`error-${campo}`).textContent = "";
-    });
-    $("btn-cancelar").addEventListener("click", () => $("dialogo-repuesto").close());
-    $("costo").addEventListener("input", actualizarPrecioEstimado);
-    $("margenPct").addEventListener("input", actualizarPrecioEstimado);
-}
-
-// ---------------------------------------------------------------------------
-// Consultar (GET)
-// ---------------------------------------------------------------------------
-export async function listarRepuestos() {
-    const estado = $("estado-repuestos");
-    const botonRefrescar = $("btn-refrescar");
-
-    feedback(estado, "Cargando repuestos...", "info");
-    botonRefrescar.disabled = true;
-
-    try {
-        const parametros = new URLSearchParams();
-        const texto = $("busqueda").value.trim();
-        if (texto) parametros.set("q", texto);
-        if ($("solo-bajos").checked) parametros.set("bajos", "true");
-
-        const consulta = parametros.toString();
-        const data = await peticion(`/repuestos${consulta ? `?${consulta}` : ""}`);
-
-        if (!Array.isArray(data)) {
-            throw new Error("La respuesta de la API no es una lista de repuestos.");
-        }
-
-        repuestos = data;
-        mostrarRepuestos(repuestos);
-
-        const bajos = repuestos.filter((r) => r.stockBajo).length;
-        feedback(estado,
-            `${repuestos.length} repuesto(s) cargado(s)` + (bajos ? ` · ${bajos} con stock bajo.` : "."),
-            "exito");
-    } catch (error) {
-        console.error("Error al listar repuestos:", error);
-        feedback(estado, `No se pudieron cargar los repuestos. ${error.message}`, "error");
-    } finally {
-        botonRefrescar.disabled = false;
-    }
-}
-
-function mostrarRepuestos(lista) {
-    const puedeEditar = tienePermiso("repuestos.editar");
-    const puedeEliminar = tienePermiso("repuestos.eliminar");
-
-    const filas = lista.map((r) => {
-        const fila = document.createElement("tr");
-        if (r.stockBajo) fila.classList.add("fila--alerta");
-
-        const codigo = document.createElement("th");
-        codigo.scope = "row";
-        codigo.dataset.etiqueta = "Código";
-        codigo.textContent = r.codigo;
-
-        const nombre = celda("Nombre", r.nombre);
-        if (r.descripcion) nombre.title = r.descripcion;
-
-        const stock = celda("Stock", "", "num");
-        const valorStock = document.createElement("span");
-        valorStock.textContent = String(r.stock);
-        if (r.stockBajo) {
-            const insignia = document.createElement("span");
-            insignia.className = "insignia insignia--peligro";
-            insignia.textContent = r.stock === 0 ? "Agotado" : "Bajo";
-            valorStock.append(" ", insignia);
-        }
-        stock.appendChild(valorStock);
-
-        const acciones = document.createElement("td");
-        acciones.dataset.etiqueta = "Acciones";
-        acciones.className = "acciones";
-
-        if (puedeEditar) {
-            const editar = boton("Editar", "boton boton--secundario boton--chico");
-            editar.addEventListener("click", () => abrirFormulario(r));
-            acciones.appendChild(editar);
-        }
-        if (puedeEliminar) {
-            const eliminar = boton("Eliminar", "boton boton--peligro boton--chico");
-            eliminar.addEventListener("click", () => eliminarRepuesto(r, eliminar));
-            acciones.appendChild(eliminar);
-        }
-        if (!puedeEditar && !puedeEliminar) acciones.textContent = "Solo lectura";
-
-        fila.append(
-            codigo,
-            nombre,
-            celda("Costo", formatearDinero(r.costo), "num"),
-            celda("Margen", `${Number(r.margenPct).toFixed(2)} %`, "num"),
-            celda("Precio venta", formatearDinero(r.precioVenta), "num"),
-            stock,
-            celda("Mínimo", String(r.stockMinimo), "num"),
-            acciones
-        );
-        return fila;
-    });
-
-    $("filas-repuestos").replaceChildren(...filas);
-    $("contenedor-tabla").hidden = filas.length === 0;
-    $("sin-repuestos").hidden = filas.length !== 0;
-}
-
-function celda(etiqueta, texto, clase = "") {
-    const td = document.createElement("td");
-    td.dataset.etiqueta = etiqueta;   // en el teléfono la fila se ve como tarjeta
-    td.textContent = texto;           // textContent: nunca se interpreta como HTML
-    if (clase) td.className = clase;
-    return td;
-}
-
-function boton(texto, clase) {
-    const b = document.createElement("button");
-    b.type = "button";
-    b.className = clase;
-    b.textContent = texto;
-    return b;
-}
-
-// ---------------------------------------------------------------------------
-// Crear (POST) y actualizar (PUT)
-// ---------------------------------------------------------------------------
-function abrirFormulario(repuesto) {
-    const formulario = $("form-repuesto");
-    formulario.reset();
-    limpiarErrores();
-    feedback($("estado-formulario"), "");
-
-    editandoId = repuesto ? repuesto.id : null;
-    $("titulo-dialogo").textContent = repuesto ? `Editar repuesto ${repuesto.codigo}` : "Nuevo repuesto";
-
-    if (repuesto) {
-        for (const campo of CAMPOS) {
-            formulario.elements[campo].value = repuesto[campo] ?? "";
-        }
-    }
-
-    actualizarPrecioEstimado();
-    $("dialogo-repuesto").showModal();
-    $("codigo").focus();
-}
-
-async function guardarRepuesto(evento) {
-    evento.preventDefault();
-    const formulario = evento.target;
-    const estado = $("estado-formulario");
-    const botonGuardar = $("btn-guardar");
-
-    limpiarErrores();
-
-    // 1) Reglas propias con un mensaje claro por campo (las mismas que pide la API).
-    //    El HTML también trae required, min, max y pattern como primera barrera.
-    const datos = leerFormulario(formulario);
-    const errores = validar(datos, formulario);
-
-    if (Object.keys(errores).length > 0) {
-        marcarErrores(errores);
-        feedback(estado, "Revisa los campos marcados en rojo.", "error");
-        return;
-    }
-
-    // 2) Envío a la API (se deshabilita el botón para evitar doble clic)
-    botonGuardar.disabled = true;
-    feedback(estado, editandoId ? "Guardando cambios..." : "Registrando repuesto...", "info");
-
-    try {
-        if (editandoId) {
-            await peticion(`/repuestos/${editandoId}`, { method: "PUT", body: datos });   // 204
+    cuerpo.querySelectorAll(".btn-editar-repuesto").forEach(function (boton) {
+      boton.addEventListener("click", function () {
+        // E3 puede abrir un formulario propio más adelante;
+        // por ahora dejamos el gancho claro.
+        const id = boton.getAttribute("data-id");
+        if (typeof abrirFormularioRepuesto === "function") {
+          abrirFormularioRepuesto(id);
         } else {
-            await peticion("/repuestos", { method: "POST", body: datos });                // 201
+          alert("Editar repuesto #" + id + " (conectar formulario E3).");
         }
+      });
+    });
 
-        const mensaje = editandoId
-            ? `Repuesto ${datos.codigo} actualizado correctamente.`
-            : `Repuesto ${datos.codigo} registrado correctamente.`;
+    cuerpo.querySelectorAll(".btn-baja-repuesto").forEach(function (boton) {
+      boton.addEventListener("click", function () {
+        darBajaRepuesto(boton.getAttribute("data-id"));
+      });
+    });
 
-        $("dialogo-repuesto").close();
-        formulario.reset();
+    mostrarEstadoRepuestos(lista.length + " repuesto(s) encontrado(s).");
+  } catch (error) {
+    console.error("Error al listar repuestos:", error);
+    mostrarEstadoRepuestos(error.message || "No se pudieron cargar los repuestos.", true);
+  }
+}
 
-        // Se vuelve a consultar para comprobar que el cambio quedó guardado
-        await listarRepuestos();
-        feedback($("estado-repuestos"), `${mensaje} La lista se actualizó desde la API.`, "exito");
-        window.dispatchEvent(new CustomEvent("taller:inventario-cambio"));
-    } catch (error) {
-        console.error("Error al guardar repuesto:", error);
-        // 422: la API indica qué campos fallaron; 409: código repetido
-        const erroresApi = {};
-        for (const [campo, mensajes] of Object.entries(error.errores ?? {})) {
-            erroresApi[campo] = Array.isArray(mensajes) ? mensajes.join(" ") : String(mensajes);
-        }
-        if (error.status === 409) erroresApi.codigo = "Ya existe un repuesto con ese código.";
-        marcarErrores(erroresApi);
-        feedback(estado, error.message, "error");
-    } finally {
-        botonGuardar.disabled = false;
+async function darBajaRepuesto(id) {
+  if (!id) return;
+  if (!confirm("¿Dar de baja este repuesto?")) return;
+
+  try {
+    await peticion("/repuestos/" + id, { method: "DELETE" });
+    if (typeof mostrarToast === "function") {
+      mostrarToast("Repuesto dado de baja.");
     }
+    cargarRepuestos();
+  } catch (error) {
+    alert(error.message || "No se pudo dar de baja.");
+  }
 }
 
-function leerFormulario(formulario) {
-    const f = new FormData(formulario);
-    const descripcion = String(f.get("descripcion") ?? "").trim();
-    return {
-        codigo: String(f.get("codigo") ?? "").trim().toUpperCase(),
-        nombre: String(f.get("nombre") ?? "").trim(),
-        descripcion: descripcion || null,
-        costo: Number(f.get("costo")),
-        margenPct: Number(f.get("margenPct")),
-        stock: Number(f.get("stock")),
-        stockMinimo: Number(f.get("stockMinimo"))
-    };
+function iniciarRepuestos() {
+  if (!document.getElementById("seccion-repuestos")) return;
+
+  cargarRepuestos();
+
+  const btnRefrescar = document.getElementById("btn-refrescar-repuestos");
+  if (btnRefrescar) {
+    btnRefrescar.addEventListener("click", cargarRepuestos);
+  }
+
+  const busqueda = document.getElementById("busqueda-repuesto");
+  if (busqueda) {
+    busqueda.addEventListener("input", function () {
+      clearTimeout(window._temporizadorRepuestos);
+      window._temporizadorRepuestos = setTimeout(cargarRepuestos, 350);
+    });
+  }
+
+  const soloBajos = document.getElementById("solo-bajos");
+  if (soloBajos) {
+    soloBajos.addEventListener("change", cargarRepuestos);
+  }
+
+  const btnNuevo = document.getElementById("btn-nuevo-repuesto");
+  if (btnNuevo) {
+    btnNuevo.addEventListener("click", function () {
+      if (typeof abrirFormularioRepuesto === "function") {
+        abrirFormularioRepuesto(null);
+      } else {
+        alert("Formulario de nuevo repuesto (conectar E3).");
+      }
+    });
+  }
 }
 
-function validar(d, formulario) {
-    const errores = {};
-    const vacio = (campo) => String(formulario.elements[campo].value).trim() === "";
-
-    if (!d.codigo) errores.codigo = "El código es obligatorio.";
-    else if (d.codigo.length > 30) errores.codigo = "El código no puede superar 30 caracteres.";
-    else if (!/^[A-Z0-9-]+$/.test(d.codigo)) errores.codigo = "Usa solo letras, números y guiones (ej.: REP-013).";
-
-    if (!d.nombre) errores.nombre = "El nombre es obligatorio.";
-    else if (d.nombre.length < 3 || d.nombre.length > 100) errores.nombre = "El nombre debe tener entre 3 y 100 caracteres.";
-
-    if (d.descripcion && d.descripcion.length > 250) errores.descripcion = "La descripción no puede superar 250 caracteres.";
-
-    if (vacio("costo")) errores.costo = "El costo es obligatorio.";
-    else if (!Number.isFinite(d.costo) || d.costo < 0) errores.costo = "El costo debe ser un número igual o mayor que 0.";
-    if (vacio("margenPct")) errores.margenPct = "El margen es obligatorio.";
-    else if (!Number.isFinite(d.margenPct) || d.margenPct < 0 || d.margenPct > 500) errores.margenPct = "El margen debe estar entre 0 y 500 %.";
-    if (vacio("stock")) errores.stock = "El stock es obligatorio.";
-    else if (!Number.isInteger(d.stock) || d.stock < 0) errores.stock = "El stock debe ser un número entero igual o mayor que 0.";
-    if (vacio("stockMinimo")) errores.stockMinimo = "El stock mínimo es obligatorio.";
-    else if (!Number.isInteger(d.stockMinimo) || d.stockMinimo < 0) errores.stockMinimo = "El stock mínimo debe ser un entero igual o mayor que 0.";
-
-    return errores;
-}
-
-function marcarErrores(errores) {
-    for (const [campo, mensaje] of Object.entries(errores)) {
-        const control = $("form-repuesto").elements[campo];
-        const texto = $(`error-${campo}`);
-        if (control) control.setAttribute("aria-invalid", "true");
-        if (texto) texto.textContent = mensaje;
-    }
-    const primero = CAMPOS.find((c) => errores[c]);
-    if (primero) $("form-repuesto").elements[primero].focus();
-}
-
-function limpiarErrores() {
-    for (const campo of CAMPOS) {
-        $("form-repuesto").elements[campo].removeAttribute("aria-invalid");
-        $(`error-${campo}`).textContent = "";
-    }
-}
-
-function actualizarPrecioEstimado() {
-    const costo = Number($("costo").value) || 0;
-    const margen = Number($("margenPct").value) || 0;
-    $("precio-estimado").textContent = formatearDinero(costo * (1 + margen / 100));
-}
-
-// ---------------------------------------------------------------------------
-// Eliminar (DELETE = baja lógica)
-// ---------------------------------------------------------------------------
-async function eliminarRepuesto(repuesto, botonEliminar) {
-    const confirmado = window.confirm(
-        `¿Dar de baja el repuesto ${repuesto.codigo} · ${repuesto.nombre}?\nDejará de aparecer en el inventario.`);
-    if (!confirmado) return;
-
-    const estado = $("estado-repuestos");
-    botonEliminar.disabled = true;
-    feedback(estado, `Dando de baja ${repuesto.codigo}...`, "info");
-
-    try {
-        await peticion(`/repuestos/${repuesto.id}`, { method: "DELETE" });   // 204
-        await listarRepuestos();
-        feedback(estado, `Repuesto ${repuesto.codigo} dado de baja. La lista se actualizó desde la API.`, "exito");
-        window.dispatchEvent(new CustomEvent("taller:inventario-cambio"));
-    } catch (error) {
-        console.error("Error al eliminar repuesto:", error);
-        feedback(estado, `No se pudo dar de baja ${repuesto.codigo}. ${error.message}`, "error");
-        botonEliminar.disabled = false;
-    }
-}
+document.addEventListener("DOMContentLoaded", iniciarRepuestos);
