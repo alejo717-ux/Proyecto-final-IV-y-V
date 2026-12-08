@@ -1,19 +1,18 @@
 -- ============================================================================
--- AutoTaller Pro LITE-2 · 03_esquema_inventario.sql (dueño: E3)
+-- AutoTaller Pro LITE-2 · 03_inventario.sql (dueño: E3)
 -- Tablas: repuestos, alertas
--- Sin columna version. Estilo alineado con 01_base.sql y 02_esquema_clientes_servicios.sql.
--- Ejecutar DESPUÉS de 02_esquema_clientes_servicios.sql.
+-- Semilla: 12 repuestos (varios con stock bajo)
+-- La tabla alertas empieza vacía (la llena MotorAlertas)
+-- Sin columna version.
 -- ============================================================================
 
 USE autotaller;
 SET NAMES utf8mb4;
 
 -- ---------------------------------------------------------------------------
--- 1. repuestos (inventario)
---    El precio de venta NO se guarda: lo calcula Repuesto.CalcularPrecioVenta()
---    en C# como costo × (1 + margen_pct / 100).
+-- 1. repuestos
 -- ---------------------------------------------------------------------------
-CREATE TABLE repuestos (
+CREATE TABLE IF NOT EXISTS repuestos (
     id              INT           NOT NULL AUTO_INCREMENT,
     codigo          VARCHAR(30)   NOT NULL,
     nombre          VARCHAR(100)  NOT NULL,
@@ -36,14 +35,9 @@ CREATE TABLE repuestos (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ---------------------------------------------------------------------------
--- 2. alertas (las genera MotorAlertas; no tiene claves foráneas)
---    clave_unica identifica de qué trata la alerta, p. ej. 'STOCK_BAJO:repuesto:12'.
---    clave_pendiente vale clave_unica mientras la alerta NO está leída y NULL
---    cuando ya se leyó. Con UNIQUE sobre ella no puede haber dos alertas
---    pendientes iguales; cuando se marca leída, la misma alerta puede volver
---    a crearse si el problema sigue.
+-- 2. alertas
 -- ---------------------------------------------------------------------------
-CREATE TABLE alertas (
+CREATE TABLE IF NOT EXISTS alertas (
     id               INT          NOT NULL AUTO_INCREMENT,
     tipo             VARCHAR(25)  NOT NULL,
     mensaje          VARCHAR(300) NOT NULL,
@@ -57,3 +51,20 @@ CREATE TABLE alertas (
     CONSTRAINT ck_alertas_leida CHECK (leida IN (0, 1)),
     INDEX idx_alertas_leida (leida, creado_en)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- ---------------------------------------------------------------------------
+-- Semilla repuestos (stock bajo: REP-003, REP-005, REP-007, REP-011)
+-- ---------------------------------------------------------------------------
+INSERT INTO repuestos (codigo, nombre, descripcion, costo, margen_pct, stock, stock_minimo) VALUES
+('REP-001', 'Filtro de aceite',             'Filtro de aceite universal para motores 1.6 a 2.0',  4.50, 40.00, 25,  5),
+('REP-002', 'Aceite sintético 5W-30',       'Galón de aceite sintético 5W-30',                   18.00, 30.00, 12,  6),
+('REP-003', 'Filtro de aire',               'Filtro de aire de motor para sedán compacto',        7.25, 35.00,  3,  5),
+('REP-004', 'Pastillas de freno delanteras','Juego de 4 pastillas cerámicas',                    22.00, 35.00,  8,  4),
+('REP-005', 'Disco de freno',               'Disco de freno ventilado delantero',                38.00, 30.00,  2,  2),
+('REP-006', 'Bujía de iridio',              'Bujía de iridio de larga duración',                  6.80, 45.00, 40, 10),
+('REP-007', 'Batería 12V 60Ah',             'Batería libre de mantenimiento',                    85.00, 25.00,  1,  3),
+('REP-008', 'Líquido de frenos DOT 4',      'Botella de 500 ml',                                  5.50, 40.00, 15,  5),
+('REP-009', 'Correa de distribución',       'Kit de correa de distribución con tensor',          65.00, 30.00,  4,  2),
+('REP-010', 'Refrigerante',                 'Galón de refrigerante listo para usar',              9.90, 35.00, 10,  4),
+('REP-011', 'Escobillas limpiaparabrisas',  'Par de escobillas de 20 y 22 pulgadas',              8.00, 50.00,  0,  4),
+('REP-012', 'Filtro de combustible',        'Filtro de combustible para motores a gasolina',     11.40, 35.00,  9,  3);

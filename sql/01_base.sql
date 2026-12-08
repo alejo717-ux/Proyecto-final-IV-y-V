@@ -1,8 +1,9 @@
 -- ============================================================================
 -- AutoTaller Pro LITE-2 · 01_base.sql (dueño: E1)
--- Tablas base de E1: roles, usuarios, bitacora
--- Incluye esquema, semilla inicial de E1 y privilegios de la cuenta API.
--- Sin columna 'version', sin triggers, vistas ni procedimientos almacenados.
+-- Tablas: roles, usuarios, bitacora
+-- Semilla: 4 roles + 5 usuarios (uno inactivo)
+-- Privilegios de la cuenta API (sin DDL)
+-- Sin columna version, sin triggers, vistas ni procedimientos.
 -- ============================================================================
 
 USE autotaller;
@@ -11,7 +12,7 @@ SET NAMES utf8mb4;
 -- ---------------------------------------------------------------------------
 -- 1. roles
 -- ---------------------------------------------------------------------------
-CREATE TABLE roles (
+CREATE TABLE IF NOT EXISTS roles (
     id              INT         NOT NULL AUTO_INCREMENT,
     codigo          VARCHAR(30) NOT NULL,
     nombre          VARCHAR(60) NOT NULL,
@@ -26,7 +27,7 @@ CREATE TABLE roles (
 -- ---------------------------------------------------------------------------
 -- 2. usuarios
 -- ---------------------------------------------------------------------------
-CREATE TABLE usuarios (
+CREATE TABLE IF NOT EXISTS usuarios (
     id               INT          NOT NULL AUTO_INCREMENT,
     rol_id           INT          NOT NULL,
     usuario_login    VARCHAR(40)  NOT NULL,
@@ -50,9 +51,9 @@ CREATE TABLE usuarios (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ---------------------------------------------------------------------------
--- 3. bitacora (auditoría: registro de eventos y operaciones)
+-- 3. bitacora
 -- ---------------------------------------------------------------------------
-CREATE TABLE bitacora (
+CREATE TABLE IF NOT EXISTS bitacora (
     id             BIGINT       NOT NULL AUTO_INCREMENT,
     usuario_id     INT          NULL,
     usuario_login  VARCHAR(40)  NULL,
@@ -79,29 +80,29 @@ CREATE TABLE bitacora (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ---------------------------------------------------------------------------
--- Semilla base de roles y usuarios (clave temporal de prueba: Cambiar#2026)
+-- Semilla (clave temporal de prueba: Cambiar#2026)
 -- ---------------------------------------------------------------------------
 INSERT INTO roles (codigo, nombre) VALUES
     ('ADMINISTRADOR', 'Administrador'),
     ('RECEPCIONISTA', 'Recepcionista'),
-    ('MECANICO', 'Mecánico'),
-    ('ALMACEN', 'Almacén');
+    ('MECANICO',      'Mecánico'),
+    ('ALMACEN',       'Almacén');
 
 INSERT INTO usuarios (rol_id, usuario_login, nombre_completo, correo, clave_hash, activo)
 VALUES
-    ((SELECT id FROM roles WHERE codigo = 'ADMINISTRADOR'), 'admin', 'Administrador del Sistema', 'admin@autotaller.local',
+    ((SELECT id FROM roles WHERE codigo = 'ADMINISTRADOR'), 'admin',     'Administrador del Sistema', 'admin@autotaller.local',
      '$2b$11$txagfXtmRbAgvt918cs3p.RPnzDqzDpBc6uCdlDbH7FdpTrZKGwpW', 1),
-    ((SELECT id FROM roles WHERE codigo = 'RECEPCIONISTA'), 'recepcion', 'Recepción Taller', 'recepcion@autotaller.local',
+    ((SELECT id FROM roles WHERE codigo = 'RECEPCIONISTA'), 'recepcion', 'Recepción Taller',          'recepcion@autotaller.local',
      '$2b$11$Py3Hv.1/MSJ.5mtkmCQhyOyD.Ej08gJTYRHr0RifAhr61WwAEf1Aq', 1),
-    ((SELECT id FROM roles WHERE codigo = 'MECANICO'), 'mecanico', 'Mecánico de Prueba', 'mecanico@autotaller.local',
+    ((SELECT id FROM roles WHERE codigo = 'MECANICO'),      'mecanico',  'Mecánico de Prueba',        'mecanico@autotaller.local',
      '$2b$11$I1skQO4DvJ8oEIMBmdyPz.Kc1rh9HDcxj8u5/t.f8XrtbnMzueFte', 1),
-    ((SELECT id FROM roles WHERE codigo = 'ALMACEN'), 'almacen', 'Encargado de Almacén', 'almacen@autotaller.local',
+    ((SELECT id FROM roles WHERE codigo = 'ALMACEN'),       'almacen',   'Encargado de Almacén',      'almacen@autotaller.local',
      '$2b$11$RxwVGWV2z3GdEK6lfzj4o.Gkg7YpgfM8SDsWDEhV6B0emd3ywsijq', 1),
-    ((SELECT id FROM roles WHERE codigo = 'RECEPCIONISTA'), 'inactivo', 'Usuario Inactivo', 'inactivo@autotaller.local',
+    ((SELECT id FROM roles WHERE codigo = 'RECEPCIONISTA'), 'inactivo',  'Usuario Inactivo',          'inactivo@autotaller.local',
      '$2b$11$UwU7sdNUSyg8qwMx9U9T8eejXsvNpOtqmo.0CT19iHOwVpSnFyAN6', 0);
 
 -- ---------------------------------------------------------------------------
--- Privilegios DML sobre la base para la cuenta de la API (sin DDL)
+-- Privilegios DML (sin DDL)
 -- ---------------------------------------------------------------------------
 GRANT SELECT, INSERT, UPDATE, DELETE ON autotaller.* TO 'autotaller_api'@'localhost';
 GRANT SELECT, INSERT, UPDATE, DELETE ON autotaller.* TO 'autotaller_api'@'127.0.0.1';
