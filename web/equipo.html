@@ -24,43 +24,15 @@
 <div class="envoltorio-campana">
   <button class="boton-campana" id="boton-campana" title="Notificaciones">
     🔔
-    <span class="badge-campana" id="badge-campana">3</span>
+    <span class="badge-campana" id="badge-campana">0</span>
   </button>
   <div class="panel-campana" id="panel-campana">
     <div class="cabecera-campana">
       <span class="etiqueta">CENTRO DE AVISOS</span>
-      <h3>ALERTAS ACTIVAS <span class="badge-pendientes" id="badge-pendientes">3 pendientes</span></h3>
+      <h3>ALERTAS ACTIVAS <span class="badge-pendientes" id="badge-pendientes">0 pendientes</span></h3>
     </div>
 
-    <div class="item-campana" data-id="1">
-      <span class="icono-alerta-mini">📦</span>
-      <div>
-        <b>Stock bajo</b>
-        <p>Filtro de aceite Toyota (3 uds / mín. 8)</p>
-        <small>Hace 12 min</small>
-      </div>
-      <button class="boton-atender-campana">Atender</button>
-    </div>
-
-    <div class="item-campana" data-id="2">
-      <span class="icono-alerta-mini">⏰</span>
-      <div>
-        <b>Orden atrasada</b>
-        <p>OT-1052 supera el tiempo estimado de entrega</p>
-        <small>Hace 1 h</small>
-      </div>
-      <button class="boton-atender-campana">Atender</button>
-    </div>
-
-    <div class="item-campana" data-id="3">
-      <span class="icono-alerta-mini suave">🚗</span>
-      <div>
-        <b>Mantenimiento próximo</b>
-        <p>Toyota RAV4 AC-4589 en los próximos 15 días</p>
-        <small>Hace 3 h</small>
-      </div>
-      <button class="boton-atender-campana">Atender</button>
-    </div>
+    <div id="items-campana"></div>
 
     <div class="pie-campana">
       <a href="reportes-alertas.html">Ver centro de alertas ›</a>
@@ -228,7 +200,9 @@
 
   <script src="js/nucleo/configuracion.js"></script>
   <script src="js/nucleo/sesion.js"></script>
+  <script src="js/nucleo/peticiones.js"></script>
   <script src="js/nucleo/barra.js"></script>
+  <script src="js/alertas.js"></script>
   <script>
     dibujarBarra("equipo");
   </script>

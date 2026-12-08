@@ -1,35 +1,44 @@
 // =========================================================
-// AutoTaller Pro · barra.js  (E1)
-// Header + sidebar colapsable + campana + toast
+// AutoTaller Pro · barra.js (E1)
+// Header, menú lateral colapsable, campana y notificaciones toast
 // =========================================================
 
-function mostrarToast(texto) {
-  // Evitar duplicados
+function mostrarToast(texto, esError = false) {
   const anterior = document.querySelector(".toast-feedback");
   if (anterior) anterior.remove();
 
   const toast = document.createElement("div");
-  toast.className = "toast-feedback";
-  toast.innerHTML =
-    "<span>✓ " + texto + "</span>" +
-    "<button type='button' aria-label='Cerrar'>×</button>";
+  toast.className = esError ? "toast-feedback toast-error" : "toast-feedback";
+  toast.setAttribute("role", esError ? "alert" : "status");
 
-  document.body.appendChild(toast);
+  const spanTexto = document.createElement("span");
+  spanTexto.textContent = (esError ? "✕ " : "✓ ") + texto;
 
-  toast.querySelector("button").addEventListener("click", function () {
+  const botonCerrar = document.createElement("button");
+  botonCerrar.type = "button";
+  botonCerrar.setAttribute("aria-label", "Cerrar");
+  botonCerrar.textContent = "×";
+  botonCerrar.addEventListener("click", function () {
     toast.remove();
   });
 
+  toast.appendChild(spanTexto);
+  toast.appendChild(botonCerrar);
+  document.body.appendChild(toast);
+
   setTimeout(function () {
     if (toast.parentNode) toast.remove();
-  }, 4500);
+  }, 5000);
+}
+
+function mostrarError(texto) {
+  mostrarToast(texto, true);
 }
 
 function dibujarBarra(paginaActiva) {
   const sesion = exigirSesion();
   if (!sesion) return;
 
-  // Nombre, rol e iniciales
   const nombreUsuario = document.getElementById("nombre-usuario");
   const rolUsuario = document.getElementById("rol-usuario");
   const iniciales = document.getElementById("iniciales-usuario");
@@ -37,11 +46,12 @@ function dibujarBarra(paginaActiva) {
   if (nombreUsuario) nombreUsuario.textContent = sesion.nombre || sesion.usuario;
   if (rolUsuario) rolUsuario.textContent = (sesion.rol || "").toLowerCase();
   if (iniciales) {
-    const partes = (sesion.nombre || sesion.usuario || "U").split(" ");
-    iniciales.textContent = (partes[0][0] + (partes[1] ? partes[1][0] : "")).toUpperCase();
+    const partes = (sesion.nombre || sesion.usuario || "U").trim().split(/\s+/);
+    const letra1 = partes[0] ? partes[0][0] : "U";
+    const letra2 = partes[1] ? partes[1][0] : "";
+    iniciales.textContent = (letra1 + letra2).toUpperCase();
   }
 
-  // Marcar página activa
   document.querySelectorAll(".menu-lateral button[data-pagina]").forEach(function (boton) {
     if (boton.getAttribute("data-pagina") === paginaActiva) {
       boton.classList.add("activo");
@@ -50,7 +60,6 @@ function dibujarBarra(paginaActiva) {
     }
   });
 
-  // Cerrar sesión
   const botonSalir = document.getElementById("boton-cerrar-sesion");
   if (botonSalir) {
     botonSalir.addEventListener("click", function () {
@@ -58,7 +67,6 @@ function dibujarBarra(paginaActiva) {
     });
   }
 
-  // Colapsar / expandir sidebar
   const botonColapsar = document.getElementById("boton-colapsar");
   if (botonColapsar) {
     if (sessionStorage.getItem("sidebarColapsado") === "1") {
@@ -74,7 +82,6 @@ function dibujarBarra(paginaActiva) {
     });
   }
 
-  // Campana
   const botonCampana = document.getElementById("boton-campana");
   const panelCampana = document.getElementById("panel-campana");
   if (botonCampana && panelCampana) {
@@ -86,28 +93,8 @@ function dibujarBarra(paginaActiva) {
     document.addEventListener("click", function () {
       panelCampana.classList.remove("abierto");
     });
-
-    // Botones "Atender"
-    panelCampana.querySelectorAll(".boton-atender-campana").forEach(function (boton) {
-      boton.addEventListener("click", function (evento) {
-        evento.stopPropagation();
-        const item = boton.closest(".item-campana");
-        if (item) item.remove();
-
-        // Actualizar contadores
-        const restantes = panelCampana.querySelectorAll(".item-campana").length;
-        const badge = document.getElementById("badge-campana");
-        const badgePend = document.getElementById("badge-pendientes");
-        if (badge) badge.textContent = restantes;
-        if (badgePend) badgePend.textContent = restantes + " pendientes";
-        if (restantes === 0 && badge) badge.style.display = "none";
-
-        mostrarToast("Alerta marcada como atendida.");
-      });
-    });
   }
 
-  // Toast de bienvenida (solo una vez después del login)
   if (sessionStorage.getItem("mostrarBienvenida") === "1") {
     sessionStorage.removeItem("mostrarBienvenida");
     const nombre = sesion.nombre || sesion.usuario || "usuario";

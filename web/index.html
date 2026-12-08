@@ -12,7 +12,6 @@
 <body class="pagina-login">
 
   <div class="contenedor-login">
-    <!-- Lado izquierdo (marca) -->
     <section class="lado-marca">
       <div class="logo">
         <div class="logo-circulo">
@@ -36,31 +35,30 @@
       <small class="pie-marca">OPERACIÓN · PRECISIÓN · CONFIANZA</small>
     </section>
 
-    <!-- Lado derecho (formulario) -->
     <section class="lado-formulario">
       <form id="formulario-login" class="tarjeta-login" novalidate>
         <span class="etiqueta">Acceso al sistema</span>
         <h2>Bienvenido de vuelta</h2>
         <p class="subtitulo">Ingresa tus credenciales para continuar.</p>
 
-        <!-- Mensaje de error / éxito -->
-        <div id="mensaje-login" class="mensaje" hidden></div>
+        <div id="mensaje-login" class="mensaje" role="alert" aria-live="polite"></div>
 
-        <label class="campo">
-          <span>Usuario</span>
+        <label class="campo" for="usuario">
+          <span>Usuario o correo</span>
           <div class="caja-input">
             <input
               type="text"
               id="usuario"
               name="usuario"
-              placeholder="Usuario de acceso"
+              placeholder="Ej. admin o admin@autotaller.local"
               autocomplete="username"
+              maxlength="120"
               required
             >
           </div>
         </label>
 
-        <label class="campo">
+        <label class="campo" for="clave">
           <span>Contraseña</span>
           <div class="caja-input">
             <input
@@ -69,6 +67,7 @@
               name="clave"
               placeholder="••••••••"
               autocomplete="current-password"
+              maxlength="100"
               required
             >
           </div>

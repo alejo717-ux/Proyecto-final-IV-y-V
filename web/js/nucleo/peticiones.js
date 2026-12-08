@@ -1,13 +1,14 @@
 // =========================================================
-// AutoTaller Pro · peticiones.js  (E1)
-// Estilo Chirú: un solo lugar para fetch + mensajes HTTP
+// AutoTaller Pro · peticiones.js (E1)
+// Consumo centralizado de fetch con token JWT y códigos HTTP
 // =========================================================
 
 const mensajesHttp = {
+  400: "La solicitud enviada no es válida.",
   401: "Tu sesión expiró o no estás autenticado. Vuelve a iniciar sesión.",
   403: "No tienes permiso para realizar esta acción.",
   404: "No se encontró el recurso solicitado.",
-  409: "Ya existe un registro con esos datos.",
+  409: "Ya existe un registro con esos datos o hay un conflicto.",
   422: "Los datos enviados no son válidos.",
   500: "Error interno del servidor. Intenta más tarde."
 };
@@ -35,18 +36,24 @@ async function peticion(ruta, opciones = {}) {
   }
 
   if (!respuesta.ok) {
-    const mensaje = mensajesHttp[respuesta.status] || "Ocurrió un error inesperado.";
-    throw new Error(mensaje);
+    let detalle = mensajesHttp[respuesta.status] || "Ocurrió un error inesperado.";
+    try {
+      const errorJson = await respuesta.clone().json();
+      if (errorJson && errorJson.detail) {
+        detalle = errorJson.detail;
+      }
+    } catch {
+      // Si la respuesta no es JSON, se mantiene el mensaje por código HTTP
+    }
+    throw new Error(detalle);
   }
 
-  // 204 No Content
   if (respuesta.status === 204) {
     return null;
   }
 
-  // Si es un archivo (CSV)
-  const tipo = respuesta.headers.get("content-type") || "";
-  if (tipo.includes("text/csv") || tipo.includes("application/octet-stream")) {
+  const tipoContenido = respuesta.headers.get("content-type") || "";
+  if (tipoContenido.includes("text/csv") || tipoContenido.includes("application/octet-stream")) {
     return await respuesta.blob();
   }
 

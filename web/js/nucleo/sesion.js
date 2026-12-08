@@ -1,17 +1,15 @@
 // =========================================================
-// AutoTaller Pro · sesion.js  (E1 · núcleo compartido)
-// Compatible con LoginResponseDto del backend C#
+// AutoTaller Pro · sesion.js (E1)
+// Manejo de sesión, token JWT y permisos en sessionStorage
 // =========================================================
 
 const CLAVE_SESION = "sesionAutoTaller";
 
 function guardarSesion(datos) {
-  // datos puede venir ya normalizado desde login.js
-  // o como respuesta cruda: { token, expiraEn, usuario: {...} }
-  let normalizada = datos;
+  let sesionNormalizada = datos;
 
   if (datos && datos.usuario && typeof datos.usuario === "object") {
-    normalizada = {
+    sesionNormalizada = {
       token: datos.token,
       expiraEn: datos.expiraEn,
       usuario: datos.usuario.usuarioLogin,
@@ -23,12 +21,13 @@ function guardarSesion(datos) {
     };
   }
 
-  sessionStorage.setItem(CLAVE_SESION, JSON.stringify(normalizada));
+  sessionStorage.setItem(CLAVE_SESION, JSON.stringify(sesionNormalizada));
 }
 
 function obtenerSesion() {
   const texto = sessionStorage.getItem(CLAVE_SESION);
   if (!texto) return null;
+
   try {
     const sesion = JSON.parse(texto);
     if (!sesion || !sesion.token) return null;
@@ -37,8 +36,10 @@ function obtenerSesion() {
       cerrarSesion();
       return null;
     }
+
     return sesion;
-  } catch {
+  } catch (error) {
+    console.error("Error al leer la sesión:", error);
     return null;
   }
 }
@@ -65,7 +66,8 @@ function obtenerToken() {
 function tienePermiso(permiso) {
   const sesion = obtenerSesion();
   if (!sesion || !Array.isArray(sesion.permisos)) return false;
-  return sesion.permisos.some(function (p) {
-    return String(p).toLowerCase() === String(permiso).toLowerCase();
+
+  return sesion.permisos.some(function (item) {
+    return String(item).toLowerCase() === String(permiso).toLowerCase();
   });
 }

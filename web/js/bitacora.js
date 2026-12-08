@@ -1,4 +1,8 @@
-// js/bitacora.js
+// =========================================================
+// AutoTaller Pro · bitacora.js (E1)
+// Carga y muestra #seccion-bitacora desde GET /api/bitacora
+// =========================================================
+
 async function cargarBitacora() {
   const lista = document.getElementById("lista-bitacora");
   if (!lista) return;
@@ -16,15 +20,21 @@ async function cargarBitacora() {
     }
 
     lista.innerHTML = datos.map(function (item) {
-      const iniciales = (item.usuarioLogin || "SY").substring(0, 2).toUpperCase();
+      const usuario = item.usuarioLogin || "Sistema";
+      const iniciales = usuario.substring(0, 2).toUpperCase();
       const fecha = item.fecha ? new Date(item.fecha).toLocaleString("es-PA") : "";
+      const accion = item.accion || "";
+      const entidad = item.entidad ? " · " + item.entidad : "";
+
       return (
         '<div class="item-bitacora">' +
-          '<span class="avatar-mini">' + iniciales + '</span>' +
-          '<div><b>' + (item.usuarioLogin || "Sistema") + '</b>' +
-          '<p>' + (item.accion || "") + (item.entidad ? " · " + item.entidad : "") + '</p></div>' +
-          '<small>' + fecha + '</small>' +
-        '</div>'
+          '<span class="avatar-mini">' + iniciales + "</span>" +
+          "<div>" +
+            "<b>" + usuario + "</b>" +
+            "<p>" + accion + entidad + "</p>" +
+          "</div>" +
+          "<small>" + fecha + "</small>" +
+        "</div>"
       );
     }).join("");
   } catch (error) {

@@ -1,86 +1,128 @@
 // =========================================================
-// AutoTaller Pro · alertas.js  (E3)
-// Pinta #seccion-alertas y la campana · botón Marcar leída
+// AutoTaller Pro · alertas.js (E3)
+// Carga alertas desde GET /api/alertas y marca leída en PATCH /api/alertas/{id}/leida
 // =========================================================
+
+let intervaloAlertas = null;
 
 function iconoAlerta(tipo) {
   const t = String(tipo || "").toUpperCase();
-  if (t.indexOf("STOCK") >= 0) return "📦";
-  if (t.indexOf("ORDEN") >= 0 || t.indexOf("ATRAS") >= 0) return "⏰";
-  if (t.indexOf("MANT") >= 0) return "🚗";
+  if (t.includes("STOCK")) return "📦";
+  if (t.includes("ORDEN") || t.includes("ATRAS")) return "⏰";
+  if (t.includes("MANT")) return "🚗";
   return "🔔";
 }
 
-function actualizarContadoresAlertas(cantidad) {
+function esPendiente(alerta) {
+  if (!alerta) return false;
+  if (alerta.leida === true) return false;
+  const estado = String(alerta.estado || "").toUpperCase();
+  return estado !== "LEIDA" && estado !== "ATENDIDA" && estado !== "RESUELTA";
+}
+
+function actualizarContadores(cantidad) {
   const badge = document.getElementById("badge-campana");
   const badgePend = document.getElementById("badge-pendientes");
   const contador = document.getElementById("contador-alertas");
 
   if (badge) {
-    badge.textContent = cantidad;
+    badge.textContent = String(cantidad);
     badge.style.display = cantidad > 0 ? "grid" : "none";
   }
   if (badgePend) {
     badgePend.textContent = cantidad + " pendientes";
   }
   if (contador) {
-    contador.textContent = cantidad;
+    contador.textContent = String(cantidad);
   }
 }
 
-function pintarItemAlerta(alerta, paraCampana) {
-  const id = alerta.id || "";
-  const titulo = alerta.titulo || alerta.tipo || "Alerta";
+function crearElementoAlerta(alerta, esCampana) {
+  const id = alerta.id;
+  const tipo = alerta.tipo || "ALERTA";
+  const titulo = alerta.titulo || tipo;
   const detalle = alerta.mensaje || alerta.detalle || "";
-  const hace = alerta.hace || alerta.tiempo || "";
-  const icono = iconoAlerta(alerta.tipo);
+  const fecha = alerta.creadoEn ? new Date(alerta.creadoEn).toLocaleString("es-PA") : "";
 
-  if (paraCampana) {
-    return (
-      '<div class="item-campana" data-id="' + id + '">' +
-        '<span class="icono-alerta-mini">' + icono + "</span>" +
-        "<div>" +
-          "<b>" + titulo + "</b>" +
-          "<p>" + detalle + "</p>" +
-          (hace ? "<small>" + hace + "</small>" : "") +
-        "</div>" +
-        '<button type="button" class="boton-atender-campana" data-id="' + id + '">Marcar leída</button>' +
-      "</div>"
-    );
+  const contenedor = document.createElement("div");
+  contenedor.className = esCampana ? "item-campana" : "item-alerta";
+  contenedor.dataset.id = String(id);
+
+  const icono = document.createElement("span");
+  icono.className = esCampana ? "icono-alerta-mini" : "icono-alerta";
+  icono.textContent = iconoAlerta(tipo);
+
+  const info = document.createElement("div");
+  const b = document.createElement("b");
+  b.textContent = titulo;
+  const p = document.createElement("p");
+  p.textContent = detalle;
+  info.appendChild(b);
+  info.appendChild(p);
+
+  if (fecha) {
+    const small = document.createElement("small");
+    small.textContent = fecha;
+    info.appendChild(small);
   }
 
-  return (
-    '<div class="item-alerta" data-id="' + id + '">' +
-      '<span class="icono-alerta">' + icono + "</span>" +
-      "<div>" +
-        "<b>" + titulo + "</b>" +
-        "<p>" + detalle + "</p>" +
-        (hace ? "<small>" + hace + "</small>" : "") +
-      "</div>" +
-      '<button type="button" class="boton-atender" data-id="' + id + '">Marcar leída</button>' +
-    "</div>"
-  );
+  const boton = document.createElement("button");
+  boton.type = "button";
+  boton.className = esCampana ? "boton-atender-campana" : "boton-atender";
+  boton.textContent = "Marcar leída";
+  boton.addEventListener("click", function (evento) {
+    if (esCampana) evento.stopPropagation();
+    marcarComoLeida(id, boton);
+  });
+
+  contenedor.appendChild(icono);
+  contenedor.appendChild(info);
+  contenedor.appendChild(boton);
+
+  return contenedor;
 }
 
-async function marcarAlertaLeida(id) {
+function removerAlertaVisual(id) {
+  document
+    .querySelectorAll('.item-alerta[data-id="' + id + '"], .item-campana[data-id="' + id + '"]')
+    .forEach(function (elemento) {
+      elemento.remove();
+    });
+
+  const restantes = document.querySelectorAll("#lista-alertas .item-alerta").length;
+  actualizarContadores(restantes);
+
+  const listaPagina = document.getElementById("lista-alertas");
+  if (listaPagina && restantes === 0) {
+    listaPagina.innerHTML = "<p style='padding:18px;color:#777;font-size:13px;'>No hay alertas pendientes.</p>";
+  }
+
+  const itemsCampana = document.getElementById("items-campana");
+  const restantesCampana = document.querySelectorAll("#items-campana .item-campana").length;
+  if (itemsCampana && restantesCampana === 0) {
+    itemsCampana.innerHTML = "<p style='padding:14px;font-size:12px;color:#777;'>No hay alertas pendientes.</p>";
+  }
+}
+
+async function marcarComoLeida(id, boton) {
   if (!id) return;
+
+  if (boton) boton.disabled = true;
+
   try {
-    // Ruta típica LITE-2; si E3 expone otra, se cambia solo aquí
-    await peticion("/alertas/" + id + "/leer", { method: "POST" });
+    await peticion("/alertas/" + id + "/leida", { method: "PATCH" });
+    removerAlertaVisual(id);
+
     if (typeof mostrarToast === "function") {
       mostrarToast("Alerta marcada como leída.");
     }
-    cargarAlertas();
   } catch (error) {
-    // fallback por si el endpoint es /atender
-    try {
-      await peticion("/alertas/" + id + "/atender", { method: "POST" });
-      if (typeof mostrarToast === "function") {
-        mostrarToast("Alerta marcada como leída.");
-      }
-      cargarAlertas();
-    } catch (error2) {
-      alert(error2.message || error.message || "No se pudo marcar la alerta.");
+    if (boton) boton.disabled = false;
+    const msg = error.message || "No se pudo marcar la alerta como leída.";
+    if (typeof mostrarError === "function") {
+      mostrarError(msg);
+    } else if (typeof mostrarToast === "function") {
+      mostrarToast(msg, true);
     }
   }
 }
@@ -89,47 +131,32 @@ async function cargarAlertas() {
   const listaPagina = document.getElementById("lista-alertas");
   const itemsCampana = document.getElementById("items-campana");
 
-  // Si no hay ninguno de los dos contenedores, no hace nada
   if (!listaPagina && !itemsCampana) return;
+  if (!tienePermiso("alertas.ver")) return;
 
   try {
-    const datos = await peticion("/alertas?soloActivas=true");
-    const lista = Array.isArray(datos) ? datos : [];
+    const datos = await peticion("/alertas");
+    const pendientes = (Array.isArray(datos) ? datos : []).filter(esPendiente);
 
-    actualizarContadoresAlertas(lista.length);
+    actualizarContadores(pendientes.length);
 
     if (listaPagina) {
-      if (lista.length === 0) {
-        listaPagina.innerHTML =
-          "<p style='padding:18px;color:#777;font-size:13px;'>No hay alertas pendientes.</p>";
+      if (pendientes.length === 0) {
+        listaPagina.innerHTML = "<p style='padding:18px;color:#777;font-size:13px;'>No hay alertas pendientes.</p>";
       } else {
-        listaPagina.innerHTML = lista
-          .map(function (a) { return pintarItemAlerta(a, false); })
-          .join("");
-
-        listaPagina.querySelectorAll(".boton-atender").forEach(function (boton) {
-          boton.addEventListener("click", function () {
-            marcarAlertaLeida(boton.getAttribute("data-id"));
-          });
-        });
+        listaPagina.replaceChildren(...pendientes.map(function (a) {
+          return crearElementoAlerta(a, false);
+        }));
       }
     }
 
     if (itemsCampana) {
-      if (lista.length === 0) {
-        itemsCampana.innerHTML =
-          "<p style='padding:14px;font-size:12px;color:#777;'>No hay alertas pendientes.</p>";
+      if (pendientes.length === 0) {
+        itemsCampana.innerHTML = "<p style='padding:14px;font-size:12px;color:#777;'>No hay alertas pendientes.</p>";
       } else {
-        itemsCampana.innerHTML = lista
-          .map(function (a) { return pintarItemAlerta(a, true); })
-          .join("");
-
-        itemsCampana.querySelectorAll(".boton-atender-campana").forEach(function (boton) {
-          boton.addEventListener("click", function (evento) {
-            evento.stopPropagation();
-            marcarAlertaLeida(boton.getAttribute("data-id"));
-          });
-        });
+        itemsCampana.replaceChildren(...pendientes.map(function (a) {
+          return crearElementoAlerta(a, true);
+        }));
       }
     }
   } catch (error) {
@@ -145,10 +172,10 @@ async function cargarAlertas() {
 
 function iniciarAlertas() {
   if (!obtenerSesion()) return;
-
   cargarAlertas();
-  // Revisión automática cada 60 segundos
-  setInterval(cargarAlertas, 60000);
+  if (!intervaloAlertas) {
+    intervaloAlertas = setInterval(cargarAlertas, 60000);
+  }
 }
 
 document.addEventListener("DOMContentLoaded", iniciarAlertas);

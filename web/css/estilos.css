@@ -285,8 +285,7 @@ body {
 }
 
 .mensaje.visible {
-  display: flex;                 
-  /* solo se muestra cuando tiene clase visible */
+  display: flex;
 }
 
 .mensaje-error {
@@ -499,13 +498,11 @@ body {
   background: var(--naranja);
 }
 
-/* Transición suave del sidebar y del contenido */
 .menu-lateral,
 .contenido {
   transition: width 0.28s ease, margin-left 0.28s ease, padding 0.28s ease;
 }
 
-/* Estado colapsado: se oculta el TEXTO, pero se mantienen los ICONOS */
 .cuerpo-colapsado .menu-lateral {
   width: 78px;
   padding-left: 12px;
@@ -531,7 +528,6 @@ body {
   margin-left: 78px;
 }
 
-/* Iconos del menú (siempre visibles) */
 .menu-lateral nav button .icono-menu {
   width: 22px;
   text-align: center;
@@ -539,7 +535,6 @@ body {
   flex-shrink: 0;
 }
 
-/* Flecha del ítem activo */
 .menu-lateral nav button.activo::after {
   content: "›";
   margin-left: auto;
@@ -548,7 +543,7 @@ body {
 }
 
 .cuerpo-colapsado .menu-lateral nav button.activo::after {
-  display: none; /* en modo icono no hace falta la flecha */
+  display: none;
 }
 
 .estado-taller {
@@ -923,7 +918,7 @@ body {
   margin: 50px 0 0;
   margin-left: -34px;
   margin-right: -34px;
-  margin-bottom: -40px;          /* elimina el espacio crema de abajo */
+  margin-bottom: -40px;
   padding: 40px max(34px, calc((100% - 1372px)/2)) 50px;
   background: var(--carbon);
   color: #c5c5bc;
@@ -954,7 +949,6 @@ body {
   font-size: 11px;
 }
 
-/* Responsive páginas internas */
 @media (max-width: 1100px) {
   .rejilla-reportes { grid-template-columns: repeat(2, 1fr); }
   .rejilla-equipo { grid-template-columns: repeat(2, 1fr); }
@@ -993,7 +987,6 @@ body {
   border-color: var(--naranja);
 }
 
-/* Estado colapsado */
 .cuerpo-colapsado .menu-lateral {
   width: 78px;
   padding-left: 12px;
@@ -1019,7 +1012,6 @@ body {
   margin-left: 78px;
 }
 
-/* Iconos del menú */
 .menu-lateral nav button .icono-menu {
   width: 20px;
   text-align: center;
@@ -1027,7 +1019,6 @@ body {
   flex-shrink: 0;
 }
 
-/* Campana de notificaciones */
 .envoltorio-campana {
   position: relative;
 }
@@ -1064,18 +1055,17 @@ body {
 .panel-campana {
   display: none;
   position: absolute;
-  right: -8px;
-  top: 44px;
-  width: 340px;
-  background: #f8f5e7;
-  color: var(--carbon);
-  border: 1px solid var(--linea);
-  box-shadow: 0 16px 40px rgba(0,0,0,.25);
-  z-index: 90;
-}
-
-.panel-campana.abierto {
-  display: block;
+  top: calc(100% + 10px);
+  right: 0;
+  width: 360px;
+  max-width: calc(100vw - 24px);
+  max-height: 420px;
+  background: #fffdf5;
+  border: 1px solid var(--linea, #e0d9c4);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+  z-index: 1000;
+  overflow: hidden;
+  flex-direction: column;
 }
 
 .panel-campana .cabecera-campana {
@@ -1105,6 +1095,44 @@ body {
   font-weight: 700;
   padding: 3px 8px;
   border-radius: 20px;
+}
+
+.envoltorio-campana.abierto .panel-campana,
+.panel-campana.visible,
+.panel-campana.abierto {
+  display: flex;
+}
+
+.panel-campana .cabecera-campana {
+  flex-shrink: 0;
+  padding: 14px 16px 10px;
+  border-bottom: 1px solid var(--linea, #e0d9c4);
+}
+
+#items-campana {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  max-height: 280px;
+  padding: 8px 0;
+}
+
+.panel-campana .pie-campana {
+  flex-shrink: 0;
+  padding: 12px 16px;
+  border-top: 1px solid var(--linea, #e0d9c4);
+  background: #fffdf5;
+  text-align: center;
+}
+
+.panel-campana .pie-campana a {
+  color: var(--naranja, #f77f00);
+  font-weight: 600;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.panel-campana .pie-campana a:hover {
+  text-decoration: underline;
 }
 
 .item-campana {
@@ -1178,7 +1206,6 @@ body {
   text-decoration: none;
 }
 
-/* Botón cerrar sesión con icono */
 .boton-salir {
   border: 0;
   background: none;
@@ -1195,23 +1222,34 @@ body {
   color: #fff;
 }
 
-/* Toast de bienvenida / feedback */
+/* Toast de bienvenida / feedback (éxito y error) */
 .toast-feedback {
   position: fixed;
   top: 88px;
   right: 28px;
-  z-index: 100;
+  z-index: 1200;
   background: #295e3b;
   color: #fff;
   padding: 14px 18px;
   border-radius: 3px;
-  box-shadow: 0 10px 28px rgba(0,0,0,.2);
+  box-shadow: 0 10px 28px rgba(0,0,0,.22);
   display: flex;
   align-items: center;
   gap: 12px;
   font-size: 13px;
-  max-width: 420px;
+  max-width: 440px;
   animation: entrar-toast 0.3s ease;
+}
+
+.toast-feedback.toast-error {
+  background: #f9dddd;
+  color: var(--cereza);
+  border-left: 4px solid var(--cereza);
+  font-weight: 600;
+}
+
+.toast-feedback.toast-error button {
+  color: var(--cereza);
 }
 
 .toast-feedback button {
@@ -1220,7 +1258,7 @@ body {
   color: #fff;
   font-size: 16px;
   cursor: pointer;
-  opacity: 0.7;
+  opacity: 0.75;
   margin-left: auto;
 }
 
@@ -1239,7 +1277,7 @@ body {
 .crud { margin-bottom: 24px; }
 .crud-cuerpo { padding: 18px; font-size: 13px; }
 .crud [hidden] { display: none; }
-.crud-filtros { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+.crud-filtros { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-bottom: 12px; }
 .crud input, .crud select {
   font-family: inherit;
   font-size: 13px;
@@ -1283,7 +1321,7 @@ body {
 .crud th, .crud td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--linea); }
 .crud th { font-size: 11px; color: var(--apagado); }
 .crud tr.proximo td { background: #ffe082; }
-/* Stock bajo en tabla de repuestos */
+
 .fila-stock-bajo {
   background: #fff4f4;
 }
@@ -1314,4 +1352,12 @@ body {
   padding: 10px 12px;
   border-bottom: 1px solid var(--linea);
   text-align: left;
+}
+
+.crud-casilla {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--carbon);
 }

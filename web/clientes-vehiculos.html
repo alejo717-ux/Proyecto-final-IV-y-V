@@ -11,50 +11,64 @@
 
   <header class="barra-superior">
     <div class="logo">
-    <div class="logo-circulo"><span>A</span><b>T</b></div>
-    <div class="logo-texto"><strong>AutoTaller</strong><small>PRO</small></div>
-  </div>
-
-  <!-- Botón colapsar sidebar -->
-  <button class="boton-colapsar" id="boton-colapsar" title="Colapsar menú">‹</button>
-
-  <div class="barra-derecha">
-    <!-- Usuario -->
-    <div class="bloque-usuario">
-      <span class="iniciales" id="iniciales-usuario">AD</span>
-      <div>
-        <b id="nombre-usuario">Usuario</b>
-        <small id="rol-usuario">rol</small>
-      </div>
+      <div class="logo-circulo"><span>A</span><b>T</b></div>
+      <div class="logo-texto"><strong>AutoTaller</strong><small>PRO</small></div>
     </div>
 
-    <!-- Cerrar sesión con icono -->
-    <button class="boton-salir" id="boton-cerrar-sesion">
-      ⎋ Cerrar sesión
-    </button>
-  </div>
+    <button class="boton-colapsar" id="boton-colapsar" title="Colapsar menú">‹</button>
+
+    <div class="barra-derecha">
+      <div class="envoltorio-campana">
+        <button class="boton-campana" id="boton-campana" title="Notificaciones">
+          🔔
+          <span class="badge-campana" id="badge-campana">0</span>
+        </button>
+        <div class="panel-campana" id="panel-campana">
+          <div class="cabecera-campana">
+            <span class="etiqueta">CENTRO DE AVISOS</span>
+            <h3>ALERTAS ACTIVAS <span class="badge-pendientes" id="badge-pendientes">0 pendientes</span></h3>
+          </div>
+          <div id="items-campana"></div>
+          <div class="pie-campana">
+            <a href="reportes-alertas.html">Ver centro de alertas ›</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="bloque-usuario">
+        <span class="iniciales" id="iniciales-usuario">AD</span>
+        <div>
+          <b id="nombre-usuario">Usuario</b>
+          <small id="rol-usuario">rol</small>
+        </div>
+      </div>
+
+      <button class="boton-salir" id="boton-cerrar-sesion">
+        ⎋ Cerrar sesión
+      </button>
+    </div>
   </header>
 
-<aside class="menu-lateral" id="menu-lateral">
-  <span class="etiqueta-menu">MENÚ PRINCIPAL</span>
-  <nav>
-    <button data-pagina="clientes" onclick="location.href='clientes-vehiculos.html'">
-      <span class="icono-menu">👥</span><span>Clientes y vehículos</span>
-    </button>
-    <button data-pagina="catalogo" onclick="location.href='catalogo.html'">
-      <span class="icono-menu">📦</span><span>Catálogo</span>
-    </button>
-    <button data-pagina="ordenes" onclick="location.href='ordenes.html'">
-      <span class="icono-menu">📋</span><span>Órdenes de trabajo</span>
-    </button>
-    <button data-pagina="reportes" onclick="location.href='reportes-alertas.html'">
-      <span class="icono-menu">📊</span><span>Reportes y alertas</span>
-    </button>
-    <button data-pagina="equipo" onclick="location.href='equipo.html'">
-      <span class="icono-menu">👤</span><span>Nuestro equipo</span>
-    </button>
-  </nav>
-</aside>
+  <aside class="menu-lateral" id="menu-lateral">
+    <span class="etiqueta-menu">MENÚ PRINCIPAL</span>
+    <nav>
+      <button data-pagina="clientes" onclick="location.href='clientes-vehiculos.html'">
+        <span class="icono-menu">👥</span><span>Clientes y vehículos</span>
+      </button>
+      <button data-pagina="catalogo" onclick="location.href='catalogo.html'">
+        <span class="icono-menu">📦</span><span>Catálogo</span>
+      </button>
+      <button data-pagina="ordenes" onclick="location.href='ordenes.html'">
+        <span class="icono-menu">📋</span><span>Órdenes de trabajo</span>
+      </button>
+      <button data-pagina="reportes" onclick="location.href='reportes-alertas.html'">
+        <span class="icono-menu">📊</span><span>Reportes y alertas</span>
+      </button>
+      <button data-pagina="equipo" onclick="location.href='equipo.html'">
+        <span class="icono-menu">👤</span><span>Nuestro equipo</span>
+      </button>
+    </nav>
+  </aside>
 
   <main class="contenido">
     <div class="encabezado-pagina">
@@ -70,19 +84,37 @@
       </div>
       <div class="crud-cuerpo">
         <div class="crud-filtros">
-          <input type="search" data-rol="buscar" placeholder="Buscar..." aria-label="Buscar en clientes">
+          <input type="search" data-rol="buscar" placeholder="Buscar por nombre, apellido o documento..." aria-label="Buscar en clientes">
         </div>
         <p class="crud-estado" role="status" aria-live="polite"></p>
 
-        <form class="crud-form" hidden>
+        <form class="crud-form" novalidate hidden>
           <h3></h3>
-          <label>Tipo de documento *<select name="tipoDocumento" required><option>CEDULA</option><option>RUC</option><option>PASAPORTE</option></select></label>
-          <label>Número de documento *<input name="numeroDocumento" required maxlength="25"></label>
-          <label>Nombre *<input name="nombre" required maxlength="80"></label>
-          <label>Apellido<input name="apellido" maxlength="80"></label>
-          <label>Teléfono *<input name="telefono" type="tel" required maxlength="20"></label>
-          <label>Correo<input name="correo" type="email" maxlength="120"></label>
-          <label>Dirección<input name="direccion" maxlength="200"></label>
+          <label>Tipo de documento *
+            <select name="tipoDocumento" required>
+              <option value="CEDULA">CEDULA</option>
+              <option value="RUC">RUC</option>
+              <option value="PASAPORTE">PASAPORTE</option>
+            </select>
+          </label>
+          <label>Número de documento *
+            <input name="numeroDocumento" required maxlength="25" placeholder="Ej. 8-123-456 o P1234567">
+          </label>
+          <label>Nombre *
+            <input name="nombre" required maxlength="80" placeholder="Ej. Carlos">
+          </label>
+          <label>Apellido
+            <input name="apellido" maxlength="80" placeholder="Ej. Mendoza">
+          </label>
+          <label>Teléfono *
+            <input name="telefono" type="tel" inputmode="tel" required maxlength="20" placeholder="Ej. 6001-1111 o 60011111">
+          </label>
+          <label>Correo
+            <input name="correo" type="email" maxlength="120" placeholder="Ej. cliente@correo.com">
+          </label>
+          <label>Dirección
+            <input name="direccion" maxlength="200" placeholder="Ej. Villa Lucre, Panamá">
+          </label>
           <div class="crud-acciones">
             <button type="submit" class="crud-boton">Guardar</button>
             <button type="button" class="crud-boton secundario" data-accion="cancelar">Cancelar</button>
@@ -105,22 +137,22 @@
       </div>
       <div class="crud-cuerpo">
         <div class="crud-filtros">
-          <input type="search" data-rol="buscar" placeholder="Buscar..." aria-label="Buscar en vehículos">
+          <input type="search" data-rol="buscar" placeholder="Buscar por placa, marca o modelo..." aria-label="Buscar en vehículos">
           <label class="crud-casilla"><input type="checkbox" data-rol="proximos"> Solo mantenimiento próximo</label>
         </div>
         <p class="crud-estado" role="status" aria-live="polite"></p>
 
-        <form class="crud-form" hidden>
+        <form class="crud-form" novalidate hidden>
           <h3></h3>
           <label>Cliente *<select name="clienteId" required></select></label>
-          <label>Placa *<input name="placa" required maxlength="10"></label>
-          <label>Marca *<input name="marca" required maxlength="40"></label>
-          <label>Modelo *<input name="modelo" required maxlength="40"></label>
-          <label>Año *<input name="anio" type="number" required min="1950" max="2027"></label>
-          <label>Color<input name="color" maxlength="30"></label>
-          <label>Kilometraje actual *<input name="kmActual" type="number" required min="0"></label>
+          <label>Placa *<input name="placa" required maxlength="10" placeholder="Ej. AB-1234"></label>
+          <label>Marca *<input name="marca" required maxlength="40" placeholder="Ej. Toyota"></label>
+          <label>Modelo *<input name="modelo" required maxlength="40" placeholder="Ej. Corolla"></label>
+          <label>Año *<input name="anio" type="number" inputmode="numeric" required min="1950" max="2027" step="1"></label>
+          <label>Color<input name="color" maxlength="30" placeholder="Ej. Blanco"></label>
+          <label>Kilometraje actual *<input name="kmActual" type="number" inputmode="numeric" required min="0" step="1"></label>
           <label>Próximo mantenimiento (fecha)<input name="proxMantFecha" type="date"></label>
-          <label>Próximo mantenimiento (km)<input name="proxMantKm" type="number" min="1"></label>
+          <label>Próximo mantenimiento (km)<input name="proxMantKm" type="number" inputmode="numeric" min="1" step="1"></label>
           <div class="crud-acciones">
             <button type="submit" class="crud-boton">Guardar</button>
             <button type="button" class="crud-boton secundario" data-accion="cancelar">Cancelar</button>
@@ -170,6 +202,7 @@
   <script src="js/nucleo/sesion.js"></script>
   <script src="js/nucleo/peticiones.js"></script>
   <script src="js/nucleo/barra.js"></script>
+  <script src="js/alertas.js"></script>
   <script src="js/clientes-vehiculos.js"></script>
   <script>
     dibujarBarra("clientes");

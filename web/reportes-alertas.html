@@ -11,81 +11,76 @@
 
   <header class="barra-superior">
     <div class="logo">
-    <div class="logo-circulo"><span>A</span><b>T</b></div>
-    <div class="logo-texto"><strong>AutoTaller</strong><small>PRO</small></div>
-  </div>
+      <div class="logo-circulo"><span>A</span><b>T</b></div>
+      <div class="logo-texto"><strong>AutoTaller</strong><small>PRO</small></div>
+    </div>
 
-  <!-- Botón colapsar sidebar -->
-  <button class="boton-colapsar" id="boton-colapsar" title="Colapsar menú">‹</button>
+    <!-- Botón colapsar sidebar -->
+    <button class="boton-colapsar" id="boton-colapsar" title="Colapsar menú">‹</button>
 
-  <div class="barra-derecha">
-    <!-- Campana -->
-    <div class="envoltorio-campana">
-      <button class="boton-campana" id="boton-campana" title="Notificaciones">
-        🔔
-        <span class="badge-campana" id="badge-campana">3</span>
+    <div class="barra-derecha">
+      <!-- Campana -->
+      <div class="envoltorio-campana">
+        <button class="boton-campana" id="boton-campana" title="Notificaciones">
+          🔔
+          <span class="badge-campana" id="badge-campana">0</span>
+        </button>
+        <div class="panel-campana" id="panel-campana">
+          <div class="cabecera-campana">
+            <span class="etiqueta">CENTRO DE AVISOS</span>
+            <h3>ALERTAS ACTIVAS <span class="badge-pendientes" id="badge-pendientes">0 pendientes</span></h3>
+          </div>
+
+          <!-- Aquí alertas.js pinta las alertas reales -->
+          <div id="items-campana"></div>
+
+          <div class="pie-campana">
+            <a href="reportes-alertas.html">Ver centro de alertas ›</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Usuario -->
+      <div class="bloque-usuario">
+        <span class="iniciales" id="iniciales-usuario">AD</span>
+        <div>
+          <b id="nombre-usuario">Usuario</b>
+          <small id="rol-usuario">rol</small>
+        </div>
+      </div>
+
+      <!-- Cerrar sesión con icono -->
+      <button class="boton-salir" id="boton-cerrar-sesion">
+        ⎋ Cerrar sesión
       </button>
-      <div class="panel-campana" id="panel-campana">
-        <div class="cabecera-campana">
-          <h3>Alertas activas</h3>
-          <span class="badge-contador">3</span>
-        </div>
-        <div class="item-campana">
-          <b>Stock bajo</b>
-          <p>Filtro de aceite Toyota (3 uds / mín. 8)</p>
-        </div>
-        <div class="item-campana">
-          <b>Orden atrasada</b>
-          <p>OT-1052 supera el tiempo estimado</p>
-        </div>
-        <div class="item-campana">
-          <b>Mantenimiento próximo</b>
-          <p>Toyota RAV4 AC-4589 en 15 días</p>
-        </div>
-      </div>
     </div>
-
-    <!-- Usuario -->
-    <div class="bloque-usuario">
-      <span class="iniciales" id="iniciales-usuario">AD</span>
-      <div>
-        <b id="nombre-usuario">Usuario</b>
-        <small id="rol-usuario">rol</small>
-      </div>
-    </div>
-
-    <!-- Cerrar sesión con icono -->
-    <button class="boton-salir" id="boton-cerrar-sesion">
-      ⎋ Cerrar sesión
-    </button>
-  </div>
   </header>
 
-<aside class="menu-lateral" id="menu-lateral">
-  <span class="etiqueta-menu">MENÚ PRINCIPAL</span>
-  <nav>
-    <button data-pagina="clientes" onclick="location.href='clientes-vehiculos.html'">
-      <span class="icono-menu">👥</span><span>Clientes y vehículos</span>
-    </button>
-    <button data-pagina="catalogo" onclick="location.href='catalogo.html'">
-      <span class="icono-menu">📦</span><span>Catálogo</span>
-    </button>
-    <button data-pagina="ordenes" onclick="location.href='ordenes.html'">
-      <span class="icono-menu">📋</span><span>Órdenes de trabajo</span>
-    </button>
-    <button data-pagina="reportes" onclick="location.href='reportes-alertas.html'">
-      <span class="icono-menu">📊</span><span>Reportes y alertas</span>
-    </button>
-    <button data-pagina="equipo" onclick="location.href='equipo.html'">
-      <span class="icono-menu">👤</span><span>Nuestro equipo</span>
-    </button>
-  </nav>
-  <div class="estado-taller">
-    <span>● TALLER OPERATIVO</span>
-    <b>14 órdenes activas</b>
-    <small>Última sincronización: ahora</small>
-  </div>
-</aside>
+  <aside class="menu-lateral" id="menu-lateral">
+    <span class="etiqueta-menu">MENÚ PRINCIPAL</span>
+    <nav>
+      <button data-pagina="clientes" onclick="location.href='clientes-vehiculos.html'">
+        <span class="icono-menu">👥</span><span>Clientes y vehículos</span>
+      </button>
+      <button data-pagina="catalogo" onclick="location.href='catalogo.html'">
+        <span class="icono-menu">📦</span><span>Catálogo</span>
+      </button>
+      <button data-pagina="ordenes" onclick="location.href='ordenes.html'">
+        <span class="icono-menu">📋</span><span>Órdenes de trabajo</span>
+      </button>
+      <button data-pagina="reportes" onclick="location.href='reportes-alertas.html'">
+        <span class="icono-menu">📊</span><span>Reportes y alertas</span>
+      </button>
+      <button data-pagina="equipo" onclick="location.href='equipo.html'">
+        <span class="icono-menu">👤</span><span>Nuestro equipo</span>
+      </button>
+    </nav>
+    <div class="estado-taller">
+      <span>● TALLER OPERATIVO</span>
+      <b>14 órdenes activas</b>
+      <small>Última sincronización: ahora</small>
+    </div>
+  </aside>
 
   <main class="contenido">
     <div class="encabezado-pagina">
@@ -100,7 +95,7 @@
     </section>
 
     <div class="dos-columnas">
-      <!-- SECCIÓN ALERTAS (esqueleto E1, lo llena E3 con js/alertas.js) -->
+      <!-- SECCIÓN ALERTAS (llena E3 con js/alertas.js) -->
       <section id="seccion-alertas" class="bloque-card">
         <div class="cabecera-bloque">
           <div>
@@ -109,7 +104,7 @@
           </div>
         </div>
         <div id="lista-alertas">
-          <p style="padding:18px;color:#777;font-size:13px;">Las alertas se cargarán cuando el módulo de E3 esté conectado.</p>
+          <p style="padding:18px;color:#777;font-size:13px;">Cargando alertas...</p>
         </div>
       </section>
 
@@ -163,6 +158,7 @@
   <script src="js/nucleo/barra.js"></script>
   <script src="js/reportes.js"></script>
   <script src="js/bitacora.js"></script>
+  <script src="js/alertas.js"></script>
   <script>
     dibujarBarra("reportes");
   </script>
