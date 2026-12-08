@@ -9,15 +9,15 @@ public sealed class VehiculoBD : RepositorioBase<Vehiculo>
 {
     private const string ColumnasSelect = @"
             v.id, v.cliente_id, v.placa, v.marca, v.modelo, v.anio, v.color, v.km_actual,
-            v.proximo_mant_fecha, v.proximo_mant_km, v.activo, v.creado_en, v.actualizado_en,
+            v.prox_mant_fecha, v.prox_mant_km, v.activo, v.creado_en, v.actualizado_en,
             TRIM(CONCAT_WS(' ', c.nombre, c.apellido)) AS cliente_nombre";
 
     // Vehículos cuyo mantenimiento vence en @avisoDias días o @avisoKm km (o ya venció)
     private const string CondicionProximo = @"(
-                    (v.proximo_mant_fecha IS NOT NULL
-                        AND v.proximo_mant_fecha <= DATE_ADD(CURDATE(), INTERVAL @avisoDias DAY))
-                 OR (v.proximo_mant_km IS NOT NULL
-                        AND v.proximo_mant_km - v.km_actual <= @avisoKm)
+                    (v.prox_mant_fecha IS NOT NULL
+                        AND v.prox_mant_fecha <= DATE_ADD(CURDATE(), INTERVAL @avisoDias DAY))
+                 OR (v.prox_mant_km IS NOT NULL
+                        AND v.prox_mant_km - v.km_actual <= @avisoKm)
               )";
 
     private readonly int avisoDias;
@@ -93,7 +93,7 @@ public sealed class VehiculoBD : RepositorioBase<Vehiculo>
 
         const string sql = @"
             INSERT INTO vehiculos
-                (cliente_id, placa, marca, modelo, anio, color, km_actual, proximo_mant_fecha, proximo_mant_km)
+                (cliente_id, placa, marca, modelo, anio, color, km_actual, prox_mant_fecha, prox_mant_km)
             VALUES
                 (@clienteId, @placa, @marca, @modelo, @anio, @color, @kmActual, @proxFecha, @proxKm);";
 
@@ -118,8 +118,8 @@ public sealed class VehiculoBD : RepositorioBase<Vehiculo>
                 anio               = @anio,
                 color              = @color,
                 km_actual          = @kmActual,
-                proximo_mant_fecha = @proxFecha,
-                proximo_mant_km    = @proxKm
+                prox_mant_fecha    = @proxFecha,
+                prox_mant_km       = @proxKm
             WHERE id = @id;";
 
         await using var cmd = new MySqlCommand(sql, conexion);
@@ -143,9 +143,9 @@ public sealed class VehiculoBD : RepositorioBase<Vehiculo>
     {
         const string sql = @"
             UPDATE vehiculos
-            SET proximo_mant_fecha = DATE_ADD(CURDATE(), INTERVAL @meses MONTH),
-                proximo_mant_km    = @kmIngreso + @km,
-                km_actual          = GREATEST(km_actual, @kmIngreso)
+            SET prox_mant_fecha = DATE_ADD(CURDATE(), INTERVAL @meses MONTH),
+                prox_mant_km    = @kmIngreso + @km,
+                km_actual       = GREATEST(km_actual, @kmIngreso)
             WHERE id = @id;";
 
         await using var cmd = new MySqlCommand(sql, conexion, transaccion);
@@ -180,8 +180,8 @@ public sealed class VehiculoBD : RepositorioBase<Vehiculo>
         Anio = reader.GetInt32("anio"),
         Color = EsColumnaNula(reader, "color") ? null : reader.GetString("color"),
         KmActual = reader.GetInt32("km_actual"),
-        ProxMantFecha = EsColumnaNula(reader, "proximo_mant_fecha") ? null : reader.GetDateTime("proximo_mant_fecha"),
-        ProxMantKm = EsColumnaNula(reader, "proximo_mant_km") ? null : reader.GetInt32("proximo_mant_km"),
+        ProxMantFecha = EsColumnaNula(reader, "prox_mant_fecha") ? null : reader.GetDateTime("prox_mant_fecha"),
+        ProxMantKm = EsColumnaNula(reader, "prox_mant_km") ? null : reader.GetInt32("prox_mant_km"),
         Activo = reader.GetBoolean("activo"),
         CreadoEn = reader.GetDateTime("creado_en"),
         // actualizado_en es NULL hasta el primer UPDATE

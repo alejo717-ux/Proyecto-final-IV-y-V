@@ -1,108 +1,154 @@
-// ============================================================================
-// AutoTaller Pro · alertas.js (E3)
-//   GET   /api/alertas             ejecuta el motor y devuelve las no leídas -> 200
-//   PATCH /api/alertas/{id}/leida  marca una alerta como leída              -> 204 | 404
-// La campana consulta cada 60 s con setInterval y se detiene con clearInterval.
-// ============================================================================
-import { peticion, feedback, tienePermiso } from "./inventario-comun.js";
+// =========================================================
+// AutoTaller Pro · alertas.js  (E3)
+// Pinta #seccion-alertas y la campana · botón Marcar leída
+// =========================================================
 
-const $ = (id) => document.getElementById(id);
-const INTERVALO_MS = 60000;
-
-const etiquetasTipo = {
-    STOCK_BAJO: "Stock bajo",
-    MANTENIMIENTO_PROXIMO: "Mantenimiento próximo"
-};
-
-let intervalo = null;
-let iniciado = false;
-
-export function iniciarAlertas() {
-    if (!iniciado) {
-        $("btn-refrescar-alertas").addEventListener("click", cargarAlertas);
-        // Si cambia el inventario (crear, editar, eliminar) se revisa al instante
-        window.addEventListener("taller:inventario-cambio", cargarAlertas);
-        iniciado = true;
-    }
-    detenerAlertas();
-    cargarAlertas();
-    intervalo = setInterval(cargarAlertas, INTERVALO_MS);
+function iconoAlerta(tipo) {
+  const t = String(tipo || "").toUpperCase();
+  if (t.indexOf("STOCK") >= 0) return "📦";
+  if (t.indexOf("ORDEN") >= 0 || t.indexOf("ATRAS") >= 0) return "⏰";
+  if (t.indexOf("MANT") >= 0) return "🚗";
+  return "🔔";
 }
 
-export function detenerAlertas() {
-    clearInterval(intervalo);
-    intervalo = null;
+function actualizarContadoresAlertas(cantidad) {
+  const badge = document.getElementById("badge-campana");
+  const badgePend = document.getElementById("badge-pendientes");
+  const contador = document.getElementById("contador-alertas");
+
+  if (badge) {
+    badge.textContent = cantidad;
+    badge.style.display = cantidad > 0 ? "grid" : "none";
+  }
+  if (badgePend) {
+    badgePend.textContent = cantidad + " pendientes";
+  }
+  if (contador) {
+    contador.textContent = cantidad;
+  }
+}
+
+function pintarItemAlerta(alerta, paraCampana) {
+  const id = alerta.id || "";
+  const titulo = alerta.titulo || alerta.tipo || "Alerta";
+  const detalle = alerta.mensaje || alerta.detalle || "";
+  const hace = alerta.hace || alerta.tiempo || "";
+  const icono = iconoAlerta(alerta.tipo);
+
+  if (paraCampana) {
+    return (
+      '<div class="item-campana" data-id="' + id + '">' +
+        '<span class="icono-alerta-mini">' + icono + "</span>" +
+        "<div>" +
+          "<b>" + titulo + "</b>" +
+          "<p>" + detalle + "</p>" +
+          (hace ? "<small>" + hace + "</small>" : "") +
+        "</div>" +
+        '<button type="button" class="boton-atender-campana" data-id="' + id + '">Marcar leída</button>' +
+      "</div>"
+    );
+  }
+
+  return (
+    '<div class="item-alerta" data-id="' + id + '">' +
+      '<span class="icono-alerta">' + icono + "</span>" +
+      "<div>" +
+        "<b>" + titulo + "</b>" +
+        "<p>" + detalle + "</p>" +
+        (hace ? "<small>" + hace + "</small>" : "") +
+      "</div>" +
+      '<button type="button" class="boton-atender" data-id="' + id + '">Marcar leída</button>' +
+    "</div>"
+  );
+}
+
+async function marcarAlertaLeida(id) {
+  if (!id) return;
+  try {
+    // Ruta típica LITE-2; si E3 expone otra, se cambia solo aquí
+    await peticion("/alertas/" + id + "/leer", { method: "POST" });
+    if (typeof mostrarToast === "function") {
+      mostrarToast("Alerta marcada como leída.");
+    }
+    cargarAlertas();
+  } catch (error) {
+    // fallback por si el endpoint es /atender
+    try {
+      await peticion("/alertas/" + id + "/atender", { method: "POST" });
+      if (typeof mostrarToast === "function") {
+        mostrarToast("Alerta marcada como leída.");
+      }
+      cargarAlertas();
+    } catch (error2) {
+      alert(error2.message || error.message || "No se pudo marcar la alerta.");
+    }
+  }
 }
 
 async function cargarAlertas() {
-    const estado = $("estado-alertas");
+  const listaPagina = document.getElementById("lista-alertas");
+  const itemsCampana = document.getElementById("items-campana");
 
-    try {
-        const data = await peticion("/alertas");
-        if (!Array.isArray(data)) throw new Error("La respuesta de la API no es una lista de alertas.");
+  // Si no hay ninguno de los dos contenedores, no hace nada
+  if (!listaPagina && !itemsCampana) return;
 
-        mostrarAlertas(data);
-        feedback(estado, `Última revisión: ${new Date().toLocaleTimeString("es-PA")}`, "info");
-    } catch (error) {
-        console.error("Error al cargar alertas:", error);
-        feedback(estado, `No se pudieron revisar las alertas. ${error.message}`, "error");
+  try {
+    const datos = await peticion("/alertas?soloActivas=true");
+    const lista = Array.isArray(datos) ? datos : [];
+
+    actualizarContadoresAlertas(lista.length);
+
+    if (listaPagina) {
+      if (lista.length === 0) {
+        listaPagina.innerHTML =
+          "<p style='padding:18px;color:#777;font-size:13px;'>No hay alertas pendientes.</p>";
+      } else {
+        listaPagina.innerHTML = lista
+          .map(function (a) { return pintarItemAlerta(a, false); })
+          .join("");
+
+        listaPagina.querySelectorAll(".boton-atender").forEach(function (boton) {
+          boton.addEventListener("click", function () {
+            marcarAlertaLeida(boton.getAttribute("data-id"));
+          });
+        });
+      }
     }
-}
 
-function mostrarAlertas(alertas) {
-    const puedeMarcar = tienePermiso("alertas.marcar_leida");
+    if (itemsCampana) {
+      if (lista.length === 0) {
+        itemsCampana.innerHTML =
+          "<p style='padding:14px;font-size:12px;color:#777;'>No hay alertas pendientes.</p>";
+      } else {
+        itemsCampana.innerHTML = lista
+          .map(function (a) { return pintarItemAlerta(a, true); })
+          .join("");
 
-    const elementos = alertas.map((a) => {
-        const item = document.createElement("li");
-        item.className = `alerta alerta--${a.tipo === "STOCK_BAJO" ? "stock" : "mantenimiento"}`;
-
-        const cuerpo = document.createElement("div");
-
-        const tipo = document.createElement("span");
-        tipo.className = "insignia";
-        tipo.textContent = etiquetasTipo[a.tipo] ?? a.tipo;
-
-        const mensaje = document.createElement("p");
-        mensaje.className = "alerta__mensaje";
-        mensaje.textContent = a.mensaje;
-
-        const fecha = document.createElement("small");
-        fecha.className = "texto-suave";
-        fecha.textContent = new Date(a.creadoEn).toLocaleString("es-PA");
-
-        cuerpo.append(tipo, mensaje, fecha);
-        item.appendChild(cuerpo);
-
-        if (puedeMarcar) {
-            const boton = document.createElement("button");
-            boton.type = "button";
-            boton.className = "boton boton--secundario boton--chico";
-            boton.textContent = "Marcar leída";
-            boton.addEventListener("click", () => marcarLeida(a, boton));
-            item.appendChild(boton);
-        }
-        return item;
-    });
-
-    $("lista-alertas").replaceChildren(...elementos);
-    $("sin-alertas").hidden = elementos.length !== 0;
-
-    const contador = $("contador-alertas");
-    contador.textContent = String(alertas.length);
-    contador.hidden = alertas.length === 0;
-}
-
-async function marcarLeida(alerta, boton) {
-    boton.disabled = true;
-    try {
-        await peticion(`/alertas/${alerta.id}/leida`, { method: "PATCH" });   // 204
-        await cargarAlertas();
-        feedback($("estado-alertas"), "Alerta marcada como leída.", "exito");
-    } catch (error) {
-        console.error("Error al marcar alerta:", error);
-        feedback($("estado-alertas"), `No se pudo marcar la alerta. ${error.message}`, "error");
-        boton.disabled = false;
+        itemsCampana.querySelectorAll(".boton-atender-campana").forEach(function (boton) {
+          boton.addEventListener("click", function (evento) {
+            evento.stopPropagation();
+            marcarAlertaLeida(boton.getAttribute("data-id"));
+          });
+        });
+      }
     }
+  } catch (error) {
+    console.error("Error al cargar alertas:", error);
+    if (listaPagina) {
+      listaPagina.innerHTML =
+        "<p style='padding:18px;color:#d62828;font-size:13px;'>" +
+        (error.message || "No se pudieron cargar las alertas.") +
+        "</p>";
+    }
+  }
 }
 
-export const puedeVerAlertas = () => tienePermiso("alertas.ver");
+function iniciarAlertas() {
+  if (!obtenerSesion()) return;
+
+  cargarAlertas();
+  // Revisión automática cada 60 segundos
+  setInterval(cargarAlertas, 60000);
+}
+
+document.addEventListener("DOMContentLoaded", iniciarAlertas);

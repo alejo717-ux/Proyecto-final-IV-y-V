@@ -57,6 +57,15 @@ formulario.addEventListener("submit", async function (evento) {
 
     const datos = await respuesta.json();
 
+    guardarSesion(datos); // ahora acepta la respuesta cruda del backend
+    sessionStorage.setItem("mostrarBienvenida", "1");
+
+    mostrarMensaje("exito", "Bienvenido, " + datos.usuario.nombreCompleto + ". Redirigiendo...");
+
+    setTimeout(function () {
+    window.location.href = "equipo.html";
+    }, 900);
+
     // Estructura real: { token, expiraEn, usuario: { ... } }
     guardarSesion({
       token: datos.token,
@@ -68,7 +77,7 @@ formulario.addEventListener("submit", async function (evento) {
     });
 
     sessionStorage.setItem("mostrarBienvenida", "1");
-    
+
     mostrarMensaje("exito", "Bienvenido, " + datos.usuario.nombreCompleto + ". Redirigiendo...");
 
     setTimeout(function () {

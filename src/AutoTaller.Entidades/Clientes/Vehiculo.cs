@@ -12,7 +12,7 @@ public class Vehiculo : EntidadBase
     public string? Color { get; set; }
     public int KmActual { get; set; }
 
-    // Columnas proximo_mant_fecha y proximo_mant_km
+    // Columnas en BD: prox_mant_fecha y prox_mant_km
     public DateTime? ProxMantFecha { get; set; }
     public int? ProxMantKm { get; set; }
 
