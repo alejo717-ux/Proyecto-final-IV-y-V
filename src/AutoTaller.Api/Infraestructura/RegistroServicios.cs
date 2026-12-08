@@ -7,6 +7,7 @@ using AutoTaller.Datos.Servicios;
 using AutoTaller.Datos.Inventario;
 using AutoTaller.Datos.Alertas;
 using AutoTaller.Negocio.Alertas;
+using AutoTaller.Negocio.Clientes;
 
 namespace AutoTaller.Api.Infraestructura;
 
@@ -41,7 +42,7 @@ public static class RegistroServicios
         // servicios.AddScoped<OrdenBD>();
         // servicios.AddScoped<OrdenServicio>();
         servicios.AddScoped<MotorAlertas>();
-        // servicios.AddScoped<IReglaAlerta, ReglaMantenimientoProximo>();
+        servicios.AddScoped<IReglaAlerta, ReglaMantenimientoProximo>();
         servicios.AddScoped<IReglaAlerta, ReglaStockBajo>();
         servicios.AddScoped<IReporte, ReporteClientes>();
         servicios.AddScoped<IReporte, ReporteInventario>();

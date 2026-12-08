@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoTaller Pro · Clientes y vehículos</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header class="barra-superior">
+    <div class="logo">
+    <div class="logo-circulo"><span>A</span><b>T</b></div>
+    <div class="logo-texto"><strong>AutoTaller</strong><small>PRO</small></div>
+  </div>
+
+  <!-- Botón colapsar sidebar -->
+  <button class="boton-colapsar" id="boton-colapsar" title="Colapsar menú">‹</button>
+
+  <div class="barra-derecha">
+    <!-- Usuario -->
+    <div class="bloque-usuario">
+      <span class="iniciales" id="iniciales-usuario">AD</span>
+      <div>
+        <b id="nombre-usuario">Usuario</b>
+        <small id="rol-usuario">rol</small>
+      </div>
+    </div>
+
+    <!-- Cerrar sesión con icono -->
+    <button class="boton-salir" id="boton-cerrar-sesion">
+      ⎋ Cerrar sesión
+    </button>
+  </div>
+  </header>
+
+<aside class="menu-lateral" id="menu-lateral">
+  <span class="etiqueta-menu">MENÚ PRINCIPAL</span>
+  <nav>
+    <button data-pagina="clientes" onclick="location.href='clientes-vehiculos.html'">
+      <span class="icono-menu">👥</span><span>Clientes y vehículos</span>
+    </button>
+    <button data-pagina="catalogo" onclick="location.href='catalogo.html'">
+      <span class="icono-menu">📦</span><span>Catálogo</span>
+    </button>
+    <button data-pagina="ordenes" onclick="location.href='ordenes.html'">
+      <span class="icono-menu">📋</span><span>Órdenes de trabajo</span>
+    </button>
+    <button data-pagina="reportes" onclick="location.href='reportes-alertas.html'">
+      <span class="icono-menu">📊</span><span>Reportes y alertas</span>
+    </button>
+    <button data-pagina="equipo" onclick="location.href='equipo.html'">
+      <span class="icono-menu">👤</span><span>Nuestro equipo</span>
+    </button>
+  </nav>
+</aside>
+
+  <main class="contenido">
+    <div class="encabezado-pagina">
+      <span class="etiqueta">Recepción</span>
+      <h1>Clientes y vehículos</h1>
+      <p>Registra quién es el cliente, qué vehículo trae y cuándo le toca mantenimiento.</p>
+    </div>
+
+    <section id="seccion-clientes" class="bloque-card crud">
+      <div class="cabecera-bloque">
+        <h2>Clientes</h2>
+        <button type="button" class="crud-boton" data-accion="nuevo">+ Nuevo cliente</button>
+      </div>
+      <div class="crud-cuerpo">
+        <div class="crud-filtros">
+          <input type="search" data-rol="buscar" placeholder="Buscar..." aria-label="Buscar en clientes">
+        </div>
+        <p class="crud-estado" role="status" aria-live="polite"></p>
+
+        <form class="crud-form" hidden>
+          <h3></h3>
+          <label>Tipo de documento *<select name="tipoDocumento" required><option>CEDULA</option><option>RUC</option><option>PASAPORTE</option></select></label>
+          <label>Número de documento *<input name="numeroDocumento" required maxlength="25"></label>
+          <label>Nombre *<input name="nombre" required maxlength="80"></label>
+          <label>Apellido<input name="apellido" maxlength="80"></label>
+          <label>Teléfono *<input name="telefono" type="tel" required maxlength="20"></label>
+          <label>Correo<input name="correo" type="email" maxlength="120"></label>
+          <label>Dirección<input name="direccion" maxlength="200"></label>
+          <div class="crud-acciones">
+            <button type="submit" class="crud-boton">Guardar</button>
+            <button type="button" class="crud-boton secundario" data-accion="cancelar">Cancelar</button>
+          </div>
+        </form>
+
+        <div class="crud-tabla">
+          <table>
+            <thead><tr><th>Documento</th><th>Nombre</th><th>Teléfono</th><th>Correo</th><th>Acciones</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="seccion-vehiculos" class="bloque-card crud">
+      <div class="cabecera-bloque">
+        <h2>Vehículos</h2>
+        <button type="button" class="crud-boton" data-accion="nuevo">+ Nuevo vehículo</button>
+      </div>
+      <div class="crud-cuerpo">
+        <div class="crud-filtros">
+          <input type="search" data-rol="buscar" placeholder="Buscar..." aria-label="Buscar en vehículos">
+          <label class="crud-casilla"><input type="checkbox" data-rol="proximos"> Solo mantenimiento próximo</label>
+        </div>
+        <p class="crud-estado" role="status" aria-live="polite"></p>
+
+        <form class="crud-form" hidden>
+          <h3></h3>
+          <label>Cliente *<select name="clienteId" required></select></label>
+          <label>Placa *<input name="placa" required maxlength="10"></label>
+          <label>Marca *<input name="marca" required maxlength="40"></label>
+          <label>Modelo *<input name="modelo" required maxlength="40"></label>
+          <label>Año *<input name="anio" type="number" required min="1950" max="2027"></label>
+          <label>Color<input name="color" maxlength="30"></label>
+          <label>Kilometraje actual *<input name="kmActual" type="number" required min="0"></label>
+          <label>Próximo mantenimiento (fecha)<input name="proxMantFecha" type="date"></label>
+          <label>Próximo mantenimiento (km)<input name="proxMantKm" type="number" min="1"></label>
+          <div class="crud-acciones">
+            <button type="submit" class="crud-boton">Guardar</button>
+            <button type="button" class="crud-boton secundario" data-accion="cancelar">Cancelar</button>
+          </div>
+        </form>
+
+        <div class="crud-tabla">
+          <table>
+            <thead><tr><th>Placa</th><th>Cliente</th><th>Vehículo</th><th>Km actual</th><th>Próx. mantenimiento</th><th>Acciones</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <footer class="pie-sitio">
+      <div class="pie-marca">
+        <div class="logo">
+          <div class="logo-circulo"><span>A</span><b>T</b></div>
+          <div class="logo-texto"><strong>AutoTaller</strong><small>PRO</small></div>
+        </div>
+        <p>Gestión inteligente para talleres que trabajan con precisión.</p>
+      </div>
+      <div class="pie-enlaces">
+        <b>Navegación</b>
+        <button onclick="location.href='clientes-vehiculos.html'">Clientes y vehículos</button>
+        <button onclick="location.href='catalogo.html'">Catálogo</button>
+        <button onclick="location.href='ordenes.html'">Órdenes de trabajo</button>
+        <button onclick="location.href='reportes-alertas.html'">Reportes y alertas</button>
+        <button onclick="location.href='equipo.html'">Nuestro equipo</button>
+      </div>
+      <div class="pie-enlaces">
+        <b>El equipo</b>
+        <button onclick="location.href='equipo.html#andrea-morales'">Andrea Morales</button>
+        <button onclick="location.href='equipo.html#javier-rios'">Javier Ríos</button>
+        <button onclick="location.href='equipo.html#laura-castillo'">Laura Castillo</button>
+        <button onclick="location.href='equipo.html#diego-mendez'">Diego Méndez</button>
+      </div>
+      <div class="pie-abajo">
+        <span>© 2026 AutoTaller Pro</span>
+        <span>Proyecto integrador DS IV + DS V – 2026</span>
+      </div>
+    </footer>
+  </main>
+
+  <script src="js/nucleo/configuracion.js"></script>
+  <script src="js/nucleo/sesion.js"></script>
+  <script src="js/nucleo/peticiones.js"></script>
+  <script src="js/nucleo/barra.js"></script>
+  <script src="js/clientes-vehiculos.js"></script>
+  <script>
+    dibujarBarra("clientes");
+  </script>
+</body>
+</html>
