@@ -1,0 +1,29 @@
+#!/bin/bash
+# Author: Alejandro Martinez
+# Script: taller-db - Recrea la base de datos de MariaDB desde los .sql del repo
+# Uso: taller-db              (borra y recrea: esquema + datos de prueba + vistas)
+#      taller-db --sin-seed   (solo esquema y vistas, sin datos de prueba)
+# Orden de carga = orden numerico de sql/NN_schema_*.sql, luego seed, luego vistas.
+# La clave se pide por teclado o se toma de DB_PASS (NUNCA se guarda en el repo).
+DB="${DB_NAME:-autotaller}"
+USR="${DB_USER:-root}"
+HOST="${DB_HOST:-127.0.0.1}"
+PORT="${DB_PORT:-3306}"
+MYSQL=$(command -v mysql || command -v mariadb)
+[ -z "$MYSQL" ] && [ -x /c/xampp/mysql/bin/mysql.exe ] && MYSQL=/c/xampp/mysql/bin/mysql.exe
+[ -z "$MYSQL" ] && { echo "[x] No hay cliente mysql/mariadb. Usa HeidiSQL con los sql/*.sql"; exit 1; }
+ls sql/[0-9][0-9]_schema_*.sql >/dev/null 2>&1 || { echo "[x] Ejecuta desde la raiz del repo (faltan sql/NN_schema_*.sql)"; exit 1; }
+if [ -z "$DB_PASS" ]; then read -r -s -p "Clave de $USR@$HOST: " DB_PASS; echo; fi
+run() { MYSQL_PWD="$DB_PASS" "$MYSQL" -h "$HOST" -P "$PORT" -u "$USR" "$@"; }
+run -e "SELECT 1" >/dev/null 2>&1 || { echo "[x] No conecta. Revisa que MariaDB este encendido (puerto $PORT) y la clave."; exit 1; }
+echo "[..] Recreando base '$DB'..."
+run -e "DROP DATABASE IF EXISTS \`$DB\`; CREATE DATABASE \`$DB\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;" || exit 1
+cargar() {   # $1 = patron de archivos
+    for f in $(ls sql/[0-9][0-9]_$1_*.sql 2>/dev/null | sort); do
+        run "$DB" < "$f" && echo "   [ok] $f" || { echo "   [x] Error en $f"; exit 1; }
+    done
+}
+cargar schema
+[ "$1" != "--sin-seed" ] && cargar seed
+cargar vistas
+echo "[ok] Base '$DB' lista. Tablas: $(run -N -e "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='$DB' AND table_type='BASE TABLE'")"

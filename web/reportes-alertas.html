@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoTaller Pro · Reportes y alertas</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header class="barra-superior">
+    <div class="logo">
+      <div class="logo-circulo"><span>A</span><b>T</b></div>
+      <div class="logo-texto"><strong>AutoTaller</strong><small>PRO</small></div>
+    </div>
+
+    <!-- Botón colapsar sidebar -->
+    <button class="boton-colapsar" id="boton-colapsar" title="Colapsar menú">‹</button>
+
+    <div class="barra-derecha">
+      <!-- Campana -->
+      <div class="envoltorio-campana">
+        <button class="boton-campana" id="boton-campana" title="Notificaciones">
+          🔔
+          <span class="badge-campana" id="badge-campana">0</span>
+        </button>
+        <div class="panel-campana" id="panel-campana">
+          <div class="cabecera-campana">
+            <span class="etiqueta">CENTRO DE AVISOS</span>
+            <h3>ALERTAS ACTIVAS <span class="badge-pendientes" id="badge-pendientes">0 pendientes</span></h3>
+          </div>
+
+          <!-- Aquí alertas.js pinta las alertas reales -->
+          <div id="items-campana"></div>
+
+          <div class="pie-campana">
+            <a href="reportes-alertas.html">Ver centro de alertas ›</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Usuario -->
+      <div class="bloque-usuario">
+        <span class="iniciales" id="iniciales-usuario">AD</span>
+        <div>
+          <b id="nombre-usuario">Usuario</b>
+          <small id="rol-usuario">rol</small>
+        </div>
+      </div>
+
+      <!-- Cerrar sesión con icono -->
+      <button class="boton-salir" id="boton-cerrar-sesion">
+        ⎋ Cerrar sesión
+      </button>
+    </div>
+  </header>
+
+  <aside class="menu-lateral" id="menu-lateral">
+    <span class="etiqueta-menu">MENÚ PRINCIPAL</span>
+    <nav>
+      <button data-pagina="clientes" onclick="location.href='clientes-vehiculos.html'">
+        <span class="icono-menu">👥</span><span>Clientes y vehículos</span>
+      </button>
+      <button data-pagina="catalogo" onclick="location.href='catalogo.html'">
+        <span class="icono-menu">📦</span><span>Catálogo</span>
+      </button>
+      <button data-pagina="ordenes" onclick="location.href='ordenes.html'">
+        <span class="icono-menu">📋</span><span>Órdenes de trabajo</span>
+      </button>
+      <button data-pagina="reportes" onclick="location.href='reportes-alertas.html'">
+        <span class="icono-menu">📊</span><span>Reportes y alertas</span>
+      </button>
+      <button data-pagina="equipo" onclick="location.href='equipo.html'">
+        <span class="icono-menu">👤</span><span>Nuestro equipo</span>
+      </button>
+    </nav>
+    <div class="estado-taller">
+      <span>● TALLER OPERATIVO</span>
+      <b>14 órdenes activas</b>
+      <small>Última sincronización: ahora</small>
+    </div>
+  </aside>
+
+  <main class="contenido">
+    <div class="encabezado-pagina">
+      <span class="etiqueta">Control y seguimiento</span>
+      <h1>Reportes y alertas</h1>
+      <p>Convierte la operación diaria en información útil para tomar mejores decisiones.</p>
+    </div>
+
+    <!-- SECCIÓN REPORTES (E1) -->
+    <section id="seccion-reportes" class="rejilla-reportes">
+      <!-- Se llena con js/reportes.js -->
+    </section>
+
+    <div class="dos-columnas">
+      <!-- SECCIÓN ALERTAS (llena E3 con js/alertas.js) -->
+      <section id="seccion-alertas" class="bloque-card">
+        <div class="cabecera-bloque">
+          <div>
+            <span class="etiqueta">Requieren atención</span>
+            <h2>Alertas activas <span class="badge-contador" id="contador-alertas">0</span></h2>
+          </div>
+        </div>
+        <div id="lista-alertas">
+          <p style="padding:18px;color:#777;font-size:13px;">Cargando alertas...</p>
+        </div>
+      </section>
+
+      <!-- SECCIÓN BITÁCORA (E1) -->
+      <section id="seccion-bitacora" class="bloque-card">
+        <div class="cabecera-bloque">
+          <div>
+            <span class="etiqueta">Actividad reciente</span>
+            <h2>Bitácora</h2>
+          </div>
+        </div>
+        <div id="lista-bitacora">
+          <p style="padding:18px;color:#777;font-size:13px;">Cargando bitácora...</p>
+        </div>
+      </section>
+    </div>
+
+    <footer class="pie-sitio">
+      <div class="pie-marca">
+        <div class="logo">
+          <div class="logo-circulo"><span>A</span><b>T</b></div>
+          <div class="logo-texto"><strong>AutoTaller</strong><small>PRO</small></div>
+        </div>
+        <p>Gestión inteligente para talleres que trabajan con precisión.</p>
+      </div>
+      <div class="pie-enlaces">
+        <b>Navegación</b>
+        <button onclick="location.href='clientes-vehiculos.html'">Clientes y vehículos</button>
+        <button onclick="location.href='catalogo.html'">Catálogo</button>
+        <button onclick="location.href='ordenes.html'">Órdenes de trabajo</button>
+        <button onclick="location.href='reportes-alertas.html'">Reportes y alertas</button>
+        <button onclick="location.href='equipo.html'">Nuestro equipo</button>
+      </div>
+      <div class="pie-enlaces">
+        <b>El equipo</b>
+        <button onclick="location.href='equipo.html#andrea-morales'">Andrea Morales</button>
+        <button onclick="location.href='equipo.html#javier-rios'">Javier Ríos</button>
+        <button onclick="location.href='equipo.html#laura-castillo'">Laura Castillo</button>
+        <button onclick="location.href='equipo.html#diego-mendez'">Diego Méndez</button>
+      </div>
+      <div class="pie-abajo">
+        <span>© 2026 AutoTaller Pro</span>
+        <span>Proyecto integrador DS IV + DS V – 2026</span>
+      </div>
+    </footer>
+  </main>
+
+  <script src="js/nucleo/configuracion.js"></script>
+  <script src="js/nucleo/sesion.js"></script>
+  <script src="js/nucleo/peticiones.js"></script>
+  <script src="js/nucleo/barra.js"></script>
+  <script src="js/reportes.js"></script>
+  <script src="js/bitacora.js"></script>
+  <script src="js/alertas.js"></script>
+  <script>
+    dibujarBarra("reportes");
+  </script>
+</body>
+</html>

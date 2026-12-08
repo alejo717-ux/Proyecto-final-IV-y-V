@@ -1,0 +1,26 @@
+#!/bin/bash
+# Author: Alejandro Martinez
+# Script: limpiar - Borra carpetas de compilacion y cache (con vista previa)
+# Uso: limpiar            -> muestra QUE borraria y pide confirmacion
+#      limpiar --si       -> borra sin preguntar
+if [ "$PWD" = "$HOME" ] || [ "$PWD" = "/" ]; then
+    echo "[x] Por seguridad no se ejecuta en HOME ni en la raiz."
+    exit 1
+fi
+NOMBRES='bin obj .vs .idea node_modules target __pycache__ .pytest_cache'
+# Construye la lista de coincidencias sin entrar a .git
+LISTA=$(find . -name .git -prune -o -type d \( \
+    -name bin -o -name obj -o -name .vs -o -name .idea -o -name node_modules \
+    -o -name target -o -name __pycache__ -o -name .pytest_cache \) -print -prune)
+if [ -z "$LISTA" ]; then
+    echo "[ok] Nada que limpiar."
+    exit 0
+fi
+echo "Se eliminarian ($NOMBRES):"
+echo "$LISTA" | sed 's/^/   /'
+if [ "$1" != "--si" ]; then
+    read -r -p "Eliminar estas carpetas? [s/N] " R
+    [[ "$R" =~ ^[sSyY]$ ]] || { echo "Cancelado."; exit 0; }
+fi
+echo "$LISTA" | while IFS= read -r d; do rm -rf "$d"; done
+echo "[ok] Limpieza completada. Abre Visual Studio y recompila (Ctrl+Shift+B)."

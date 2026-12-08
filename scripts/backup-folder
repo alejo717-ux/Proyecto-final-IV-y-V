@@ -1,0 +1,11 @@
+#!/bin/bash
+# Author: Alejandro Martinez
+# Script: backup-folder - Respaldo .tar.gz con fecha/hora en la carpeta superior
+NOMBRE=$(basename "$PWD")
+SELLO=$(date +"%Y%m%d_%H%M%S")
+DESTINO="../${NOMBRE}_backup_${SELLO}.tar.gz"
+echo "[..] Respaldando '$NOMBRE'..."
+tar --exclude='node_modules' --exclude='.venv' --exclude='bin' \
+    --exclude='obj' --exclude='target' --exclude='.vs' --exclude='.git' \
+    -czf "$DESTINO" . || { echo "[x] Fallo el respaldo"; exit 1; }
+echo "[ok] Respaldo creado: $DESTINO ($(du -h "$DESTINO" | cut -f1))"

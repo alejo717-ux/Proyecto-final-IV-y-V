@@ -1,0 +1,54 @@
+using AutoTaller.Datos.Seguridad;
+using AutoTaller.Negocio.Contratos;
+using AutoTaller.Negocio.Reportes;
+using AutoTaller.Negocio.Seguridad;
+using AutoTaller.Datos.Clientes;
+using AutoTaller.Datos.Servicios;
+using AutoTaller.Datos.Inventario;
+using AutoTaller.Datos.Alertas;
+using AutoTaller.Negocio.Alertas;
+using AutoTaller.Negocio.Clientes;
+
+namespace AutoTaller.Api.Infraestructura;
+
+public static class RegistroServicios
+{
+    public static IServiceCollection AgregarServiciosBaseTaller(
+        this IServiceCollection servicios,
+        IConfiguration configuracion)
+    {
+        servicios.AgregarCorsTaller(configuracion);
+        servicios.AgregarJwtTaller(configuracion);
+        servicios.AgregarPoliticasTaller();
+
+        // Datos (E1)
+        servicios.AddScoped<UsuarioBD>();
+        servicios.AddScoped<BitacoraBD>();
+
+        // Negocio (E1)
+        servicios.AddSingleton<GeneradorJwt>();
+        servicios.AddScoped<IAuthServicio, AuthServicio>();
+        servicios.AddScoped<IReporte, ReporteAuditoria>();
+
+        // Filtros API (E1)
+        servicios.AddScoped<FiltroBitacora>();
+
+        // Líneas comentadas para evitar choques en Git con E2, E3 y E4:
+        servicios.AddScoped<ClienteBD>();
+        servicios.AddScoped<VehiculoBD>();
+        servicios.AddScoped<ServicioTallerBD>();
+        servicios.AddScoped<RepuestoBD>();
+        servicios.AddScoped<AlertaBD>();
+        // servicios.AddScoped<OrdenBD>();
+        // servicios.AddScoped<OrdenServicio>();
+        servicios.AddScoped<MotorAlertas>();
+        servicios.AddScoped<IReglaAlerta, ReglaMantenimientoProximo>();
+        servicios.AddScoped<IReglaAlerta, ReglaStockBajo>();
+        servicios.AddScoped<IReporte, ReporteClientes>();
+        servicios.AddScoped<IReporte, ReporteInventario>();
+        // servicios.AddScoped<IReporte, ReporteOrdenes>();
+        // servicios.AddScoped<IReporte, ReporteIngresos>();
+
+        return servicios;
+    }
+}

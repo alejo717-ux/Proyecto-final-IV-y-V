@@ -1,0 +1,9 @@
+#!/bin/bash
+# Author: Alejandro Martinez
+# Script: taller-api - Levanta la API de C# (perfil https) desde la terminal
+# Uso: taller-api (deja la API corriendo; Ctrl+C para detener)
+PROY="src/AutoTaller.Api"
+[ -d "$PROY" ] || { echo "[x] Ejecuta desde la raiz del repo (no existe $PROY)"; exit 1; }
+command -v dotnet >/dev/null || { echo "[x] dotnet no esta en el PATH"; exit 1; }
+echo "[..] Iniciando API en https://localhost:7001 (Swagger: /swagger)"
+dotnet run --project "$PROY" --launch-profile https

@@ -1,0 +1,32 @@
+#!/bin/bash
+# Author: Alejandro Martinez
+# Script: git-listo - Revision antes de subir tu rama y abrir el Pull Request
+RAMA=$(git branch --show-current)
+ERR=0
+case "$RAMA" in
+    main|develop|"") echo "[x] No subas directo desde '$RAMA'. Crea una rama feature/..."; exit 1 ;;
+esac
+# 1) Archivos que NUNCA deben estar en Git
+PROHIBIDOS=$(git ls-files | grep -E '(^|/)(bin|obj|\.vs|node_modules)/|appsettings\.Local\.json|\.env$')
+if [ -n "$PROHIBIDOS" ]; then
+    echo "[x] Archivos prohibidos en Git:"; echo "$PROHIBIDOS" | sed 's/^/    /'
+    echo "    Solucion: git rm -r --cached <ruta>  y agregalo al .gitignore"
+    ERR=1
+fi
+# 2) Posibles contrasenas pegadas en el codigo
+if git diff develop...HEAD 2>/dev/null | grep -i -E '^\+.*(password|pwd)=[^;"]{3,}' | grep -v -i 'tu_contrasena' >/dev/null; then
+    echo "[x] Parece que hay una contrasena escrita en tus cambios. Revisa."
+    ERR=1
+fi
+# 3) Compila la solucion si existe
+SLN=$(find . -maxdepth 3 -name "*.sln" | head -n 1)
+if [ -n "$SLN" ] && command -v dotnet >/dev/null; then
+    echo "[..] Compilando $SLN ..."
+    dotnet build "$SLN" -v q --nologo >/dev/null 2>&1 && echo "[ok] Compila bien." \
+        || { echo "[x] La solucion NO compila."; ERR=1; }
+fi
+# 4) Estado final
+git status -sb | head -n 5
+[ $ERR -ne 0 ] && { echo "[x] Corrige lo anterior y vuelve a correr git-listo."; exit 1; }
+echo "[..] Subiendo '$RAMA' ..."
+git push -u origin "$RAMA" && echo "[ok] Listo. Abre el Pull Request hacia develop en GitHub."

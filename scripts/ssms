@@ -1,0 +1,10 @@
+#!/bin/bash
+# Author: Alejandro Martinez
+# Script: ssms - Abre SQL Server Management Studio 21 (solo si lo usas)
+SSMS_PATH="/c/Program Files/Microsoft SQL Server Management Studio 21/Common7/IDE/Ssms.exe"
+if [ -f "$SSMS_PATH" ]; then
+    echo "[DB] Abriendo SSMS 21..."
+    "$SSMS_PATH" &>/dev/null &
+else
+    cmd.exe /c start ssms 2>/dev/null || echo "[x] No se pudo iniciar SSMS."
+fi

@@ -1,0 +1,24 @@
+#!/bin/bash
+# Author: Alejandro Martinez
+# Script: git-inicio - Ritual diario: actualizar develop y crear tu rama
+# Uso: git-inicio feature/e2-clientes-crud     (crea la rama desde develop)
+#      git-inicio                              (solo actualiza la rama actual)
+if ! git rev-parse --is-inside-work-tree &>/dev/null; then
+    echo "[x] No estas dentro de un repositorio Git."; exit 1
+fi
+if ! git diff --quiet || ! git diff --cached --quiet; then
+    echo "[x] Hay cambios sin guardar. Haz commit o git stash antes."; exit 1
+fi
+git fetch -p -q
+if [ -n "$1" ]; then
+    case "$1" in
+        feature/*|fix/*|docs/*|chore/*) ;;
+        *) echo "[x] Nombre invalido. Usa feature/..., fix/..., docs/... o chore/..."; exit 1 ;;
+    esac
+    git switch develop -q && git pull -q origin develop || exit 1
+    git switch -c "$1" && echo "[ok] Rama '$1' creada desde develop."
+else
+    RAMA=$(git branch --show-current)
+    git pull origin develop -q 2>/dev/null && echo "[ok] '$RAMA' actualizada con develop."
+    echo "Estas en: $RAMA"
+fi

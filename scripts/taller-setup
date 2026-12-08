@@ -1,0 +1,26 @@
+#!/bin/bash
+# Author: Alejandro Martinez
+# Script: taller-setup - Prepara tu PC tras clonar el repo (corre UNA vez)
+# Uso: cd autotaller-pro && taller-setup
+[ -d .git ] || { echo "[x] Ejecuta esto en la raiz del repositorio clonado."; exit 1; }
+echo "== Verificando herramientas =="
+for c in git dotnet python node; do
+    if command -v "$c" >/dev/null 2>&1; then echo "[ok] $c  $($c --version 2>&1 | head -n 1)"
+    else echo "[--] $c no encontrado"; fi
+done
+command -v mysql >/dev/null 2>&1 || [ -x /c/xampp/mysql/bin/mysql.exe ] \
+    && echo "[ok] cliente mysql disponible" || echo "[--] cliente mysql no encontrado (usa HeidiSQL)"
+echo "== Configuracion local (NO se sube a Git) =="
+EJ="src/AutoTaller.Api/appsettings.example.json"
+LOC="src/AutoTaller.Api/appsettings.Local.json"
+if [ -f "$EJ" ] && [ ! -f "$LOC" ]; then
+    cp "$EJ" "$LOC" && echo "[ok] Creado $LOC  -> edita usuario/clave de MariaDB"
+elif [ -f "$LOC" ]; then echo "[=] Ya existe $LOC"
+else echo "[--] No hay $EJ todavia (lo crea el Estudiante 1)"; fi
+echo "== Git =="
+git config user.name  >/dev/null || echo "[!] Falta: git config --global user.name  \"Tu Nombre\""
+git config user.email >/dev/null || echo "[!] Falta: git config --global user.email \"tu@correo.com\""
+git config core.autocrlf true && echo "[ok] core.autocrlf=true (Windows)"
+git fetch -q && echo "[ok] Ramas remotas: $(git branch -r | wc -l)"
+echo "[i] HTTPS local (una vez, acepta el aviso):  dotnet dev-certs https --trust"
+echo "Siguiente paso: git-inicio feature/eN-tu-tarea"
