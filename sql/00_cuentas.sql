@@ -4,7 +4,7 @@
 --
 -- USO: copiar este archivo a 00_cuentas.local.sql (ignorado por Git),
 --      reemplazar las contraseñas de ejemplo y ejecutarlo con una cuenta
---      administradora (por ejemplo root) antes de cargar 01_base.sql.
+--      administradora (por ejemplo root) ANTES de cargar 01_base.sql.
 -- NUNCA subir a Git archivos con contraseñas reales.
 -- ============================================================================
 

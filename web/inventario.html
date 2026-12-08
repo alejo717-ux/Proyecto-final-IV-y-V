@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoTaller Pro · Inventario de repuestos</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header class="barra-superior">
+    <div class="logo">
+      <div class="logo-circulo"><span>A</span><b>T</b></div>
+      <div class="logo-texto"><strong>AutoTaller</strong><small>PRO</small></div>
+    </div>
+
+    <button class="boton-colapsar" id="boton-colapsar" title="Colapsar menú">‹</button>
+
+    <div class="barra-derecha">
+      <!-- Campana -->
+      <div class="envoltorio-campana">
+        <button class="boton-campana" id="boton-campana" title="Notificaciones">
+          🔔
+          <span class="badge-campana" id="badge-campana">0</span>
+        </button>
+        <div class="panel-campana" id="panel-campana">
+          <div class="cabecera-campana">
+            <span class="etiqueta">CENTRO DE AVISOS</span>
+            <h3>ALERTAS ACTIVAS <span class="badge-pendientes" id="badge-pendientes">0 pendientes</span></h3>
+          </div>
+          <div id="items-campana"></div>
+          <div class="pie-campana">
+            <a href="reportes-alertas.html">Ver centro de alertas ›</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="bloque-usuario">
+        <span class="iniciales" id="iniciales-usuario">AD</span>
+        <div>
+          <b id="nombre-usuario">Usuario</b>
+          <small id="rol-usuario">rol</small>
+        </div>
+      </div>
+
+      <button class="boton-salir" id="boton-cerrar-sesion">
+        ⎋ Cerrar sesión
+      </button>
+    </div>
+  </header>
+
+  <aside class="menu-lateral" id="menu-lateral">
+    <span class="etiqueta-menu">MENÚ PRINCIPAL</span>
+    <nav>
+      <button data-pagina="clientes" onclick="location.href='clientes-vehiculos.html'">
+        <span class="icono-menu">👥</span><span>Clientes y vehículos</span>
+      </button>
+      <button data-pagina="catalogo" class="activo" onclick="location.href='catalogo.html'">
+        <span class="icono-menu">📦</span><span>Catálogo</span>
+      </button>
+      <button data-pagina="ordenes" onclick="location.href='ordenes.html'">
+        <span class="icono-menu">📋</span><span>Órdenes de trabajo</span>
+      </button>
+      <button data-pagina="reportes" onclick="location.href='reportes-alertas.html'">
+        <span class="icono-menu">📊</span><span>Reportes y alertas</span>
+      </button>
+      <button data-pagina="equipo" onclick="location.href='equipo.html'">
+        <span class="icono-menu">👤</span><span>Nuestro equipo</span>
+      </button>
+    </nav>
+    <div class="estado-taller">
+      <span>● TALLER OPERATIVO</span>
+      <b>Inventario activo</b>
+      <small>Última sincronización: ahora</small>
+    </div>
+  </aside>
+
+  <main class="contenido">
+    <div class="encabezado-pagina">
+      <span class="etiqueta">Bodega</span>
+      <h1>Inventario de repuestos</h1>
+      <p>Consulta, registra, edita y da de baja los repuestos del taller. El stock bajo se resalta en rojo.</p>
+    </div>
+
+    <!-- SECCIÓN REPUESTOS (la pinta js/repuestos.js) -->
+    <section id="seccion-repuestos" class="bloque-card crud">
+      <div class="cabecera-bloque">
+        <div>
+          <span class="etiqueta">Inventario</span>
+          <h2>Repuestos</h2>
+        </div>
+        <button type="button" class="crud-boton" id="btn-nuevo-repuesto">+ Nuevo repuesto</button>
+      </div>
+
+      <div class="crud-cuerpo">
+        <div class="crud-filtros">
+          <input type="search" id="busqueda-repuesto" placeholder="Buscar por código o nombre..." aria-label="Buscar repuestos">
+          <label class="crud-casilla">
+            <input type="checkbox" id="solo-bajos"> Solo stock bajo
+          </label>
+          <button type="button" class="crud-boton secundario" id="btn-refrescar-repuestos">Actualizar</button>
+        </div>
+
+        <p id="estado-repuestos" class="crud-estado" role="status" aria-live="polite"></p>
+
+        <!-- Formulario crear / editar -->
+        <form id="form-repuesto" class="crud-form" hidden>
+          <h3 id="titulo-dialogo">Nuevo repuesto</h3>
+          <label>Código *<input name="codigo" id="codigo" required maxlength="30"></label>
+          <label>Nombre *<input name="nombre" id="nombre" required maxlength="100"></label>
+          <label>Descripción<input name="descripcion" id="descripcion" maxlength="250"></label>
+          <label>Costo (B/.) *<input name="costo" id="costo" type="number" required min="0" step="0.01"></label>
+          <label>Margen (%) *<input name="margenPct" id="margenPct" type="number" required min="0" step="0.01" value="30"></label>
+          <label>Stock *<input name="stock" id="stock" type="number" required min="0" step="1"></label>
+          <label>Stock mínimo *<input name="stockMinimo" id="stockMinimo" type="number" required min="0" step="1" value="5"></label>
+          <div class="crud-acciones">
+            <button type="submit" class="crud-boton" id="btn-guardar">Guardar</button>
+            <button type="button" class="crud-boton secundario" id="btn-cancelar">Cancelar</button>
+          </div>
+          <p id="estado-formulario" class="crud-estado"></p>
+        </form>
+
+        <div class="crud-tabla">
+          <table>
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>Nombre</th>
+                <th>Costo</th>
+                <th>Stock</th>
+                <th>Mínimo</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="filas-repuestos"></tbody>
+          </table>
+        </div>
+        <p id="sin-repuestos" class="crud-estado" hidden>No hay repuestos que coincidan con la búsqueda.</p>
+      </div>
+    </section>
+
+    <p style="margin-top:16px;">
+      <a class="crud-boton secundario" href="catalogo.html">← Volver al catálogo</a>
+    </p>
+
+    <footer class="pie-sitio">
+      <div class="pie-marca">
+        <div class="logo">
+          <div class="logo-circulo"><span>A</span><b>T</b></div>
+          <div class="logo-texto"><strong>AutoTaller</strong><small>PRO</small></div>
+        </div>
+        <p>Gestión inteligente para talleres que trabajan con precisión.</p>
+      </div>
+      <div class="pie-enlaces">
+        <b>Navegación</b>
+        <button onclick="location.href='clientes-vehiculos.html'">Clientes y vehículos</button>
+        <button onclick="location.href='catalogo.html'">Catálogo</button>
+        <button onclick="location.href='ordenes.html'">Órdenes de trabajo</button>
+        <button onclick="location.href='reportes-alertas.html'">Reportes y alertas</button>
+        <button onclick="location.href='equipo.html'">Nuestro equipo</button>
+      </div>
+      <div class="pie-enlaces">
+        <b>El equipo</b>
+        <button onclick="location.href='equipo.html#andrea-morales'">Andrea Morales</button>
+        <button onclick="location.href='equipo.html#javier-rios'">Javier Ríos</button>
+        <button onclick="location.href='equipo.html#laura-castillo'">Laura Castillo</button>
+        <button onclick="location.href='equipo.html#diego-mendez'">Diego Méndez</button>
+      </div>
+      <div class="pie-abajo">
+        <span>© 2026 AutoTaller Pro</span>
+        <span>Proyecto integrador DS IV + DS V – 2026</span>
+      </div>
+    </footer>
+  </main>
+
+  <script src="js/nucleo/configuracion.js"></script>
+  <script src="js/nucleo/sesion.js"></script>
+  <script src="js/nucleo/peticiones.js"></script>
+  <script src="js/nucleo/barra.js"></script>
+  <script src="js/repuestos.js"></script>
+  <script src="js/alertas.js"></script>
+  <script>
+    dibujarBarra("catalogo");
+  </script>
+</body>
+</html>

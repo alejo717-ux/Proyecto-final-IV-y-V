@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoTaller Pro · Catálogo</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header class="barra-superior">
+    <div class="logo">
+    <div class="logo-circulo"><span>A</span><b>T</b></div>
+    <div class="logo-texto"><strong>AutoTaller</strong><small>PRO</small></div>
+  </div>
+
+  <!-- Botón colapsar sidebar -->
+  <button class="boton-colapsar" id="boton-colapsar" title="Colapsar menú">‹</button>
+
+  <div class="barra-derecha">
+
+<!-- Campana -->
+<div class="envoltorio-campana">
+  <button class="boton-campana" id="boton-campana" title="Notificaciones">
+    🔔
+    <span class="badge-campana" id="badge-campana">0</span>
+  </button>
+  <div class="panel-campana" id="panel-campana">
+    <div class="cabecera-campana">
+      <span class="etiqueta">CENTRO DE AVISOS</span>
+      <h3>ALERTAS ACTIVAS <span class="badge-pendientes" id="badge-pendientes">0 pendientes</span></h3>
+    </div>
+    <div id="items-campana"></div>
+    <div class="pie-campana">
+      <a href="reportes-alertas.html">Ver centro de alertas ›</a>
+    </div>
+  </div>
+</div>
+
+    <!-- Usuario -->
+    <div class="bloque-usuario">
+      <span class="iniciales" id="iniciales-usuario">AD</span>
+      <div>
+        <b id="nombre-usuario">Usuario</b>
+        <small id="rol-usuario">rol</small>
+      </div>
+    </div>
+
+    <!-- Cerrar sesión con icono -->
+    <button class="boton-salir" id="boton-cerrar-sesion">
+      ⎋ Cerrar sesión
+    </button>
+  </div>
+  </header>
+
+<aside class="menu-lateral" id="menu-lateral">
+  <span class="etiqueta-menu">MENÚ PRINCIPAL</span>
+  <nav>
+    <button data-pagina="clientes" onclick="location.href='clientes-vehiculos.html'">
+      <span class="icono-menu">👥</span><span>Clientes y vehículos</span>
+    </button>
+    <button data-pagina="catalogo" onclick="location.href='catalogo.html'">
+      <span class="icono-menu">📦</span><span>Catálogo</span>
+    </button>
+    <button data-pagina="ordenes" onclick="location.href='ordenes.html'">
+      <span class="icono-menu">📋</span><span>Órdenes de trabajo</span>
+    </button>
+    <button data-pagina="reportes" onclick="location.href='reportes-alertas.html'">
+      <span class="icono-menu">📊</span><span>Reportes y alertas</span>
+    </button>
+    <button data-pagina="equipo" onclick="location.href='equipo.html'">
+      <span class="icono-menu">👤</span><span>Nuestro equipo</span>
+    </button>
+  </nav>
+</aside>
+
+  <main class="contenido">
+    <div class="encabezado-pagina">
+      <span class="etiqueta">Servicios y repuestos</span>
+      <h1>Catálogo</h1>
+      <p>Lo que el taller ofrece y lo que tiene en bodega.</p>
+    </div>
+
+    <section id="seccion-servicios" class="bloque-card crud">
+      <div class="cabecera-bloque">
+        <h2>Servicios</h2>
+        <button type="button" class="crud-boton" data-accion="nuevo">+ Nuevo servicio</button>
+      </div>
+      <div class="crud-cuerpo">
+        <div class="crud-filtros">
+          <input type="search" data-rol="buscar" placeholder="Buscar..." aria-label="Buscar en servicios">
+        </div>
+        <p class="crud-estado" role="status" aria-live="polite"></p>
+
+        <form class="crud-form" hidden>
+          <h3></h3>
+          <label>Código *<input name="codigo" required maxlength="20"></label>
+          <label>Nombre *<input name="nombre" required maxlength="100"></label>
+          <label>Descripción<input name="descripcion" maxlength="250"></label>
+          <label>Precio (B/.) *<input name="precio" type="number" required min="0" step="0.01"></label>
+          <label>Se repite cada (km)<input name="intervaloKm" type="number" min="1"></label>
+          <label>Se repite cada (meses)<input name="intervaloMeses" type="number" min="1"></label>
+          <div class="crud-acciones">
+            <button type="submit" class="crud-boton">Guardar</button>
+            <button type="button" class="crud-boton secundario" data-accion="cancelar">Cancelar</button>
+          </div>
+        </form>
+
+        <div class="crud-tabla">
+          <table>
+            <thead><tr><th>Código</th><th>Nombre</th><th>Precio</th><th>Se repite</th><th>Acciones</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="seccion-repuestos" class="bloque-card crud">
+      <div class="cabecera-bloque"><h2>Repuestos</h2></div>
+      <div class="crud-cuerpo">
+        <p>El inventario de repuestos se gestiona en su propia página.</p>
+        <p><a class="crud-boton" href="inventario.html">Abrir inventario</a></p>
+      </div>
+    </section>
+
+    <footer class="pie-sitio">
+      <div class="pie-marca">
+        <div class="logo">
+          <div class="logo-circulo"><span>A</span><b>T</b></div>
+          <div class="logo-texto"><strong>AutoTaller</strong><small>PRO</small></div>
+        </div>
+        <p>Gestión inteligente para talleres que trabajan con precisión.</p>
+      </div>
+      <div class="pie-enlaces">
+        <b>Navegación</b>
+        <button onclick="location.href='clientes-vehiculos.html'">Clientes y vehículos</button>
+        <button onclick="location.href='catalogo.html'">Catálogo</button>
+        <button onclick="location.href='ordenes.html'">Órdenes de trabajo</button>
+        <button onclick="location.href='reportes-alertas.html'">Reportes y alertas</button>
+        <button onclick="location.href='equipo.html'">Nuestro equipo</button>
+      </div>
+      <div class="pie-enlaces">
+        <b>El equipo</b>
+        <button onclick="location.href='equipo.html#andrea-morales'">Andrea Morales</button>
+        <button onclick="location.href='equipo.html#javier-rios'">Javier Ríos</button>
+        <button onclick="location.href='equipo.html#laura-castillo'">Laura Castillo</button>
+        <button onclick="location.href='equipo.html#diego-mendez'">Diego Méndez</button>
+      </div>
+      <div class="pie-abajo">
+        <span>© 2026 AutoTaller Pro</span>
+        <span>Proyecto integrador DS IV + DS V – 2026</span>
+      </div>
+    </footer>
+  </main>
+
+  <script src="js/nucleo/configuracion.js"></script>
+  <script src="js/nucleo/sesion.js"></script>
+  <script src="js/nucleo/peticiones.js"></script>
+  <script src="js/nucleo/barra.js"></script>
+  <script src="js/alertas.js"></script>
+  <script src="js/servicios.js"></script>
+  <script>
+    dibujarBarra("catalogo");
+  </script>
+</body>
+</html>

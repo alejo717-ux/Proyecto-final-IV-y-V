@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoTaller Pro · Iniciar sesión</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="pagina-login">
+
+  <div class="contenedor-login">
+    <section class="lado-marca">
+      <div class="logo">
+        <div class="logo-circulo">
+          <span>A</span><b>T</b>
+        </div>
+        <div class="logo-texto">
+          <strong>AutoTaller</strong>
+          <small>PRO</small>
+        </div>
+      </div>
+
+      <div class="texto-marca">
+        <span class="etiqueta">Gestión inteligente de taller</span>
+        <h1>Control total.<br><em>Trabajo preciso.</em></h1>
+        <p>
+          Clientes, inventario y órdenes en un solo sistema
+          diseñado para mantener tu taller siempre en marcha.
+        </p>
+      </div>
+
+      <small class="pie-marca">OPERACIÓN · PRECISIÓN · CONFIANZA</small>
+    </section>
+
+    <section class="lado-formulario">
+      <form id="formulario-login" class="tarjeta-login" novalidate>
+        <span class="etiqueta">Acceso al sistema</span>
+        <h2>Bienvenido de vuelta</h2>
+        <p class="subtitulo">Ingresa tus credenciales para continuar.</p>
+
+        <div id="mensaje-login" class="mensaje" role="alert" aria-live="polite"></div>
+
+        <label class="campo" for="usuario">
+          <span>Usuario o correo</span>
+          <div class="caja-input">
+            <input
+              type="text"
+              id="usuario"
+              name="usuario"
+              placeholder="Ej. admin o admin@autotaller.local"
+              autocomplete="username"
+              maxlength="120"
+              required
+            >
+          </div>
+        </label>
+
+        <label class="campo" for="clave">
+          <span>Contraseña</span>
+          <div class="caja-input">
+            <input
+              type="password"
+              id="clave"
+              name="clave"
+              placeholder="••••••••"
+              autocomplete="current-password"
+              maxlength="100"
+              required
+            >
+          </div>
+        </label>
+
+        <button type="submit" class="boton-principal" id="boton-entrar">
+          Iniciar sesión
+        </button>
+      </form>
+
+      <p class="texto-seguro">Conexión segura y protegida</p>
+    </section>
+  </div>
+
+  <script src="js/nucleo/configuracion.js"></script>
+  <script src="js/nucleo/sesion.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>
