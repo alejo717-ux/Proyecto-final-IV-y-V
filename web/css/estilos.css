@@ -993,8 +993,9 @@ body {
   padding-right: 12px;
 }
 
+/* DESPUÉS */
 .cuerpo-colapsado .menu-lateral .etiqueta-menu,
-.cuerpo-colapsado .menu-lateral nav button span,
+.cuerpo-colapsado .menu-lateral nav button > span:not(.icono-menu),
 .cuerpo-colapsado .estado-taller {
   display: none;
 }
@@ -1360,4 +1361,93 @@ body {
   gap: 6px;
   font-size: 12px;
   color: var(--carbon);
+}
+
+/* Enlaces de nombres del equipo */
+.perfil-info h2 a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.perfil-info h2 a:hover {
+  color: var(--naranja);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.perfil-info h2 a:focus-visible {
+  outline: 2px solid var(--naranja);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ---------- Etiquetas de bitácora ---------- */
+.etiqueta-bitacora {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.etiqueta-bitacora.tono-exito       { background: #d6efd8; color: #1d6b2a; }
+.etiqueta-bitacora.tono-aviso       { background: #ffe0b8; color: #8a4600; }
+.etiqueta-bitacora.tono-peligro     { background: #f6d6d6; color: var(--cereza); }
+.etiqueta-bitacora.tono-informativo { background: #dbe7ee; color: var(--prusia); }
+.etiqueta-bitacora.tono-neutro      { background: var(--papel); color: var(--apagado); }
+
+.item-bitacora small { white-space: nowrap; }
+
+tos /* =========================================================
+   Pegar al FINAL de web/css/estilos.css (no es un archivo nuevo:
+   el plan tiene un solo CSS). Sin esto la página funciona igual,
+   solo se ve más plana.
+   ========================================================= */
+
+/* ---------- Órdenes (E4) ---------- */
+.chip-estado {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  background: var(--papel);
+}
+.chip-estado[data-estado="RECIBIDA"]      { background: #dbe7ee; color: var(--prusia); }
+.chip-estado[data-estado="EN_REPARACION"] { background: #ffe0b8; color: #8a4600; }
+.chip-estado[data-estado="LISTA"]         { background: #d6efd8; color: #1d6b2a; }
+.chip-estado[data-estado="ENTREGADA"]     { background: var(--prusia); color: #fff; }
+.chip-estado[data-estado="CANCELADA"]     { background: #f6d6d6; color: var(--cereza); }
+
+.orden-ancho,
+.orden-lineas { grid-column: 1 / -1; }
+.orden-lineas { margin: 0; padding: 10px 12px; border: 1px solid var(--linea); border-radius: 3px; }
+.orden-lineas legend { padding: 0 6px; font-weight: 600; font-size: 12px; }
+.crud textarea {
+  font-family: inherit;
+  font-size: 13px;
+  padding: 8px 10px;
+  border: 1px solid var(--linea);
+  border-radius: 3px;
+  resize: vertical;
+}
+
+.orden-detalle {
+  margin-bottom: 18px;
+  padding: 16px;
+  background: #fff;
+  border: 1px solid var(--linea);
+  border-left: 4px solid var(--naranja);
+}
+.orden-detalle h3 { display: flex; align-items: center; gap: 10px; margin: 0; }
+.orden-detalle dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 12px 0 14px; }
+.orden-detalle dt { font-size: 11px; font-weight: 600; color: var(--apagado); }
+.orden-detalle dd { margin: 0; }
+.orden-totales { margin: 10px 0; text-align: right; white-space: pre-wrap; }
+
+@media (max-width: 600px) {
+  .orden-detalle dl { grid-template-columns: 1fr; gap: 2px; }
+  .orden-detalle dd { margin-bottom: 8px; }
 }
