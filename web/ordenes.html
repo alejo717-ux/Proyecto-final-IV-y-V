@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoTaller Pro · Órdenes de trabajo</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <header class="barra-superior">
+    <div class="logo">
+      <div class="logo-circulo"><span>A</span><b>T</b></div>
+      <div class="logo-texto"><strong>AutoTaller</strong><small>PRO</small></div>
+    </div>
+
+    <button class="boton-colapsar" id="boton-colapsar" title="Colapsar menú">‹</button>
+
+    <div class="barra-derecha">
+      <div class="envoltorio-campana">
+        <button class="boton-campana" id="boton-campana" title="Notificaciones">
+          🔔
+          <span class="badge-campana" id="badge-campana">0</span>
+        </button>
+        <div class="panel-campana" id="panel-campana">
+          <div class="cabecera-campana">
+            <span class="etiqueta">CENTRO DE AVISOS</span>
+            <h3>ALERTAS ACTIVAS <span class="badge-pendientes" id="badge-pendientes">0 pendientes</span></h3>
+          </div>
+          <div id="items-campana"></div>
+          <div class="pie-campana">
+            <a href="reportes-alertas.html">Ver centro de alertas ›</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="bloque-usuario">
+        <span class="iniciales" id="iniciales-usuario">AD</span>
+        <div>
+          <b id="nombre-usuario">Usuario</b>
+          <small id="rol-usuario">rol</small>
+        </div>
+      </div>
+
+      <button class="boton-salir" id="boton-cerrar-sesion">
+        ⎋ Cerrar sesión
+      </button>
+    </div>
+  </header>
+
+  <aside class="menu-lateral" id="menu-lateral">
+    <span class="etiqueta-menu">MENÚ PRINCIPAL</span>
+    <nav>
+      <button data-pagina="clientes" onclick="location.href='clientes-vehiculos.html'">
+        <span class="icono-menu">👥</span><span>Clientes y vehículos</span>
+      </button>
+      <button data-pagina="catalogo" onclick="location.href='catalogo.html'">
+        <span class="icono-menu">📦</span><span>Catálogo</span>
+      </button>
+      <button data-pagina="ordenes" onclick="location.href='ordenes.html'">
+        <span class="icono-menu">📋</span><span>Órdenes de trabajo</span>
+      </button>
+      <button data-pagina="reportes" onclick="location.href='reportes-alertas.html'">
+        <span class="icono-menu">📊</span><span>Reportes y alertas</span>
+      </button>
+      <button data-pagina="equipo" onclick="location.href='equipo.html'">
+        <span class="icono-menu">👤</span><span>Nuestro equipo</span>
+      </button>
+    </nav>
+  </aside>
+
+  <main class="contenido">
+    <div class="encabezado-pagina">
+      <span class="etiqueta">Taller</span>
+      <h1>Órdenes de trabajo</h1>
+      <p>Recibe el vehículo, anota el trabajo y llévalo hasta la entrega.</p>
+    </div>
+
+    <section id="seccion-ordenes" class="bloque-card crud">
+      <div class="cabecera-bloque">
+        <h2>Órdenes</h2>
+        <button type="button" class="crud-boton" data-accion="nueva" hidden>+ Nueva orden</button>
+      </div>
+      <div class="crud-cuerpo">
+        <div class="crud-filtros">
+          <input type="search" data-rol="buscar" placeholder="Buscar por placa o cliente..." aria-label="Buscar órdenes">
+          <select data-rol="filtro-estado" aria-label="Filtrar por estado">
+            <option value="">Todas las activas</option>
+            <option value="RECIBIDA">Recibidas</option>
+            <option value="EN_REPARACION">En reparación</option>
+            <option value="LISTA">Listas</option>
+            <option value="ENTREGADA">Entregadas</option>
+            <option value="CANCELADA">Canceladas</option>
+          </select>
+        </div>
+        <p class="crud-estado" role="status" aria-live="polite"></p>
+
+        <form class="crud-form" novalidate hidden>
+          <h3></h3>
+          <label>Vehículo *<select name="vehiculoId" required></select></label>
+          <label>Km de ingreso *<input name="kmIngreso" type="number" inputmode="numeric" required min="0" step="1"></label>
+          <label>Mecánico (id de usuario)<input name="mecanicoId" type="number" inputmode="numeric" min="1" step="1" placeholder="Sin asignar"></label>
+          <label class="orden-ancho">Problema reportado *
+            <textarea name="problema" required maxlength="500" rows="3" placeholder="Ej. Ruido al frenar en la rueda delantera derecha."></textarea>
+          </label>
+
+          <fieldset class="orden-lineas">
+            <legend>Trabajos y repuestos</legend>
+            <div class="crud-filtros">
+              <select data-rol="tipo-linea" aria-label="Tipo de línea">
+                <option value="servicio">Servicio</option>
+                <option value="repuesto">Repuesto</option>
+              </select>
+              <select data-rol="item-linea" aria-label="Servicio o repuesto"></select>
+              <input data-rol="cantidad-linea" type="number" inputmode="numeric" min="1" step="1" value="1" aria-label="Cantidad" style="width:80px">
+              <button type="button" class="crud-boton secundario" data-accion="agregar-linea">Agregar línea</button>
+            </div>
+            <div class="crud-tabla">
+              <table>
+                <thead><tr><th>Tipo</th><th>Descripción</th><th>Cant.</th><th>Precio</th><th>Importe</th><th></th></tr></thead>
+                <tbody data-rol="lineas-form"></tbody>
+              </table>
+            </div>
+            <p data-rol="subtotal-form" class="orden-totales"></p>
+          </fieldset>
+
+          <div class="crud-acciones">
+            <button type="submit" class="crud-boton">Guardar orden</button>
+            <button type="button" class="crud-boton secundario" data-accion="cancelar">Cancelar</button>
+          </div>
+        </form>
+
+        <div class="orden-detalle" data-rol="detalle" hidden></div>
+
+        <div class="crud-tabla">
+          <table>
+            <thead><tr><th>Orden</th><th>Placa</th><th>Cliente</th><th>Estado</th><th>Ingreso</th><th>Total</th><th>Acciones</th></tr></thead>
+            <tbody data-rol="lista"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <footer class="pie-sitio">
+      <div class="pie-marca">
+        <div class="logo">
+          <div class="logo-circulo"><span>A</span><b>T</b></div>
+          <div class="logo-texto"><strong>AutoTaller</strong><small>PRO</small></div>
+        </div>
+        <p>Gestión inteligente para talleres que trabajan con precisión.</p>
+      </div>
+      <div class="pie-enlaces">
+        <b>Navegación</b>
+        <button onclick="location.href='clientes-vehiculos.html'">Clientes y vehículos</button>
+        <button onclick="location.href='catalogo.html'">Catálogo</button>
+        <button onclick="location.href='ordenes.html'">Órdenes de trabajo</button>
+        <button onclick="location.href='reportes-alertas.html'">Reportes y alertas</button>
+        <button onclick="location.href='equipo.html'">Nuestro equipo</button>
+      </div>
+      <div class="pie-enlaces">
+        <b>El equipo</b>
+        <button onclick="location.href='equipo.html#andrea-morales'">Andrea Morales</button>
+        <button onclick="location.href='equipo.html#javier-rios'">Javier Ríos</button>
+        <button onclick="location.href='equipo.html#laura-castillo'">Laura Castillo</button>
+        <button onclick="location.href='equipo.html#diego-mendez'">Diego Méndez</button>
+      </div>
+      <div class="pie-abajo">
+        <span>© 2026 AutoTaller Pro</span>
+        <span>Proyecto integrador DS IV + DS V – 2026</span>
+      </div>
+    </footer>
+  </main>
+
+  <script src="js/nucleo/configuracion.js"></script>
+  <script src="js/nucleo/sesion.js"></script>
+  <script src="js/nucleo/peticiones.js"></script>
+  <script src="js/nucleo/barra.js"></script>
+  <script src="js/alertas.js"></script>
+  <script src="js/ordenes.js"></script>
+  <script>
+    dibujarBarra("ordenes");
+  </script>
+</body>
+</html>

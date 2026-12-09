@@ -89,17 +89,21 @@ function removerAlertaVisual(id) {
       elemento.remove();
     });
 
-  const restantes = document.querySelectorAll("#lista-alertas .item-alerta").length;
-  actualizarContadores(restantes);
+  const idsRestantes = new Set();
+  document
+    .querySelectorAll(".item-alerta[data-id], .item-campana[data-id]")
+    .forEach(function (elemento) {
+      idsRestantes.add(elemento.dataset.id);
+    });
+  actualizarContadores(idsRestantes.size);
 
   const listaPagina = document.getElementById("lista-alertas");
-  if (listaPagina && restantes === 0) {
+  if (listaPagina && listaPagina.querySelectorAll(".item-alerta").length === 0) {
     listaPagina.innerHTML = "<p style='padding:18px;color:#777;font-size:13px;'>No hay alertas pendientes.</p>";
   }
 
   const itemsCampana = document.getElementById("items-campana");
-  const restantesCampana = document.querySelectorAll("#items-campana .item-campana").length;
-  if (itemsCampana && restantesCampana === 0) {
+  if (itemsCampana && itemsCampana.querySelectorAll(".item-campana").length === 0) {
     itemsCampana.innerHTML = "<p style='padding:14px;font-size:12px;color:#777;'>No hay alertas pendientes.</p>";
   }
 }

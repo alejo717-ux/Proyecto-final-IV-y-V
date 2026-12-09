@@ -63,6 +63,6 @@ app.MapearEndpointsVehiculos();
 app.MapearEndpointsServicios();
 app.MapearEndpointsRepuestos();
 app.MapearEndpointsAlertas();
-// app.MapearEndpointsOrdenes();
+app.MapearEndpointsOrdenes();
 
 app.Run();
