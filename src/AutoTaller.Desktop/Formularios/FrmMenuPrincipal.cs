@@ -20,6 +20,7 @@ public partial class FrmMenuPrincipal : Form
         InitializeComponent();
         CrearMenuRecepcion();
         CrearMenuInventario();
+        CrearMenuOrdenes();
         CrearIndicadorAlertas();
         temporizadorAlertas = new System.Windows.Forms.Timer
         {
@@ -138,6 +139,18 @@ public partial class FrmMenuPrincipal : Form
             formulario.ShowDialog(this);
     }
 
+    // Menú de E4: órdenes de trabajo
+    private readonly ToolStripMenuItem mnuOrdenes = new("Órdenes");
+
+    private void CrearMenuOrdenes()
+    {
+        mnuOrdenes.Font = mnuReportes.Font;
+        mnuOrdenes.ForeColor = mnuReportes.ForeColor;
+        menuPrincipal.Items.Insert(Math.Min(2, menuPrincipal.Items.Count), mnuOrdenes);
+
+        mnuOrdenes.Click += (_, _) => Abrir(new FrmOrdenes());
+    }
+
     private void FrmMenuPrincipal_Load(object? sender, EventArgs e)
     {
         AplicarPermisosPorRol();
@@ -176,6 +189,7 @@ public partial class FrmMenuPrincipal : Form
         mnuClientes.Visible = SesionUsuario.TienePermiso("clientes.ver");
         mnuVehiculos.Visible = SesionUsuario.TienePermiso("vehiculos.ver");
         mnuServicios.Visible = SesionUsuario.TienePermiso("servicios.ver");
+        mnuOrdenes.Visible = SesionUsuario.TienePermiso("ordenes.ver");
         bool verRepuestos = SesionUsuario.TienePermiso("repuestos.ver");
         bool verAlertas = SesionUsuario.TienePermiso("alertas.ver");
         mnuRepuestos.Visible = verRepuestos;
