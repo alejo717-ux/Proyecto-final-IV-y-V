@@ -23,18 +23,18 @@ public static class RegistroServicios
         servicios.AgregarJwtTaller(configuracion);
         servicios.AgregarPoliticasTaller();
 
-        // Datos (E1)
+        
         servicios.AddScoped<UsuarioBD>();
         servicios.AddScoped<BitacoraBD>();
 
-        // Negocio (E1)
+        
         servicios.AddSingleton<GeneradorJwt>();
         servicios.AddScoped<IAuthServicio, AuthServicio>();
         servicios.AddScoped<IReporte, ReporteAuditoria>();
 
-        // Filtros API (E1)
         servicios.AddScoped<FiltroBitacora>();
 
+        
         // Líneas comentadas para evitar choques en Git con E2, E3 y E4:
         // Datos (E2, E3, E4)
         servicios.AddScoped<ClienteBD>();
@@ -51,6 +51,8 @@ public static class RegistroServicios
         servicios.AddScoped<IReglaAlerta, ReglaStockBajo>();
         servicios.AddScoped<IReporte, ReporteClientes>();
         servicios.AddScoped<IReporte, ReporteInventario>();
+        servicios.AddScoped<IReporte, ReporteOrdenes>();
+        servicios.AddScoped<IReporte, ReporteIngresos>();
         // servicios.AddScoped<IReporte, ReporteOrdenes>();
         // servicios.AddScoped<IReporte, ReporteIngresos>();
 
