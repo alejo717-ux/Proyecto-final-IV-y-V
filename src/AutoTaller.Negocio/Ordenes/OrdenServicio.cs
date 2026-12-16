@@ -1,3 +1,4 @@
+using System.Globalization;
 using AutoTaller.Datos.Clientes;
 using AutoTaller.Datos.Inventario;
 using AutoTaller.Datos.Ordenes;
@@ -20,16 +21,16 @@ public class OrdenServicio
     // Desde → a dónde se puede ir. CANCELADA solo se alcanza por DELETE.
     private static readonly Dictionary<EstadoOrden, HashSet<EstadoOrden>> Transiciones = new()
     {
-        [EstadoOrden.RECIBIDA]      = new() { EstadoOrden.EN_REPARACION, EstadoOrden.CANCELADA },
+        [EstadoOrden.RECIBIDA] = new() { EstadoOrden.EN_REPARACION, EstadoOrden.CANCELADA },
         [EstadoOrden.EN_REPARACION] = new() { EstadoOrden.LISTA, EstadoOrden.CANCELADA },
-        [EstadoOrden.LISTA]         = new() { EstadoOrden.ENTREGADA },
-        [EstadoOrden.ENTREGADA]     = new(),
-        [EstadoOrden.CANCELADA]     = new()
+        [EstadoOrden.LISTA] = new() { EstadoOrden.ENTREGADA },
+        [EstadoOrden.ENTREGADA] = new(),
+        [EstadoOrden.CANCELADA] = new()
     };
 
     private const string RolMecanico = "MECANICO";
     private const int LargoProblema = 500;
-    private const int LargoDescripcion = 200;
+    private const int LargoDescripcion = 150;
 
     private readonly OrdenBD _ordenBD;
     private readonly VehiculoBD _vehiculoBD;
@@ -39,19 +40,33 @@ public class OrdenServicio
     private readonly int _mesesMantenimiento;
     private readonly int _kmMantenimiento;
 
-    public OrdenServicio(OrdenBD ordenBD, VehiculoBD vehiculoBD, ServicioTallerBD servicioBD,
-                         RepuestoBD repuestoBD, IConfiguration configuracion)
+    public OrdenServicio(
+        OrdenBD ordenBD,
+        VehiculoBD vehiculoBD,
+        ServicioTallerBD servicioBD,
+        RepuestoBD repuestoBD,
+        IConfiguration configuracion)
     {
         _ordenBD = ordenBD;
         _vehiculoBD = vehiculoBD;
         _servicioBD = servicioBD;
         _repuestoBD = repuestoBD;
 
-        // appsettings: "Impuestos": { "Itbms": 0.07 } y "Mantenimiento": { "Meses": 6, "Km": 5000 }
-        _tasaItbms = configuracion.GetValue<decimal?>("Impuestos:Itbms") ?? 0.07m;
-        if (_tasaItbms > 1) _tasaItbms /= 100;            // por si lo guardaron como 7
-        _mesesMantenimiento = configuracion.GetValue<int?>("Mantenimiento:Meses") ?? 6;
-        _kmMantenimiento = configuracion.GetValue<int?>("Mantenimiento:Km") ?? 5000;
+        // Lee "Impuestos:ItbmsPorcentaje" de appsettings.json (con respaldo a "Impuestos:Itbms")
+        string? rawItbms = configuracion["Impuestos:ItbmsPorcentaje"] ?? configuracion["Impuestos:Itbms"];
+        _tasaItbms = decimal.TryParse(rawItbms, NumberStyles.Any, CultureInfo.InvariantCulture, out decimal itbms) && itbms >= 0
+            ? itbms
+            : 0.07m;
+        if (_tasaItbms > 1m)
+            _tasaItbms /= 100m; // por si lo guardaron como 7 en lugar de 0.07
+
+        _mesesMantenimiento = int.TryParse(configuracion["Mantenimiento:Meses"], out int meses) && meses > 0
+            ? meses
+            : 6;
+
+        _kmMantenimiento = int.TryParse(configuracion["Mantenimiento:Km"], out int km) && km > 0
+            ? km
+            : 5000;
     }
 
     // ---------------------------------------------------------------- consultas
@@ -127,7 +142,7 @@ public class OrdenServicio
         ValidarEncabezado(datos);
         actual.KmIngreso = datos.KmIngreso;
         actual.Problema = datos.Problema.Trim();
-        if (!EsMecanico(rol))                      // el mecánico no se reasigna órdenes
+        if (!EsMecanico(rol)) // el mecánico no se reasigna órdenes
             actual.MecanicoId = datos.MecanicoId is > 0 ? datos.MecanicoId : null;
         actual.Lineas = await ArmarLineas(datos.Lineas, actual.Lineas);
 
@@ -150,8 +165,12 @@ public class OrdenServicio
 
         if (nuevo == EstadoOrden.ENTREGADA)
         {
-            var motivo = await _ordenBD.Entregar(id, actual.VehiculoId, actual.KmIngreso,
-                                                 _mesesMantenimiento, _kmMantenimiento);
+            var motivo = await _ordenBD.Entregar(
+                id,
+                actual.VehiculoId,
+                actual.KmIngreso,
+                _mesesMantenimiento,
+                _kmMantenimiento);
             if (motivo is not null) throw new ConflictoException(motivo);
         }
         else if (!await _ordenBD.CambiarEstado(id, actual.Estado, nuevo))
@@ -187,7 +206,7 @@ public class OrdenServicio
     private static void ComprobarDueno(OrdenTrabajo orden, int? usuarioId, string? rol)
     {
         if (EsMecanico(rol) && (usuarioId is null || orden.MecanicoId != usuarioId))
-            throw new AccesoDenegadoException("Solo puedes modificar las órdenes que tienes asignadas.");
+            throw new NoAutorizadoException("Solo puedes modificar las órdenes que tienes asignadas.", 403);
     }
 
     private static void ValidarEncabezado(OrdenTrabajo datos)
