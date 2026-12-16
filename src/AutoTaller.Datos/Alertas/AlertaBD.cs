@@ -15,8 +15,14 @@ public sealed class AlertaBD : ConexionBD
     {
     }
 
+    // Horas que se respeta una alerta ya leída antes de volver a avisar
+    // del mismo problema si sigue sin resolverse (p. ej. el stock sigue bajo).
+    private const int HorasSilencioTrasLeida = 24;
+
     /// <summary>
-    /// Guarda la alerta si no hay otra pendiente (sin leer) con la misma clave.
+    /// Guarda la alerta si no hay otra pendiente (sin leer) con la misma clave,
+    /// ni una ya leída en las últimas 24 h (si no, al marcarla como leída el motor
+    /// la volvería a crear en la siguiente consulta porque el problema sigue ahí).
     /// La columna generada clave_pendiente es UNIQUE: si ya existe, MySQL lanza
     /// el error 1062 y aquí se ignora. Devuelve true si la alerta era nueva.
     /// </summary>
@@ -26,17 +32,24 @@ public sealed class AlertaBD : ConexionBD
 
         const string sql = @"
             INSERT INTO alertas (tipo, mensaje, clave_unica)
-            VALUES (@tipo, @mensaje, @clave);";
+            SELECT @tipo, @mensaje, @clave
+            FROM DUAL
+            WHERE NOT EXISTS (
+                SELECT 1
+                FROM alertas
+                WHERE clave_unica = @clave
+                  AND (leida = 0 OR creado_en >= DATE_SUB(NOW(), INTERVAL @horas HOUR))
+            );";
 
         await using var cmd = new MySqlCommand(sql, conexion);
         cmd.Parameters.AddWithValue("@tipo", alerta.Tipo);
         cmd.Parameters.AddWithValue("@mensaje", alerta.Mensaje);
         cmd.Parameters.AddWithValue("@clave", alerta.Clave);
+        cmd.Parameters.AddWithValue("@horas", HorasSilencioTrasLeida);
 
         try
         {
-            await cmd.ExecuteNonQueryAsync();
-            return true;
+            return await cmd.ExecuteNonQueryAsync() > 0;
         }
         catch (MySqlException ex) when (ex.Number == ErrorDuplicado)
         {
