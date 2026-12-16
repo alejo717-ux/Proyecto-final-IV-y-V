@@ -18,6 +18,8 @@ public partial class FrmMenuPrincipal : Form
     public FrmMenuPrincipal()
     {
         InitializeComponent();
+        CrearMenuRecepcion();
+        CrearMenuOrdenes();
         temporizadorAlertas = new System.Windows.Forms.Timer
         {
             Interval = 60000
@@ -30,6 +32,42 @@ public partial class FrmMenuPrincipal : Form
         mnuReportes.Click += mnuReportes_Click;
         mnuCerrarSesion.Click += mnuCerrarSesion_Click;
         mnuSalir.Click += mnuSalir_Click;
+    }
+
+    // Menú de E2: clientes, vehículos y servicios
+    private readonly ToolStripMenuItem mnuRecepcion = new("Recepción");
+    private readonly ToolStripMenuItem mnuClientes = new("Clientes");
+    private readonly ToolStripMenuItem mnuVehiculos = new("Vehículos");
+    private readonly ToolStripMenuItem mnuServicios = new("Servicios");
+
+    private void CrearMenuRecepcion()
+    {
+        mnuRecepcion.Font = mnuReportes.Font;
+        mnuRecepcion.ForeColor = mnuReportes.ForeColor;
+        mnuRecepcion.DropDownItems.AddRange(new ToolStripItem[] { mnuClientes, mnuVehiculos, mnuServicios });
+        menuPrincipal.Items.Insert(1, mnuRecepcion);
+
+        mnuClientes.Click += (_, _) => Abrir(new FrmClientes());
+        mnuVehiculos.Click += (_, _) => Abrir(new FrmVehiculos());
+        mnuServicios.Click += (_, _) => Abrir(new FrmServicios());
+    }
+
+    private void Abrir(Form formulario)
+    {
+        using (formulario)
+            formulario.ShowDialog(this);
+    }
+
+    // Menú de E4: órdenes de trabajo
+    private readonly ToolStripMenuItem mnuOrdenes = new("Órdenes");
+
+    private void CrearMenuOrdenes()
+    {
+        mnuOrdenes.Font = mnuReportes.Font;
+        mnuOrdenes.ForeColor = mnuReportes.ForeColor;
+        menuPrincipal.Items.Insert(Math.Min(2, menuPrincipal.Items.Count), mnuOrdenes);
+
+        mnuOrdenes.Click += (_, _) => Abrir(new FrmOrdenes());
     }
 
     private void FrmMenuPrincipal_Load(object? sender, EventArgs e)
@@ -63,6 +101,10 @@ public partial class FrmMenuPrincipal : Form
         }
 
         var usuario = SesionUsuario.Actual;
+        mnuClientes.Visible = SesionUsuario.TienePermiso("clientes.ver");
+        mnuVehiculos.Visible = SesionUsuario.TienePermiso("vehiculos.ver");
+        mnuServicios.Visible = SesionUsuario.TienePermiso("servicios.ver");
+        mnuOrdenes.Visible = SesionUsuario.TienePermiso("ordenes.ver");
         tslUsuario.Text = $"Usuario: {usuario.NombreCompleto} ({usuario.UsuarioLogin}) | Rol: {usuario.RolCodigo}";
         mnuBitacora.Visible = SesionUsuario.TienePermiso("bitacora.ver");
         mnuReportes.Visible = PermisosReportes.Any(SesionUsuario.TienePermiso);
