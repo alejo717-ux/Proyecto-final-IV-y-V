@@ -15,8 +15,13 @@ appsettings.*.Local.json
 *.pfx
 *.key
 
-# Web / Node / Logs / Respaldos
+# Scripts SQL locales
+sql/*.local.sql
+*.local.sql
+
+# Web / Node / Editor / Logs / Respaldos
 node_modules/
+.vscode/
 .logs/
 *.tar.gz
 *.zip

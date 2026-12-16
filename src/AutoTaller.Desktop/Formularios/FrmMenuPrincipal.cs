@@ -22,17 +22,29 @@ public partial class FrmMenuPrincipal : Form
         CrearMenuInventario();
         CrearMenuOrdenes();
         CrearIndicadorAlertas();
+
         temporizadorAlertas = new System.Windows.Forms.Timer
         {
             Interval = 60000
         };
         temporizadorAlertas.Tick += temporizadorAlertas_Tick;
 
+        Load -= FrmMenuPrincipal_Load;
         Load += FrmMenuPrincipal_Load;
+
+        FormClosed -= FrmMenuPrincipal_FormClosed;
         FormClosed += FrmMenuPrincipal_FormClosed;
+
+        mnuBitacora.Click -= mnuBitacora_Click;
         mnuBitacora.Click += mnuBitacora_Click;
+
+        mnuReportes.Click -= mnuReportes_Click;
         mnuReportes.Click += mnuReportes_Click;
+
+        mnuCerrarSesion.Click -= mnuCerrarSesion_Click;
         mnuCerrarSesion.Click += mnuCerrarSesion_Click;
+
+        mnuSalir.Click -= mnuSalir_Click;
         mnuSalir.Click += mnuSalir_Click;
     }
 
@@ -204,9 +216,13 @@ public partial class FrmMenuPrincipal : Form
 
     private void mnuBitacora_Click(object? sender, EventArgs e)
     {
-        Validador.MostrarInfo(
-            "La consulta detallada de auditoría está disponible en la sección Bitácora de reportes-alertas.html.",
-            "Bitácora");
+        if (!SesionUsuario.TienePermiso("bitacora.ver"))
+        {
+            Validador.MostrarError("Tu rol actual no tiene permiso para ver la bitácora.", "Acceso denegado");
+            return;
+        }
+
+        Abrir(new FrmBitacora());
     }
 
     private void mnuReportes_Click(object? sender, EventArgs e)
