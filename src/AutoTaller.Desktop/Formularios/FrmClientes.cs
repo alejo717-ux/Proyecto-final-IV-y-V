@@ -3,36 +3,23 @@ using AutoTaller.Entidades.Clientes;
 
 namespace AutoTaller.Desktop.Formularios;
 
-// CRUD de clientes contra la API. Los controles se crean por código (sin Designer).
-public sealed class FrmClientes : Form
+// CRUD de clientes contra la API. 
+public sealed partial class FrmClientes : Form
 {
     private readonly ConsumidorApi api = new();
 
-    private readonly TextBox txtBuscar = new() { Width = 260 };
-    private readonly Button btnBuscar = new() { Text = "Buscar", AutoSize = true };
-    private readonly DataGridView dgv = new();
-    private readonly ComboBox cmbTipo = new() { DropDownStyle = ComboBoxStyle.DropDownList };
-    private readonly TextBox txtDocumento = new() { MaxLength = 25 };
-    private readonly TextBox txtNombre = new() { MaxLength = 80 };
-    private readonly TextBox txtApellido = new() { MaxLength = 80 };
-    private readonly TextBox txtTelefono = new() { MaxLength = 20 };
-    private readonly TextBox txtCorreo = new() { MaxLength = 120 };
-    private readonly TextBox txtDireccion = new() { MaxLength = 200 };
-    private readonly Button btnNuevo = new() { Text = "Nuevo", AutoSize = true };
-    private readonly Button btnGuardar = new() { Text = "Guardar", AutoSize = true };
-    private readonly Button btnDesactivar = new() { Text = "Desactivar", AutoSize = true };
+    private ValidacionFormulario validacion = null!; // se crea en ConfigurarValidacion()
 
     private int idActual; // 0 = registro nuevo
 
+    // Un RUC identifica a una empresa: su nombre admite números y signos que el de una persona no
+    private bool EsEmpresa => (cmbTipo.SelectedItem as string) == "RUC";
+
     public FrmClientes()
     {
-        Text = "AutoTaller Pro - Clientes";
-        ClientSize = new Size(1000, 540);
-        StartPosition = FormStartPosition.CenterParent;
-        cmbTipo.Items.AddRange(new object[] { "CEDULA", "RUC", "PASAPORTE" });
-
-        ConfigurarTabla();
-        ArmarPantalla();
+        InitializeComponent();
+        dgv.AutoGenerateColumns = false; // las columnas se definen en el diseñador
+        ConfigurarValidacion();
 
         Load += async (_, _) => { Limpiar(); await Cargar(); };
         btnBuscar.Click += async (_, _) => await Cargar();
@@ -48,65 +35,22 @@ public sealed class FrmClientes : Form
         btnDesactivar.Click += async (_, _) => await Desactivar();
     }
 
-    private void ConfigurarTabla()
+    // Filtros de teclado e íconos de error. Las reglas completas se revisan al guardar (ReglasCampos).
+    private void ConfigurarValidacion()
     {
-        dgv.Dock = DockStyle.Fill;
-        dgv.ReadOnly = true;
-        dgv.AllowUserToAddRows = false;
-        dgv.AllowUserToDeleteRows = false;
-        dgv.RowHeadersVisible = false;
-        dgv.MultiSelect = false;
-        dgv.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-        dgv.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-        dgv.AutoGenerateColumns = false;
-        Columna("NumeroDocumento", "Documento");
-        Columna("Nombre", "Nombre");
-        Columna("Apellido", "Apellido");
-        Columna("Telefono", "Teléfono");
-        Columna("Correo", "Correo");
-    }
+        validacion = new ValidacionFormulario(this);
+        validacion.LimpiarAlEditar(cmbTipo, txtDocumento, txtNombre, txtApellido, txtTelefono, txtCorreo, txtDireccion);
 
-    private void Columna(string propiedad, string titulo) =>
-        dgv.Columns.Add(new DataGridViewTextBoxColumn { DataPropertyName = propiedad, HeaderText = titulo });
-
-    private void ArmarPantalla()
-    {
-        var barra = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 40, Padding = new Padding(6) };
-        barra.Controls.AddRange(new Control[] { txtBuscar, btnBuscar });
-
-        var ficha = new FlowLayoutPanel
+        txtDocumento.KeyPress += (_, e) => FiltrosTeclado.Documento(e);
+        txtNombre.KeyPress += (_, e) =>
         {
-            Dock = DockStyle.Right,
-            Width = 310,
-            Padding = new Padding(10),
-            FlowDirection = FlowDirection.TopDown,
-            WrapContents = false,
-            AutoScroll = true
+            if (EsEmpresa) FiltrosTeclado.NombreEmpresa(e);
+            else FiltrosTeclado.NombrePersona(e);
         };
-
-        Campo(ficha, "Tipo de documento *", cmbTipo);
-        Campo(ficha, "Número de documento *", txtDocumento);
-        Campo(ficha, "Nombre *", txtNombre);
-        Campo(ficha, "Apellido", txtApellido);
-        Campo(ficha, "Teléfono *", txtTelefono);
-        Campo(ficha, "Correo", txtCorreo);
-        Campo(ficha, "Dirección", txtDireccion);
-
-        var botones = new FlowLayoutPanel { AutoSize = true, Margin = new Padding(0, 8, 0, 0) };
-        botones.Controls.AddRange(new Control[] { btnNuevo, btnGuardar, btnDesactivar });
-        ficha.Controls.Add(botones);
-
-        // El control Fill se agrega primero para que no quede tapado
-        Controls.Add(dgv);
-        Controls.Add(ficha);
-        Controls.Add(barra);
-    }
-
-    private static void Campo(Control panel, string etiqueta, Control control)
-    {
-        control.Width = 270;
-        panel.Controls.Add(new Label { Text = etiqueta, AutoSize = true });
-        panel.Controls.Add(control);
+        txtApellido.KeyPress += (_, e) => FiltrosTeclado.NombrePersona(e);
+        txtTelefono.KeyPress += (_, e) => FiltrosTeclado.Telefono(e);
+        txtCorreo.KeyPress += (_, e) => FiltrosTeclado.Correo(e);
+        txtDireccion.KeyPress += (_, e) => FiltrosTeclado.TextoLibre(e);
     }
 
     private async Task Cargar()
@@ -138,6 +82,7 @@ public sealed class FrmClientes : Form
     private void Limpiar()
     {
         idActual = 0;
+        validacion.Reiniciar();
         cmbTipo.SelectedIndex = 0;
         foreach (var caja in new[] { txtDocumento, txtNombre, txtApellido, txtTelefono, txtCorreo, txtDireccion })
             caja.Clear();
@@ -156,22 +101,30 @@ public sealed class FrmClientes : Form
 
     private async Task Guardar()
     {
-        if (!Validador.EsTextoRequerido(txtDocumento.Text, "Número de documento", out string mensaje)
-            || !Validador.EsTextoRequerido(txtNombre.Text, "Nombre", out mensaje)
-            || !Validador.EsTextoRequerido(txtTelefono.Text, "Teléfono", out mensaje))
+        string tipo = cmbTipo.SelectedItem?.ToString() ?? string.Empty;
+
+        validacion.Reiniciar();
+        validacion.Revisar(txtDocumento, ReglasCampos.Documento(tipo, txtDocumento.Text));
+        validacion.Revisar(txtNombre, ReglasCampos.Nombre(txtNombre.Text, EsEmpresa));
+        validacion.Revisar(txtApellido, ReglasCampos.Apellido(txtApellido.Text));
+        validacion.Revisar(txtTelefono, ReglasCampos.Telefono(txtTelefono.Text));
+        validacion.Revisar(txtCorreo, ReglasCampos.Correo(txtCorreo.Text));
+        validacion.Revisar(txtDireccion, ReglasCampos.Direccion(txtDireccion.Text));
+
+        if (!validacion.EsValido)
         {
-            Validador.MostrarError(mensaje);
+            validacion.MostrarErrores();
             return;
         }
 
         var cliente = new Cliente
         {
             Id = idActual,
-            TipoDocumento = cmbTipo.SelectedItem?.ToString() ?? "CEDULA",
-            NumeroDocumento = txtDocumento.Text.Trim(),
-            Nombre = txtNombre.Text.Trim(),
+            TipoDocumento = tipo,
+            NumeroDocumento = ReglasCampos.Limpiar(txtDocumento.Text).ToUpperInvariant(),
+            Nombre = ReglasCampos.Limpiar(txtNombre.Text),
             Apellido = TextoONulo(txtApellido),
-            Telefono = txtTelefono.Text.Trim(),
+            Telefono = ReglasCampos.Limpiar(txtTelefono.Text),
             Correo = TextoONulo(txtCorreo),
             Direccion = TextoONulo(txtDireccion)
         };
@@ -231,6 +184,9 @@ public sealed class FrmClientes : Form
         }
     }
 
-    private static string? TextoONulo(TextBox caja) =>
-        string.IsNullOrWhiteSpace(caja.Text) ? null : caja.Text.Trim();
+    private static string? TextoONulo(TextBox caja)
+    {
+        string texto = ReglasCampos.Limpiar(caja.Text);
+        return texto.Length == 0 ? null : texto;
+    }
 }

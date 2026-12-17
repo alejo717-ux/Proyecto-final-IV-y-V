@@ -3,41 +3,26 @@ using AutoTaller.Entidades.Clientes;
 
 namespace AutoTaller.Desktop.Formularios;
 
-// CRUD de vehículos. Las filas amarillas tienen mantenimiento próximo. Los controles se crean por código (sin Designer).
-public sealed class FrmVehiculos : Form
+// CRUD de vehículos. Las filas amarillas tienen mantenimiento próximo. 
+public sealed partial class FrmVehiculos : Form
 {
     private readonly ConsumidorApi api = new();
 
-    private readonly TextBox txtBuscar = new() { Width = 260 };
-    private readonly Button btnBuscar = new() { Text = "Buscar", AutoSize = true };
-    private readonly DataGridView dgv = new();
-    private readonly CheckBox chkProximos = new() { Text = "Solo mantenimiento próximo", AutoSize = true };
-    private readonly ComboBox cmbCliente = new() { DropDownStyle = ComboBoxStyle.DropDownList };
-    private readonly TextBox txtPlaca = new() { MaxLength = 10 };
-    private readonly TextBox txtMarca = new() { MaxLength = 40 };
-    private readonly TextBox txtModelo = new() { MaxLength = 40 };
-    private readonly TextBox txtColor = new() { MaxLength = 30 };
-    private readonly NumericUpDown numAnio = new() { Minimum = 1950, Maximum = DateTime.Today.Year + 1 };
-    private readonly NumericUpDown numKm = new() { Maximum = 9999999 };
-    private readonly NumericUpDown numProxKm = new() { Maximum = 9999999 };
-    private readonly DateTimePicker dtpProx = new() { ShowCheckBox = true, Format = DateTimePickerFormat.Short };
-
     private readonly HashSet<int> idsProximos = new();
     private sealed record OpcionCliente(int Id, string Nombre);
-    private readonly Button btnNuevo = new() { Text = "Nuevo", AutoSize = true };
-    private readonly Button btnGuardar = new() { Text = "Guardar", AutoSize = true };
-    private readonly Button btnDesactivar = new() { Text = "Desactivar", AutoSize = true };
+
+    private ValidacionFormulario validacion = null!; // se crea en ConfigurarValidacion()
 
     private int idActual; // 0 = registro nuevo
+    private int kmRegistrado; // km guardado del vehículo seleccionado: no puede bajar (la API responde 422)
 
     public FrmVehiculos()
     {
-        Text = "AutoTaller Pro - Vehículos";
-        ClientSize = new Size(1000, 540);
-        StartPosition = FormStartPosition.CenterParent;
-
-        ConfigurarTabla();
-        ArmarPantalla();
+        InitializeComponent();
+        dgv.AutoGenerateColumns = false; // las columnas se definen en el diseñador
+        numAnio.Maximum = DateTime.Today.Year + 1;           // depende de la fecha: no se puede fijar en el diseñador
+        dtpProx.MaxDate = DateTime.Today.AddYears(10);
+        ConfigurarValidacion();
 
         Load += async (_, _) => { await CargarClientes(); Limpiar(); await Cargar(); };
         chkProximos.CheckedChanged += async (_, _) => await Cargar();
@@ -55,71 +40,21 @@ public sealed class FrmVehiculos : Form
         btnDesactivar.Click += async (_, _) => await Desactivar();
     }
 
-    private void ConfigurarTabla()
+    // Filtros de teclado e íconos de error. Las reglas completas se revisan al guardar (ReglasCampos).
+    private void ConfigurarValidacion()
     {
-        dgv.Dock = DockStyle.Fill;
-        dgv.ReadOnly = true;
-        dgv.AllowUserToAddRows = false;
-        dgv.AllowUserToDeleteRows = false;
-        dgv.RowHeadersVisible = false;
-        dgv.MultiSelect = false;
-        dgv.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-        dgv.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-        dgv.AutoGenerateColumns = false;
-        Columna("Placa", "Placa");
-        Columna("ClienteNombre", "Cliente");
-        Columna("Marca", "Marca");
-        Columna("Modelo", "Modelo");
-        Columna("KmActual", "Km actual");
-        Columna("ProxMantFecha", "Próx. fecha");
-        Columna("ProxMantKm", "Próx. km");
-        dgv.Columns[5].DefaultCellStyle.Format = "dd/MM/yyyy";
+        validacion = new ValidacionFormulario(this);
+        validacion.LimpiarAlEditar(cmbCliente, txtPlaca, txtMarca, txtModelo, txtColor, numAnio, numKm, numProxKm);
+
+        txtPlaca.KeyPress += (_, e) => FiltrosTeclado.Codigo(e);
+        txtMarca.KeyPress += (_, e) => FiltrosTeclado.TextoLibre(e);
+        txtModelo.KeyPress += (_, e) => FiltrosTeclado.TextoLibre(e);
+        txtColor.KeyPress += (_, e) => FiltrosTeclado.NombrePersona(e);
     }
 
-    private void Columna(string propiedad, string titulo) =>
-        dgv.Columns.Add(new DataGridViewTextBoxColumn { DataPropertyName = propiedad, HeaderText = titulo });
-
-    private void ArmarPantalla()
-    {
-        var barra = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 40, Padding = new Padding(6) };
-        barra.Controls.AddRange(new Control[] { txtBuscar, btnBuscar, chkProximos });
-
-        var ficha = new FlowLayoutPanel
-        {
-            Dock = DockStyle.Right,
-            Width = 310,
-            Padding = new Padding(10),
-            FlowDirection = FlowDirection.TopDown,
-            WrapContents = false,
-            AutoScroll = true
-        };
-
-        Campo(ficha, "Cliente *", cmbCliente);
-        Campo(ficha, "Placa *", txtPlaca);
-        Campo(ficha, "Marca *", txtMarca);
-        Campo(ficha, "Modelo *", txtModelo);
-        Campo(ficha, "Año *", numAnio);
-        Campo(ficha, "Color", txtColor);
-        Campo(ficha, "Kilometraje actual *", numKm);
-        Campo(ficha, "Próximo mantenimiento (fecha)", dtpProx);
-        Campo(ficha, "Próximo mantenimiento (km, 0 = sin definir)", numProxKm);
-
-        var botones = new FlowLayoutPanel { AutoSize = true, Margin = new Padding(0, 8, 0, 0) };
-        botones.Controls.AddRange(new Control[] { btnNuevo, btnGuardar, btnDesactivar });
-        ficha.Controls.Add(botones);
-
-        // El control Fill se agrega primero para que no quede tapado
-        Controls.Add(dgv);
-        Controls.Add(ficha);
-        Controls.Add(barra);
-    }
-
-    private static void Campo(Control panel, string etiqueta, Control control)
-    {
-        control.Width = 270;
-        panel.Controls.Add(new Label { Text = etiqueta, AutoSize = true });
-        panel.Controls.Add(control);
-    }
+    // NumericUpDown lanza excepción si el valor sale de su rango: se ajusta al límite en vez de fallar
+    private static void Poner(NumericUpDown control, decimal valor) =>
+        control.Value = Math.Clamp(valor, control.Minimum, control.Maximum);
 
     private async Task CargarClientes()
     {
@@ -170,10 +105,13 @@ public sealed class FrmVehiculos : Form
         txtMarca.Text = v.Marca;
         txtModelo.Text = v.Modelo;
         txtColor.Text = v.Color;
-        numAnio.Value = v.Anio;
-        numKm.Value = v.KmActual;
-        numProxKm.Value = v.ProxMantKm ?? 0;
-        dtpProx.Value = v.ProxMantFecha ?? DateTime.Today;
+        Poner(numAnio, v.Anio);
+        Poner(numKm, v.KmActual);
+        Poner(numProxKm, v.ProxMantKm ?? 0);
+        kmRegistrado = v.KmActual;
+
+        DateTime fecha = v.ProxMantFecha ?? DateTime.Today;
+        dtpProx.Value = fecha < dtpProx.MinDate ? dtpProx.MinDate : fecha > dtpProx.MaxDate ? dtpProx.MaxDate : fecha;
         dtpProx.Checked = v.ProxMantFecha.HasValue;
         AplicarPermisos();
     }
@@ -181,6 +119,8 @@ public sealed class FrmVehiculos : Form
     private void Limpiar()
     {
         idActual = 0;
+        kmRegistrado = 0;
+        validacion.Reiniciar();
         if (cmbCliente.Items.Count > 0) cmbCliente.SelectedIndex = 0;
         foreach (var caja in new[] { txtPlaca, txtMarca, txtModelo, txtColor })
             caja.Clear();
@@ -203,32 +143,52 @@ public sealed class FrmVehiculos : Form
 
     private async Task Guardar()
     {
-        if (cmbCliente.SelectedValue is not int clienteId)
+        int anio = (int)numAnio.Value;
+        int anioMaximo = DateTime.Today.Year + 1;
+        int km = (int)numKm.Value;
+        int proxKm = (int)numProxKm.Value;
+
+        validacion.Reiniciar();
+        validacion.Revisar(cmbCliente, cmbCliente.SelectedValue is int ? null : "Selecciona el cliente dueño del vehículo.");
+        validacion.Revisar(txtPlaca, ReglasCampos.Placa(txtPlaca.Text));
+        validacion.Revisar(txtMarca, ReglasCampos.Marca(txtMarca.Text));
+        validacion.Revisar(txtModelo, ReglasCampos.Modelo(txtModelo.Text));
+        validacion.Revisar(txtColor, ReglasCampos.Color(txtColor.Text));
+        validacion.Revisar(numAnio, anio < 1950 || anio > anioMaximo ? $"El año debe estar entre 1950 y {anioMaximo}." : null);
+        validacion.Revisar(numKm, idActual != 0 && km < kmRegistrado
+            ? $"El kilometraje no puede ser menor al registrado ({kmRegistrado:N0} km)."
+            : null);
+
+        if (!validacion.EsValido)
         {
-            Validador.MostrarError("Selecciona el cliente dueño del vehículo.");
+            validacion.MostrarErrores();
             return;
         }
 
-        if (!Validador.EsTextoRequerido(txtPlaca.Text, "Placa", out string mensaje)
-            || !Validador.EsTextoRequerido(txtMarca.Text, "Marca", out mensaje)
-            || !Validador.EsTextoRequerido(txtModelo.Text, "Modelo", out mensaje))
-        {
-            Validador.MostrarError(mensaje);
+        // Estos casos son posibles (un mantenimiento vencido), así que se pide confirmar en vez de bloquear
+        var avisos = new List<string>();
+        if (dtpProx.Checked && dtpProx.Value.Date < DateTime.Today)
+            avisos.Add($"La fecha del próximo mantenimiento ({dtpProx.Value:dd/MM/yyyy}) ya pasó.");
+        if (proxKm > 0 && proxKm <= km)
+            avisos.Add($"El próximo mantenimiento ({proxKm:N0} km) ya fue superado por el kilometraje actual ({km:N0} km).");
+
+        if (avisos.Count > 0 && MessageBox.Show(
+                string.Join(Environment.NewLine, avisos) + Environment.NewLine + Environment.NewLine + "¿Guardar de todos modos?",
+                "Confirmar", MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
             return;
-        }
 
         var vehiculo = new Vehiculo
         {
             Id = idActual,
-            ClienteId = clienteId,
-            Placa = txtPlaca.Text.Trim().ToUpperInvariant(),
-            Marca = txtMarca.Text.Trim(),
-            Modelo = txtModelo.Text.Trim(),
+            ClienteId = (int)cmbCliente.SelectedValue!,
+            Placa = ReglasCampos.Limpiar(txtPlaca.Text).ToUpperInvariant(),
+            Marca = ReglasCampos.Limpiar(txtMarca.Text),
+            Modelo = ReglasCampos.Limpiar(txtModelo.Text),
             Color = TextoONulo(txtColor),
-            Anio = (int)numAnio.Value,
-            KmActual = (int)numKm.Value,
+            Anio = anio,
+            KmActual = km,
             ProxMantFecha = dtpProx.Checked ? dtpProx.Value.Date : null,
-            ProxMantKm = numProxKm.Value == 0 ? null : (int)numProxKm.Value
+            ProxMantKm = proxKm == 0 ? null : proxKm
         };
 
         await Ejecutar(async () =>
@@ -286,6 +246,9 @@ public sealed class FrmVehiculos : Form
         }
     }
 
-    private static string? TextoONulo(TextBox caja) =>
-        string.IsNullOrWhiteSpace(caja.Text) ? null : caja.Text.Trim();
+    private static string? TextoONulo(TextBox caja)
+    {
+        string texto = ReglasCampos.Limpiar(caja.Text);
+        return texto.Length == 0 ? null : texto;
+    }
 }
