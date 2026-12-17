@@ -3,34 +3,20 @@ using AutoTaller.Entidades.Servicios;
 
 namespace AutoTaller.Desktop.Formularios;
 
-// CRUD de servicios del taller contra la API. Los controles se crean por código (sin Designer).
-public sealed class FrmServicios : Form
+// CRUD de servicios del taller contra la API. 
+public sealed partial class FrmServicios : Form
 {
     private readonly ConsumidorApi api = new();
 
-    private readonly TextBox txtBuscar = new() { Width = 260 };
-    private readonly Button btnBuscar = new() { Text = "Buscar", AutoSize = true };
-    private readonly DataGridView dgv = new();
-    private readonly TextBox txtCodigo = new() { MaxLength = 20 };
-    private readonly TextBox txtNombre = new() { MaxLength = 100 };
-    private readonly TextBox txtDescripcion = new() { MaxLength = 250 };
-    private readonly NumericUpDown numPrecio = new() { Maximum = 99999999.99m, DecimalPlaces = 2 };
-    private readonly NumericUpDown numKm = new() { Maximum = 1000000 };
-    private readonly NumericUpDown numMeses = new() { Maximum = 120 };
-    private readonly Button btnNuevo = new() { Text = "Nuevo", AutoSize = true };
-    private readonly Button btnGuardar = new() { Text = "Guardar", AutoSize = true };
-    private readonly Button btnDesactivar = new() { Text = "Desactivar", AutoSize = true };
+    private ValidacionFormulario validacion = null!; // se crea en ConfigurarValidacion()
 
     private int idActual; // 0 = registro nuevo
 
     public FrmServicios()
     {
-        Text = "AutoTaller Pro - Servicios";
-        ClientSize = new Size(1000, 540);
-        StartPosition = FormStartPosition.CenterParent;
-
-        ConfigurarTabla();
-        ArmarPantalla();
+        InitializeComponent();
+        dgv.AutoGenerateColumns = false; // las columnas se definen en el diseñador
+        ConfigurarValidacion();
 
         Load += async (_, _) => { Limpiar(); await Cargar(); };
         btnBuscar.Click += async (_, _) => await Cargar();
@@ -46,66 +32,20 @@ public sealed class FrmServicios : Form
         btnDesactivar.Click += async (_, _) => await Desactivar();
     }
 
-    private void ConfigurarTabla()
+    // Filtros de teclado e íconos de error. Las reglas completas se revisan al guardar (ReglasCampos).
+    private void ConfigurarValidacion()
     {
-        dgv.Dock = DockStyle.Fill;
-        dgv.ReadOnly = true;
-        dgv.AllowUserToAddRows = false;
-        dgv.AllowUserToDeleteRows = false;
-        dgv.RowHeadersVisible = false;
-        dgv.MultiSelect = false;
-        dgv.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-        dgv.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-        dgv.AutoGenerateColumns = false;
-        Columna("Codigo", "Código");
-        Columna("Nombre", "Nombre");
-        Columna("Precio", "Precio (B/.)");
-        Columna("IntervaloKm", "Cada (km)");
-        Columna("IntervaloMeses", "Cada (meses)");
-        dgv.Columns[2].DefaultCellStyle.Format = "N2";
+        validacion = new ValidacionFormulario(this);
+        validacion.LimpiarAlEditar(txtCodigo, txtNombre, txtDescripcion, numPrecio, numKm, numMeses);
+
+        txtCodigo.KeyPress += (_, e) => FiltrosTeclado.Codigo(e);
+        txtNombre.KeyPress += (_, e) => FiltrosTeclado.TextoLibre(e);
+        txtDescripcion.KeyPress += (_, e) => FiltrosTeclado.TextoLibre(e);
     }
 
-    private void Columna(string propiedad, string titulo) =>
-        dgv.Columns.Add(new DataGridViewTextBoxColumn { DataPropertyName = propiedad, HeaderText = titulo });
-
-    private void ArmarPantalla()
-    {
-        var barra = new FlowLayoutPanel { Dock = DockStyle.Top, Height = 40, Padding = new Padding(6) };
-        barra.Controls.AddRange(new Control[] { txtBuscar, btnBuscar });
-
-        var ficha = new FlowLayoutPanel
-        {
-            Dock = DockStyle.Right,
-            Width = 310,
-            Padding = new Padding(10),
-            FlowDirection = FlowDirection.TopDown,
-            WrapContents = false,
-            AutoScroll = true
-        };
-
-        Campo(ficha, "Código *", txtCodigo);
-        Campo(ficha, "Nombre *", txtNombre);
-        Campo(ficha, "Descripción", txtDescripcion);
-        Campo(ficha, "Precio (B/.) *", numPrecio);
-        Campo(ficha, "Se repite cada (km, 0 = no)", numKm);
-        Campo(ficha, "Se repite cada (meses, 0 = no)", numMeses);
-
-        var botones = new FlowLayoutPanel { AutoSize = true, Margin = new Padding(0, 8, 0, 0) };
-        botones.Controls.AddRange(new Control[] { btnNuevo, btnGuardar, btnDesactivar });
-        ficha.Controls.Add(botones);
-
-        // El control Fill se agrega primero para que no quede tapado
-        Controls.Add(dgv);
-        Controls.Add(ficha);
-        Controls.Add(barra);
-    }
-
-    private static void Campo(Control panel, string etiqueta, Control control)
-    {
-        control.Width = 270;
-        panel.Controls.Add(new Label { Text = etiqueta, AutoSize = true });
-        panel.Controls.Add(control);
-    }
+    // NumericUpDown lanza excepción si el valor sale de su rango: se ajusta al límite en vez de fallar
+    private static void Poner(NumericUpDown control, decimal valor) =>
+        control.Value = Math.Clamp(valor, control.Minimum, control.Maximum);
 
     private async Task Cargar()
     {
@@ -126,15 +66,16 @@ public sealed class FrmServicios : Form
         txtCodigo.Text = s.Codigo;
         txtNombre.Text = s.Nombre;
         txtDescripcion.Text = s.Descripcion;
-        numPrecio.Value = s.Precio;
-        numKm.Value = s.IntervaloKm ?? 0;
-        numMeses.Value = s.IntervaloMeses ?? 0;
+        Poner(numPrecio, s.Precio);
+        Poner(numKm, s.IntervaloKm ?? 0);
+        Poner(numMeses, s.IntervaloMeses ?? 0);
         AplicarPermisos();
     }
 
     private void Limpiar()
     {
         idActual = 0;
+        validacion.Reiniciar();
         foreach (var caja in new[] { txtCodigo, txtNombre, txtDescripcion })
             caja.Clear();
         numPrecio.Value = numKm.Value = numMeses.Value = 0;
@@ -153,18 +94,23 @@ public sealed class FrmServicios : Form
 
     private async Task Guardar()
     {
-        if (!Validador.EsTextoRequerido(txtCodigo.Text, "Código", out string mensaje)
-            || !Validador.EsTextoRequerido(txtNombre.Text, "Nombre", out mensaje))
+        validacion.Reiniciar();
+        validacion.Revisar(txtCodigo, ReglasCampos.CodigoServicio(txtCodigo.Text));
+        validacion.Revisar(txtNombre, ReglasCampos.NombreServicio(txtNombre.Text));
+        validacion.Revisar(txtDescripcion, ReglasCampos.Descripcion(txtDescripcion.Text));
+        validacion.Revisar(numPrecio, numPrecio.Value <= 0 ? "El precio debe ser mayor que cero." : null);
+
+        if (!validacion.EsValido)
         {
-            Validador.MostrarError(mensaje);
+            validacion.MostrarErrores();
             return;
         }
 
         var servicio = new ServicioTaller
         {
             Id = idActual,
-            Codigo = txtCodigo.Text.Trim(),
-            Nombre = txtNombre.Text.Trim(),
+            Codigo = ReglasCampos.Limpiar(txtCodigo.Text).ToUpperInvariant(),
+            Nombre = ReglasCampos.Limpiar(txtNombre.Text),
             Descripcion = TextoONulo(txtDescripcion),
             Precio = numPrecio.Value,
             IntervaloKm = numKm.Value == 0 ? null : (int)numKm.Value,
@@ -226,6 +172,9 @@ public sealed class FrmServicios : Form
         }
     }
 
-    private static string? TextoONulo(TextBox caja) =>
-        string.IsNullOrWhiteSpace(caja.Text) ? null : caja.Text.Trim();
+    private static string? TextoONulo(TextBox caja)
+    {
+        string texto = ReglasCampos.Limpiar(caja.Text);
+        return texto.Length == 0 ? null : texto;
+    }
 }
